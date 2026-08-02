@@ -34,6 +34,7 @@ type Props = {
   items: RankedItem[]
   totalRanked: number
   totalProfiles: number
+  skippedCount: number
   belowBar: number
   goodEnough: number
   enough: number
@@ -197,6 +198,8 @@ export function Results(props: Props) {
             {belowBar > 0
               ? `อีก ${belowBar} คนที่ประเมินแล้วได้คะแนนต่ำกว่า ${minScore.toFixed(1)} — ถ้าอยากได้เพิ่ม ลองผ่อนเกณฑ์ “ทักษะที่ต้องมี” หรือค้นจากแหล่งภายนอก`
               : 'ทุกคนที่ประเมินแล้วผ่านเกณฑ์คะแนน — ถ้าอยากได้ตัวเลือกมากขึ้น ค้นจากแหล่งภายนอกเพิ่มได้'}
+            {props.skippedCount > 0 &&
+              ` · ข้าม ${props.skippedCount} โพสต์ที่ไม่ใช่คนหางาน (โฆษณา/ประกาศรับสมัคร)`}
             {props.fixtureSources.length > 0 &&
               ` · ${props.fixtureSources.map((s) => SOURCE_LABEL[s] ?? s).join(', ')} ยังใช้ข้อมูลตัวอย่างอยู่`}
           </div>

@@ -36,7 +36,7 @@ export default async function SourcingPage({
 
   const criteria = job.criteria as JobCriteria | null
 
-  const [{ data: rankRows }, { data: applications }, { data: rawCount }, { data: lastScrape }] =
+  const [{ data: rankRows }, { data: applications }, { data: rawCount }, { data: skipped }, { data: lastScrape }] =
     await Promise.all([
       supabase
         .from('screenings')
@@ -48,6 +48,7 @@ export default async function SourcingPage({
         .order('created_at', { ascending: false }),
       supabase.from('applications').select('candidate_id, stage').eq('job_id', job.id),
       supabase.from('raw_profiles').select('id'),
+      supabase.from('raw_profiles').select('id').not('skipped_reason', 'is', null),
       supabase
         .from('scrape_jobs')
         .select('id, status, profiles_found, error, sources, created_at')
@@ -125,6 +126,7 @@ export default async function SourcingPage({
       'id, source, source_url, payload, normalized, suggested_candidate_id, suggested:candidates!raw_profiles_suggested_candidate_id_fkey(id, full_name, current_company)',
     )
     .is('candidate_id', null)
+    .is('skipped_reason', null)
     .order('fetched_at', { ascending: false })
 
   const pending: PendingItem[] = (pendingRows ?? []).map((row) => {
@@ -155,6 +157,7 @@ export default async function SourcingPage({
           items={shortlist}
           totalRanked={items.length}
           totalProfiles={rawCount?.length ?? 0}
+          skippedCount={skipped?.length ?? 0}
           belowBar={belowBar}
           goodEnough={goodEnough}
           enough={ENOUGH}

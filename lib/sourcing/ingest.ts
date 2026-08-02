@@ -43,6 +43,7 @@ export async function runScrapeJob(db: SupabaseClient, scrapeJobId: string) {
       .select('id, source, source_url, payload')
       .is('candidate_id', null)
       .is('normalized', null)
+      .is('skipped_reason', null)
       .limit(20)
     await ingestRawProfiles(db, (backlog ?? []) as RawRow[])
 
@@ -98,6 +99,15 @@ async function ingestOne(db: SupabaseClient, row: RawRow) {
     schema: p2.schema,
   })
 
+  // feed ของกลุ่มมีโพสต์ขายของ/ปล่อยเช่าปนมา — ข้ามทิ้งพร้อมเหตุผล อย่าสร้างเป็นผู้สมัคร
+  if (!profile.is_job_seeker) {
+    await db
+      .from('raw_profiles')
+      .update({ normalized: profile, skipped_reason: 'ไม่ใช่โพสต์ของคนหางาน' })
+      .eq('id', row.id)
+    return
+  }
+
   // ไม่มีชื่อ = ระบุตัวตนไม่ได้ (เช่น JobBKK ที่ซ่อนข้อมูลติดต่อ) → ค้างไว้ให้ HR ตัดสิน
   if (!profile.full_name?.trim()) {
     await db.from('raw_profiles').update({ normalized: profile }).eq('id', row.id)
@@ -121,14 +131,17 @@ async function ingestOne(db: SupabaseClient, row: RawRow) {
     return
   }
 
+  const { is_job_seeker: _skip, ...fields } = profile
   const candidateId = decision.autoMerge
-    ? await mergeInto(db, decision.autoMerge, profile)
-    : await insertCandidate(db, row.source, profile)
+    ? await mergeInto(db, decision.autoMerge, fields)
+    : await insertCandidate(db, row.source, fields)
 
   await db.from('raw_profiles').update({ candidate_id: candidateId }).eq('id', row.id)
 }
 
-async function mergeInto(db: SupabaseClient, candidateId: string, profile: p2.NormalizedProfile) {
+type CandidateFields = Omit<p2.NormalizedProfile, 'is_job_seeker'>
+
+async function mergeInto(db: SupabaseClient, candidateId: string, profile: CandidateFields) {
   const { data: existing } = await db.from('candidates').select('*').eq('id', candidateId).single()
   const patch = mergeCandidate(existing ?? {}, profile)
   if (Object.keys(patch).length) {
@@ -140,7 +153,7 @@ async function mergeInto(db: SupabaseClient, candidateId: string, profile: p2.No
   return candidateId
 }
 
-async function insertCandidate(db: SupabaseClient, source: string, profile: p2.NormalizedProfile) {
+async function insertCandidate(db: SupabaseClient, source: string, profile: CandidateFields) {
   const { data, error } = await db
     .from('candidates')
     .insert({ ...profile, primary_source: source })

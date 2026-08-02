@@ -1,9 +1,11 @@
 import { Type, type Schema } from '@google/genai'
 
 // v2: ส่งวันที่วันนี้เข้าไปด้วย — v1 นับปีประสบการณ์ขาดไป 2-3 ปีเพราะโมเดลยึดวันที่จากข้อมูลเทรน
-export const PROMPT_VERSION = 'p2-normalize-profile@v2'
+// v3: เพิ่ม is_job_seeker — feed ของกลุ่ม Facebook มีโพสต์ขายของ/ปล่อยเช่าปนมา v2 แปลงนายหน้าคอนโดเป็นผู้สมัคร
+export const PROMPT_VERSION = 'p2-normalize-profile@v3'
 
 export type NormalizedProfile = {
+  is_job_seeker: boolean
   full_name: string | null
   email: string | null
   phone: string | null
@@ -18,6 +20,7 @@ export type NormalizedProfile = {
 export const schema: Schema = {
   type: Type.OBJECT,
   required: [
+    'is_job_seeker',
     'full_name',
     'email',
     'phone',
@@ -29,6 +32,11 @@ export const schema: Schema = {
     'summary',
   ],
   properties: {
+    is_job_seeker: {
+      type: Type.BOOLEAN,
+      description:
+        'ต้นฉบับนี้เป็นคนที่กำลังหางาน/เสนอตัวรับงานสายไอทีหรือไม่ — โปรไฟล์จาก LinkedIn/JobBKK ให้ true เสมอ',
+    },
     full_name: {
       type: Type.STRING,
       nullable: true,
@@ -59,7 +67,10 @@ export const system = `คุณคือระบบ normalize ข้อมู�
   endDate = null หรือ "Present" หมายถึงยังทำอยู่ ให้นับถึง "วันนี้" ตามวันที่ที่ระบุมาในข้อความ ไม่ใช่วันที่ที่คุณเดาเอง
   ถ้ามีหลายตำแหน่งให้รวมช่วงเวลาทั้งหมด ถ้าไม่มีข้อมูลเวลาเลยให้คืน null
 - ข้อความไทยให้คงภาษาไทยไว้ อย่าแปลชื่อคนหรือชื่อบริษัท
-- โพสต์หางานในกลุ่ม Facebook มักมีเบอร์โทร/อีเมลอยู่ในเนื้อโพสต์ ให้ดึงออกมาถ้ามี`
+- โพสต์หางานในกลุ่ม Facebook มักมีเบอร์โทร/อีเมลอยู่ในเนื้อโพสต์ ให้ดึงออกมาถ้ามี
+- is_job_seeker = false เมื่อต้นฉบับไม่ใช่คนหางาน เช่น โพสต์ขายของ ปล่อยเช่าคอนโด โฆษณา
+  ประกาศรับสมัครงาน หรือโพสต์ของนายหน้า/เอเจนซี่ที่เสนอบริการอื่นที่ไม่ใช่งานสายไอที
+  กรณีนี้ field อื่นจะเป็น null หมดก็ได้ ไม่ต้องพยายามเดา`
 
 // ต้องบอกวันที่วันนี้ ไม่งั้นโมเดลนับ "ถึงปัจจุบัน" จากวันที่ในข้อมูลเทรน แล้วปีประสบการณ์จะขาดไปหลายปี
 export const buildUser = (source: string, payload: unknown) =>
