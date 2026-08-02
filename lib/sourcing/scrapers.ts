@@ -106,43 +106,55 @@ async function scrapeFacebookGroup(limit: number): Promise<ScrapedProfile[]> {
  * จึงต้องเปิดด้วย JOBBKK_LIVE=true เท่านั้น ค่า default ใช้ fixture
  */
 async function scrapeJobBkk(keywords: string[], limit: number): Promise<ScrapedProfile[]> {
-  const keyword = keywords[0] ?? 'automation'
-  const res = await fetch(`https://www.jobbkk.com/resumes/lists?keyword=${encodeURIComponent(keyword)}`, {
-    headers: { 'user-agent': 'Mozilla/5.0 (compatible; recruiting-pipeline/1.0)' },
-  })
-  if (!res.ok) throw new Error(`JobBKK ตอบกลับ HTTP ${res.status}`)
+  // ช่องค้นหาของ JobBKK จับคำตรงตัว วลีอย่าง "n8n developer" จึงได้ 0 ผล
+  // ต้องยิงเป็นคำเดี่ยวทีละคำแล้วสะสมผลจนครบ
+  const terms = [...new Set(keywords.flatMap((k) => k.split(/\s+/)))]
+    .filter((w) => w.length > 2)
+    .slice(0, 5)
 
-  const $ = cheerio.load(await res.text())
   const out: ScrapedProfile[] = []
+  const seen = new Set<string>()
 
-  $('a.hover-detail-user.clickShowDetail').each((_, el) => {
-    const $a = $(el)
-    const $detail = $a.find('.applying-detail')
-    if (!$detail.length || out.length >= limit) return // การ์ดหนึ่งใบมี <a> สองอัน อันที่เป็นรูปไม่มี detail
-
-    const fields: Record<string, string> = {}
-    $detail.find('p').each((_, p) => {
-      const $p = $(p)
-      const label = $p.find('span').first().text().trim().replace(/\s*:$/, '')
-      if (label) fields[label] = $p.clone().children('span').remove().end().text().trim()
+  for (const term of terms) {
+    if (out.length >= limit) break
+    const res = await fetch(`https://www.jobbkk.com/resumes/lists?keyword=${encodeURIComponent(term)}`, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; recruiting-pipeline/1.0)' },
     })
+    if (!res.ok) throw new Error(`JobBKK ตอบกลับ HTTP ${res.status}`)
+    const $ = cheerio.load(await res.text())
 
-    out.push({
-      source: 'jobbkk',
-      is_fixture: false,
-      source_url: String($a.attr('href') ?? '').trim(),
-      payload: {
-        resumeId: $a.attr('data-id'),
-        headline: $detail.find('p.position-head').text().trim(),
-        occupation: fields['สาขาอาชีพ'],
-        age: fields['อายุ(ปี)'],
-        yearsExperience: fields['ประสบการณ์(ปี)'],
-        salaryRange: fields['เงินเดือน (บาท)'],
-        desiredLocation: fields['พื้นที่ต้องการทำงาน'],
-        contactLocked: true,
-      },
+    $('a.hover-detail-user.clickShowDetail').each((_, el) => {
+      const $a = $(el)
+      const $detail = $a.find('.applying-detail')
+      const url = String($a.attr('href') ?? '').trim()
+      if (!$detail.length || !url || seen.has(url) || out.length >= limit) return // การ์ดหนึ่งใบมี <a> สองอัน อันที่เป็นรูปไม่มี detail
+      seen.add(url)
+
+      const fields: Record<string, string> = {}
+      $detail.find('p').each((_, p) => {
+        const $p = $(p)
+        const label = $p.find('span').first().text().trim().replace(/\s*:$/, '')
+        if (label) fields[label] = $p.clone().children('span').remove().end().text().trim()
+      })
+
+      out.push({
+        source: 'jobbkk',
+        is_fixture: false,
+        source_url: url,
+        payload: {
+          resumeId: $a.attr('data-id'),
+          matchedKeyword: term,
+          headline: $detail.find('p.position-head').text().trim(),
+          occupation: fields['สาขาอาชีพ'],
+          age: fields['อายุ(ปี)'],
+          yearsExperience: fields['ประสบการณ์(ปี)'],
+          salaryRange: fields['เงินเดือน (บาท)'],
+          desiredLocation: fields['พื้นที่ต้องการทำงาน'],
+          contactLocked: true,
+        },
+      })
     })
-  })
+  }
 
   return out
 }

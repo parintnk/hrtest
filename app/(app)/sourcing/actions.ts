@@ -174,7 +174,7 @@ export async function resolveDuplicate(formData: FormData) {
 
   const { data: raw } = await supabase
     .from('raw_profiles')
-    .select('id, source, normalized, candidate_id, suggested_candidate_id')
+    .select('id, source, source_url, normalized, candidate_id, suggested_candidate_id')
     .eq('id', rawProfileId)
     .single()
   if (!raw || raw.candidate_id) return
@@ -197,7 +197,10 @@ export async function resolveDuplicate(formData: FormData) {
   }
 
   if (decision === 'new') {
-    const fullName = String(profile.full_name ?? formData.get('full_name') ?? '').trim()
+    // โปรไฟล์ที่แหล่งซ่อนชื่อไว้ (JobBKK) ยังสร้างได้ ใช้เลขเรซูเม่เป็นชื่อแสดงแล้วคลิกดูต้นทางเอา
+    const fullName =
+      String(profile.full_name ?? formData.get('full_name') ?? '').trim() ||
+      `${raw.source === 'jobbkk' ? 'JobBKK' : raw.source} #${String(raw.source_url ?? '').split('/').pop()}`
     if (!fullName) return
     const { data: created } = await supabase
       .from('candidates')

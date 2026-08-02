@@ -131,13 +131,27 @@ export default async function SourcingPage({
 
   const pending: PendingItem[] = (pendingRows ?? []).map((row) => {
     const suggested = row.suggested as unknown as { id: string; full_name: string; current_company: string | null } | null
-    const normalized = (row.normalized ?? null) as { full_name?: string | null; current_company?: string | null } | null
+    const normalized = (row.normalized ?? null) as
+      | { full_name?: string | null; current_company?: string | null; current_title?: string | null; years_experience?: number | null; skills?: string[] | null }
+      | null
+    const payload = (row.payload ?? {}) as Record<string, unknown>
     return {
       id: row.id,
       source: row.source,
       sourceUrl: row.source_url,
       name: normalized?.full_name ?? null,
       company: normalized?.current_company ?? null,
+      headline: normalized?.current_title ?? (payload.headline ? String(payload.headline) : null),
+      meta: [
+        normalized?.years_experience != null
+          ? `${normalized.years_experience} ปี`
+          : payload.yearsExperience && payload.yearsExperience !== '-'
+            ? `${payload.yearsExperience} ปี`
+            : null,
+        payload.salaryRange ? `${payload.salaryRange} บาท` : null,
+        payload.desiredLocation ? String(payload.desiredLocation) : null,
+        normalized?.skills?.length ? `${normalized.skills.length} ทักษะ` : null,
+      ].filter(Boolean) as string[],
       payloadPreview: preview(row.payload),
       suggested: suggested ? { id: suggested.id, name: suggested.full_name, company: suggested.current_company } : null,
       normalized: Boolean(row.normalized),

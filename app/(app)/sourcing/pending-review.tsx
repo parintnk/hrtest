@@ -8,6 +8,8 @@ export type PendingItem = {
   sourceUrl: string | null
   name: string | null
   company: string | null
+  headline: string | null
+  meta: string[]
   payloadPreview: string
   suggested: { id: string; name: string; company: string | null } | null
   normalized: boolean
@@ -29,7 +31,11 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
         <div key={item.id} className="flex flex-wrap items-start gap-3 border-b border-line px-3.5 py-3 last:border-b-0">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12.5px] font-semibold">{item.name ?? 'ไม่พบชื่อในโปรไฟล์'}</span>
+              <span className="text-[12.5px] font-semibold">
+                {item.name ?? item.headline ?? 'ไม่พบข้อมูลในโปรไฟล์'}
+              </span>
+              {item.name && item.headline && <span className="text-[11px] text-muted">{item.headline}</span>}
+              {item.meta.length > 0 && <span className="text-[11px] text-faint">{item.meta.join(' · ')}</span>}
               {item.sourceUrl ? (
                 <a
                   href={item.sourceUrl}
@@ -50,7 +56,7 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
               {item.suggested
                 ? `ชื่อคล้ายกับ “${item.suggested.name}” ที่${item.suggested.company ?? 'บริษัทเดียวกัน'} — เป็นคนเดียวกันหรือไม่?`
                 : item.normalized
-                  ? 'โปรไฟล์นี้ไม่มีชื่อ/ข้อมูลติดต่อ (แหล่งที่มาปิดไว้) จึงยังสร้างเป็นผู้สมัครไม่ได้'
+                  ? 'โปรไฟล์นี้ไม่มีชื่อ/ข้อมูลติดต่อ (แหล่งที่มาปิดไว้) — สร้างเป็นผู้สมัครได้ แต่จะติดต่อกลับไม่ได้จนกว่าจะปลดล็อกที่ต้นทาง'
                   : 'ยังไม่ได้ normalize — กด “ค้นหาผู้สมัคร” อีกครั้งเพื่อประมวลผลโปรไฟล์นี้'}
             </div>
 
@@ -74,7 +80,7 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
                 </SubmitButton>
               </form>
             )}
-            {item.name && (
+            {(item.name || item.normalized) && (
               <form action={resolveDuplicate}>
                 <input type="hidden" name="raw_profile_id" value={item.id} />
                 <input type="hidden" name="decision" value="new" />
@@ -82,7 +88,7 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
                   className="h-7 rounded-md border border-line-strong bg-card px-2.5 text-[11.5px] text-muted"
                   pendingText="กำลังสร้าง…"
                 >
-                  คนละคน · สร้างใหม่
+                  {item.name ? 'คนละคน · สร้างใหม่' : 'สร้างเป็นผู้สมัคร (ไม่มีชื่อ)'}
                 </SubmitButton>
               </form>
             )}
