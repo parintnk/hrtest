@@ -8,13 +8,24 @@ import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { job?: string; source?: string; stage?: string; view?: string; page?: string }
+type Search = {
+  job?: string
+  source?: string
+  stage?: string
+  view?: string
+  page?: string
+  q?: string
+}
+
+/** ตัดอักขระที่ทำให้ filter string ของ PostgREST เพี้ยน — ค้นชื่อคนไม่ต้องใช้ตัวพวกนี้อยู่แล้ว */
+const cleanQuery = (raw: string) => raw.replace(/[,()"'\\%*]/g, ' ').trim().slice(0, 60)
 
 export default async function TrackerPage({ searchParams }: { searchParams: Promise<Search> }) {
   const filters = await searchParams
   const view = filters.view === 'table' ? 'table' : 'board'
   const page = Math.max(1, Number(filters.page ?? 1) || 1)
   const sources = filters.source ? filters.source.split(',').filter(Boolean) : []
+  const q = cleanQuery(filters.q ?? '')
   const supabase = await createClient()
 
   const { data: jobs } = await supabase.from('jobs').select('id, title').order('created_at')
@@ -22,7 +33,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
   let query = supabase
     .from('applications')
     .select(
-      'id, candidate_id, job_id, stage, source, reject_reason, applied_at, updated_at, candidates(id, full_name, email, phone, current_title, primary_source), jobs(title)',
+      'id, candidate_id, job_id, stage, source, reject_reason, applied_at, updated_at, candidates!inner(id, full_name, email, phone, current_title, primary_source), jobs(title)',
       { count: 'exact' },
     )
     .order('updated_at', { ascending: false })
@@ -30,6 +41,8 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
   if (filters.job) query = query.eq('job_id', filters.job)
   if (filters.stage) query = query.eq('stage', filters.stage)
   if (sources.length) query = query.in('source', sources)
+  // !inner ข้างบนทำให้ filter ที่ candidates ตัดแถวของ applications ตามไปด้วย
+  if (q) query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%`, { referencedTable: 'candidates' })
 
   // board ต้องเห็นทุกใบถึงจะเป็น kanban ที่ใช้งานได้ — แบ่งหน้าเฉพาะ table view
   if (view === 'table') query = query.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
@@ -109,7 +122,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
     return s ? `/tracker?${s}` : '/tracker'
   }
 
-  const activeCount = (filters.job ? 1 : 0) + (filters.stage ? 1 : 0) + sources.length
+  const activeCount = (filters.job ? 1 : 0) + (filters.stage ? 1 : 0) + sources.length + (q ? 1 : 0)
 
   return (
     <>
@@ -142,6 +155,35 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       >
       {/* แถบ filter: เห็นตัวเลือกทั้งหมดพร้อมสถานะที่เลือกอยู่ ไม่ต้องเปิด dropdown เดาว่ามีอะไรบ้าง */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-lg border border-line bg-subtle px-2.5 py-2">
+        {/* form GET ธรรมดา — ไม่ต้องใช้ JS และ URL ที่ได้ก็แชร์/bookmark ต่อได้ */}
+        <form action="/tracker" className="relative flex items-center">
+          {Object.entries({ ...filters, q: undefined, page: undefined }).map(
+            ([key, value]) => value && <input key={key} type="hidden" name={key} value={String(value)} />,
+          )}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            className="pointer-events-none absolute left-2.5 text-faint"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            name="q"
+            type="search"
+            defaultValue={q}
+            placeholder="ค้นชื่อ / อีเมล"
+            aria-label="ค้นหาผู้สมัครจากชื่อหรืออีเมล"
+            className="h-7 w-52 rounded-md border border-line-strong bg-card pr-2 pl-8 text-[12.5px] placeholder:text-faint focus:border-accent"
+          />
+        </form>
+
+        <Divider />
+
         <FilterMenu label="ตำแหน่ง" value={selectedJob?.title ?? 'ทุกตำแหน่ง'} on={!!filters.job}>
           <MenuItem href={qs({ job: undefined })} label="ทุกตำแหน่ง" active={!filters.job} />
           {(jobs ?? []).map((job) => (
@@ -200,7 +242,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         )}
         {activeCount > 0 && (
           <Link
-            href={qs({ job: undefined, stage: undefined, source: undefined, page: undefined })}
+            href={qs({ job: undefined, stage: undefined, source: undefined, q: undefined, page: undefined })}
             className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold text-danger no-underline transition hover:bg-danger-soft"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
