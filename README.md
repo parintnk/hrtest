@@ -3,7 +3,7 @@
 ระบบช่วยทีม HR หาคน คัดกรอง และติดตามผู้สมัคร สร้างตาม [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md)
 ตำแหน่งที่ใช้เป็นโจทย์: **Senior AI Workflow & Automation Engineer**
 
-สถานะ: **Module 1 (Candidate Sourcer) ใช้งานได้แล้ว** — Module 2/3/4 ยังไม่ได้ทำ
+สถานะ: **Module 1 (Sourcer) + Module 2 (Resume Screener) ใช้งานได้แล้ว** — Module 3/4 ยังไม่ได้ทำ
 
 ## Setup
 
@@ -51,6 +51,8 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
 | P1 | JD → เกณฑ์คัดคน | บังคับให้คืน `search_keywords` ที่มีคำไทยที่ใช้จริง ไม่ใช่แค่ศัพท์อังกฤษ |
 | P2 | raw profile → schema เดียวกัน | ห้ามเดา field ที่ไม่มีในต้นฉบับ ให้คืน `null` + ตัดสินว่าเป็นคนหางานจริงไหม |
 | P3 | จัดอันดับเทียบเกณฑ์ | batch 10 คน/call, `why_fit` ต้องอ้างข้อมูลจริง, มี `confidence` |
+| P4 | ประเมิน CV เทียบ JD | 3 คะแนน + reasoning + **quote จาก CV คำต่อคำ** + คำถาม prescreen |
+| P5 | brief สำหรับทีมสัมภาษณ์ | แยกคำถาม HR / hiring manager ไม่ให้ซ้ำกัน |
 
 **Prompt iteration ที่เกิดขึ้นจริง (P2)**
 
@@ -62,6 +64,20 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
   ทดสอบกับโพสต์จริง 10 อันจากกลุ่มคอนโด: ข้ามถูกทั้ง 10
 
 `node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
+
+## Module 2 — Resume Screener (`/score-card`)
+
+```
+อัปโหลด PDF หรือวางข้อความ -> เลือกตำแหน่ง -> extract text -> P4 -> score card
+   -> HR กด "สร้างสรุปสำหรับทีมสัมภาษณ์" (P5) หรือส่งเข้ารอบ prescreen call
+```
+
+- PDF อ่านด้วย `unpdf` (ทำงานบน serverless ได้ ไม่ต้องมี worker file)
+- **ได้ข้อความน้อยกว่า 200 ตัวอักษร = ถือว่าเป็นไฟล์สแกน** แจ้งให้ paste ข้อความแทน ไม่ส่งขยะเข้า AI
+- ไฟล์ต้นฉบับเก็บใน Supabase Storage bucket `resumes` (private) เปิดผ่าน signed URL อายุ 5 นาที
+- ไม่ได้เลือกผู้สมัคร -> ให้ P2 อ่านตัวตนจาก CV แล้ว dedupe ด้วยกติกาเดียวกับ Module 1
+  (CV ที่ HR อัปโหลดเองถือว่ายืนยันตัวตนแล้ว จึง merge เข้าคนที่ชื่อคล้ายได้เลย ไม่ต้องเข้าคิว)
+- score card แสดง quote จาก CV ที่รองรับแต่ละคะแนน และไฮไลต์สีส้มเฉพาะ quote ที่เป็นเหตุผลให้ **หัก** คะแนน
 
 ## Module 1 — Candidate Sourcer (`/sourcing`)
 
@@ -89,5 +105,7 @@ JD → P1 สกัดเกณฑ์ (HR แก้ได้) → ค้นใ�
   ตัดทุกอย่างที่ไม่ใช่คนหางาน ตั้ง `FB_GROUP_URL` เป็นกลุ่มที่เปิดดูได้โดยไม่ล็อกอินเท่านั้น
 - **LinkedIn**: actor `harvestapi` จำกัด Apify free plan ไว้ที่ 10 runs ถ้าใช้ครบแล้ว run จะจบแบบ
   SUCCEEDED โดยไม่คืนโปรไฟล์ — โค้ดดักไว้แล้วให้ขึ้นเป็น error พร้อมข้อความจาก actor
+- **PDF ที่ไม่มี ToUnicode**: บาง PDF (เช่นที่ export จาก Chrome) คืนสระไทยบางตัวเป็น NUL
+  ซึ่ง Postgres เก็บไม่ได้ — extractor ล้าง control character ทิ้งก่อนบันทึกเสมอ
 - **dedupe ข้ามภาษา**: "Nattapong Sriwattana" กับ "ณัฐพงษ์ ศรีวัฒนา" trigram = 0 จับคู่ไม่ได้
   ต้องอาศัย email/เบอร์โทรเท่านั้น
