@@ -108,8 +108,12 @@ async function ingestOne(db: SupabaseClient, row: RawRow) {
     return
   }
 
-  // ไม่มีชื่อ = ระบุตัวตนไม่ได้ (เช่น JobBKK ที่ซ่อนข้อมูลติดต่อ) → ค้างไว้ให้ HR ตัดสิน
-  if (!profile.full_name?.trim()) {
+  // กลุ่ม Facebook หลายกลุ่มให้โพสต์แบบนิรนาม ชื่อจริงจึงไม่มี แต่นามแฝงคือตัวตนที่ติดต่อกลับได้จริง
+  // ใช้นามแฝงเป็นชื่อแสดงดีกว่าทิ้งโพสต์ที่มีเนื้อหาใช้ได้ (JobBKK ที่ไม่มีทั้งชื่อและนามแฝงยังค้างไว้เหมือนเดิม)
+  const fullName = profile.full_name?.trim() || aliasOf(row)
+
+  // ไม่มีทั้งชื่อและนามแฝง = ระบุตัวตนไม่ได้ (เช่น JobBKK ที่ซ่อนข้อมูลติดต่อ) → ค้างไว้ให้ HR ตัดสิน
+  if (!fullName) {
     await db.from('raw_profiles').update({ normalized: profile }).eq('id', row.id)
     return
   }
@@ -117,7 +121,7 @@ async function ingestOne(db: SupabaseClient, row: RawRow) {
   const { data: matches } = await db.rpc('match_candidates', {
     p_email: profile.email,
     p_phone: profile.phone,
-    p_name: profile.full_name,
+    p_name: fullName,
     p_company: profile.current_company,
   })
 
@@ -131,7 +135,8 @@ async function ingestOne(db: SupabaseClient, row: RawRow) {
     return
   }
 
-  const { is_job_seeker: _skip, ...fields } = profile
+  const { is_job_seeker: _skip, ...rest } = profile
+  const fields = { ...rest, full_name: fullName }
   const candidateId = decision.autoMerge
     ? await mergeInto(db, decision.autoMerge, fields)
     : await insertCandidate(db, row.source, fields)
@@ -161,6 +166,22 @@ async function insertCandidate(db: SupabaseClient, source: string, profile: Cand
     .single()
   if (error) throw new Error(`เพิ่ม candidate ไม่สำเร็จ: ${error.message}`)
   return data.id as string
+}
+
+/**
+ * ชื่อผู้โพสต์ตามที่แหล่งนั้นแสดง — Facebook คืนนามแฝงเมื่อโพสต์แบบนิรนาม
+ * บางโพสต์ได้ป้ายรวม "Anonymous participant" ซึ่งซ้ำกันทุกคน ต้องต่อเลขโพสต์ให้แยกออก
+ */
+function aliasOf(row: RawRow): string | null {
+  const payload = row.payload as
+    | { user?: { name?: string }; authorName?: string; legacyId?: string; id?: string }
+    | null
+  const alias = (payload?.user?.name ?? payload?.authorName)?.trim()
+  if (!alias) return null
+  if (!/^anonymous( participant)?$/i.test(alias)) return alias
+
+  const postId = String(payload?.legacyId ?? payload?.id ?? row.source_url ?? '').replace(/\D/g, '')
+  return postId ? `ผู้สมัครนิรนาม #${postId.slice(-6)}` : 'ผู้สมัครนิรนาม'
 }
 
 async function mapLimit<T>(items: T[], limit: number, fn: (item: T) => Promise<void>) {
