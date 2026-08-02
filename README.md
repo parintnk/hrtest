@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recruiting Pipeline Tool
 
-## Getting Started
+ระบบช่วยทีม HR หาคน คัดกรอง และติดตามผู้สมัคร สร้างตาม [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md)
+ตำแหน่งที่ใช้เป็นโจทย์: **Senior AI Workflow & Automation Engineer**
 
-First, run the development server:
+สถานะ: **Module 1 (Candidate Sourcer) ใช้งานได้แล้ว** — Module 2/3/4 ยังไม่ได้ทำ
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env.local   # แล้วเติมค่า
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ต้องมีอย่างน้อย `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` และ `GEMINI_API_KEY`
+schema + seed อยู่ใน `supabase/migrations/` และ `supabase/seed.sql`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+การเข้าใช้งานต้อง login (RLS เปิดทุกตาราง อนุญาตเฉพาะ authenticated) — สร้าง user ได้จาก
+Supabase dashboard → Authentication → Users → Add user (ติ๊ก Auto Confirm)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ทำไมใช้ Gemini ไม่ใช่ Claude API
 
-## Learn More
+โจทย์เขียนว่า "เรียก Claude API" แต่เกณฑ์วัดคือ prompt ดีและ output structured ใช้ได้จริง ไม่ใช่ชื่อ vendor
+เลือก `gemini-3.1-flash-lite` เพราะมี free tier ที่พอสำหรับงานนี้, ราคาถูกกว่าเมื่อ scale
+(ต้องยิงหลาย call ต่อการค้นหาหนึ่งครั้ง) และ structured output บังคับ schema ได้จริงผ่าน `responseSchema`
+ทุก call ตั้ง `responseMimeType: 'application/json'` + schema เสมอ ไม่มีการ parse JSON จาก markdown
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture decisions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+ตาม BUILD_SPEC ข้อ 1 — สรุปเฉพาะที่ต่างจาก spec หรือที่ตัดสินใจเพิ่มระหว่างทาง:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **`applications` คือ entity หลัก ไม่ใช่ `candidates`** — คนเดียวสมัครได้หลายตำแหน่ง stage จึงอยู่ที่ใบสมัคร
+- **DB-first sourcing** — ค้นในฐานข้อมูลก่อนเสมอ scrape เฉพาะเมื่อ HR กดขอเพิ่ม ประหยัด Apify credit
+- **เก็บ raw payload แยกจาก normalized** — `raw_profiles.payload` ไม่ถูกทับ replay prompt ใหม่ได้โดยไม่ scrape ซ้ำ
+- **`raw_profiles.normalized` + `suggested_candidate_id` (เพิ่มจาก spec)** — คิว "รอ HR ยืนยัน" ต้องเก็บผล
+  normalize ไว้ ไม่งั้นต้องยิง AI ใหม่ทุกครั้งที่เปิดหน้า
+- **trigram threshold 0.7 ไม่ใช่ 0.85** — วัดจากข้อมูลจริง: "ณัฐพงษ์ ศรีวัฒนา" vs "ณัฐพงษ์ ศรีวัฒน์" ได้ 0.82,
+  ชื่ออังกฤษต่างกันตัวเดียวได้ 0.79 ถ้าใช้ 0.85 จะพลาดทั้งคู่ ยังปลอดภัยเพราะบังคับว่าบริษัทต้องตรงกัน
+  และผลลัพธ์คือ "รอยืนยัน" ไม่ใช่ merge อัตโนมัติ
+- **unique index `(source, source_url)` ไม่ใช่ partial index** — `ON CONFLICT` ผ่าน PostgREST อ้าง predicate
+  ของ partial index ไม่ได้ (NULL เป็นคนละค่าอยู่แล้ว ผลลัพธ์จึงเหมือนเดิม)
+- **prompt version + model บันทึกทุก screening** — เทียบผลข้าม prompt version บนคนเดิมได้
 
-## Deploy on Vercel
+## AI layer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ละไฟล์ export `PROMPT_VERSION` และถูกเขียนลง `screenings.prompt_version`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Prompt | หน้าที่ | หมายเหตุ |
+|---|---|---|
+| P1 | JD → เกณฑ์คัดคน | บังคับให้คืน `search_keywords` ที่มีคำไทยที่ใช้จริง ไม่ใช่แค่ศัพท์อังกฤษ |
+| P2 | raw profile → schema เดียวกัน | ห้ามเดา field ที่ไม่มีในต้นฉบับ ให้คืน `null` |
+| P3 | จัดอันดับเทียบเกณฑ์ | batch 10 คน/call, `why_fit` ต้องอ้างข้อมูลจริง, มี `confidence` |
+
+**Prompt iteration ที่เกิดขึ้นจริง:** P2 v1 คำนวณปีประสบการณ์ขาดไป 2–3 ปีทุกโปรไฟล์ (LinkedIn ที่เริ่มงาน
+2022-03 ได้ 2.75 ปีแทนที่จะเป็น 4.4) เพราะโมเดลนับ "ถึงปัจจุบัน" จากวันที่ในข้อมูลเทรน
+v2 ส่งวันที่วันนี้เข้าไปใน prompt ตัวเลขจึงตรง
+
+`node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
+
+## Module 1 — Candidate Sourcer (`/sourcing`)
+
+```
+JD → P1 สกัดเกณฑ์ (HR แก้ได้) → ค้นใน DB → P3 จัดอันดับ
+   → พอไหม (>=5 คนที่คะแนน >=7)? ไม่พอ → scrape → P2 normalize → dedupe → วนกลับไปจัดอันดับ
+   → HR อนุมัติ → สร้าง application ที่ stage 'screening'
+```
+
+- scrape ทำงานแบบ async: `POST /api/scrape` คืน id ทันที แล้ว UI poll `GET /api/scrape/:id` ทุก 2 วินาที
+- **ไม่มี `APIFY_TOKEN` = ใช้ `fixtures/*.json` อัตโนมัติ** ตั้ง `USE_FIXTURE_SCRAPER=true` เพื่อบังคับโหมดนี้ตอนอัด demo
+- dedupe: `source_url` / email / เบอร์โทร (normalize `+66`/`0`) → merge อัตโนมัติ;
+  ชื่อคล้าย + บริษัทเดียวกัน → เข้าคิว "รอ HR ยืนยัน" ไม่ merge เอง
+- merge ไม่ทับค่าที่มีอยู่ด้วย `null` และ union `skills[]` — เช็คได้ด้วย `node lib/sourcing/dedupe.check.ts`
+
+### ข้อจำกัดที่รู้ตัว
+
+- **JobBKK**: `robots.txt` ห้าม `/resumes/` และหน้าเรซูเม่ซ่อนชื่อ/เบอร์ไว้หลัง login
+  scraper จริงจึงปิดไว้ (`JOBBKK_LIVE=false`) และโปรไฟล์จาก JobBKK จะไม่มีชื่อ →
+  เข้าคิวรอ HR แทนการสร้าง candidate ผี
+- **Facebook Group**: actor ทางการรองรับเฉพาะกลุ่มสาธารณะ และ keyword search ใช้ไม่ได้ถ้าไม่ล็อกอิน
+  ระบบจึงดึง feed ตามเวลาแล้วกรองโพสต์ประกาศรับสมัคร (ที่ไม่ใช่คนหางาน) ออกเอง
+- **dedupe ข้ามภาษา**: "Nattapong Sriwattana" กับ "ณัฐพงษ์ ศรีวัฒนา" trigram = 0 จับคู่ไม่ได้
+  ต้องอาศัย email/เบอร์โทรเท่านั้น
