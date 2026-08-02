@@ -93,8 +93,8 @@ export function SearchButton({ jobId }: { jobId: string }) {
   return (
     <>
       <fieldset className="flex flex-col gap-1.5 rounded-md border border-line bg-subtle px-2.5 py-2">
-        <legend className="px-1 text-[10.5px] font-semibold tracking-[0.04em] text-faint">ค้นจากแหล่ง</legend>
-        <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[11.5px] text-muted">
+        <legend className="px-1 text-[11.5px] font-semibold tracking-[0.04em] text-faint">ค้นจากแหล่ง</legend>
+        <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[12.5px] text-muted">
           <label className="flex items-center gap-1.5 text-faint">
             <input type="checkbox" checked disabled className="size-3.5 accent-[#2b4c7e]" />
             ฐานข้อมูลเดิม (ค้นก่อนเสมอ)
@@ -125,7 +125,7 @@ export function SearchButton({ jobId }: { jobId: string }) {
           e.preventDefault()
           run(sources, e.currentTarget.form)
         }}
-        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[13px] font-semibold text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
+        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[14px] font-semibold text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
         {busy ? (
           <Spinner className="size-3.5 text-white" />
@@ -139,7 +139,7 @@ export function SearchButton({ jobId }: { jobId: string }) {
       </button>
 
       {!busy && (
-        <div className="text-center text-[10.5px] text-faint">
+        <div className="text-center text-[11.5px] text-faint">
           {sources.length
             ? 'ค้นจากภายนอกใช้เวลาประมาณ 1–3 นาที · ทำงานต่อได้ระหว่างรอ'
             : 'ค้นจากฐานข้อมูลเดิม ใช้เวลาไม่กี่วินาที'}
@@ -160,11 +160,11 @@ export function ScrapeMoreButton({ jobId }: { jobId: string }) {
         onClick={() => run([...SOURCES])}
         className="flex h-[30px] cursor-pointer flex-col justify-center rounded-md bg-accent px-2.5 text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
-        <span className="flex items-center gap-1.5 text-[11.5px]/[1.2] font-semibold">
+        <span className="flex items-center gap-1.5 text-[13.5px]/[1.2] font-semibold">
           {busy && <Spinner className="size-3 text-white" />}
           {busy ? 'กำลังค้นหา…' : 'ค้นหาเพิ่มจากภายนอก'}
         </span>
-        {!busy && <span className="text-[9.5px]/[1.2] opacity-85">LinkedIn · JobBKK · Facebook Group</span>}
+        {!busy && <span className="text-[11.5px]/[1.2] opacity-85">LinkedIn · JobBKK · Facebook Group</span>}
       </button>
       {step !== null && (
         <div className="w-full sm:w-72">

@@ -43,13 +43,13 @@ export function ConfirmButton({
       {open && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/30 p-4">
           <div className="flex w-full max-w-md flex-col gap-3 rounded-lg border border-line bg-card p-4">
-            <div className="text-[13px] font-semibold">{title}</div>
-            {body && <div className="text-[11.5px] text-muted text-pretty">{body}</div>}
+            <div className="text-[14px] font-semibold">{title}</div>
+            {body && <div className="text-[12.5px] text-muted text-pretty">{body}</div>}
 
             {consequences && consequences.length > 0 && (
               <ul className="flex flex-col gap-1 rounded-md bg-warn-soft px-3 py-2">
                 {consequences.map((item) => (
-                  <li key={item} className="text-[11.5px] text-warn">
+                  <li key={item} className="text-[12.5px] text-warn">
                     • {item}
                   </li>
                 ))}
@@ -58,25 +58,25 @@ export function ConfirmButton({
 
             {typeToConfirm && (
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] text-muted">
+                <span className="text-[12px] text-muted">
                   พิมพ์ <b className="font-mono">{typeToConfirm}</b> เพื่อยืนยัน
                 </span>
                 <input
                   autoFocus
                   value={typed}
                   onChange={(e) => setTyped(e.target.value)}
-                  className="h-8 rounded-md border border-line-strong px-2 text-[12px] outline-none focus:border-accent"
+                  className="h-8 rounded-md border border-line-strong px-2 text-[13px] outline-none focus:border-accent"
                 />
               </label>
             )}
 
-            {error && <div className="rounded-md bg-danger-soft px-2.5 py-2 text-[11.5px] text-danger">{error}</div>}
+            {error && <div className="rounded-md bg-danger-soft px-2.5 py-2 text-[12.5px] text-danger">{error}</div>}
 
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => (setOpen(false), setTyped(''), setError(null))}
-                className="h-8 cursor-pointer rounded-md border border-line-strong px-3 text-[11.5px] text-muted"
+                className="h-8 cursor-pointer rounded-md border border-line-strong px-3 text-[12.5px] text-muted"
               >
                 ยกเลิก
               </button>
@@ -94,7 +94,7 @@ export function ConfirmButton({
                     }
                   })
                 }
-                className={`h-8 cursor-pointer rounded-md px-3 text-[11.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`h-8 cursor-pointer rounded-md px-3 text-[12.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
                   danger ? 'bg-danger' : 'bg-accent'
                 }`}
               >

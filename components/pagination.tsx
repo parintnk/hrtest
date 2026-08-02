@@ -30,7 +30,7 @@ export function Pagination({
   const to = Math.min(total, page * pageSize)
 
   return (
-    <div className="flex items-center gap-2 border-t border-line px-3.5 py-2 text-[11.5px]">
+    <div className="flex items-center gap-2 border-t border-line px-3.5 py-2 text-[12.5px]">
       <span className="text-faint">
         {from}–{to} จาก {total}
       </span>

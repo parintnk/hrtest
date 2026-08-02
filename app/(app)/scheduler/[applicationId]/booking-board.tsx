@@ -63,7 +63,7 @@ export function BookingBoard(props: Props) {
   return (
     <div className="mx-auto grid max-w-[1440px] items-start gap-3.5 px-4 py-4 lg:grid-cols-[1fr_402px] lg:px-6">
       <div className="overflow-hidden rounded-lg border border-line bg-card">
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-line px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-line bg-subtle/70 px-4 py-3">
           <div className="flex gap-1">
             <Link href={shiftWeek(-1)} className="flex size-6.5 items-center justify-center rounded-md border border-line-strong no-underline" aria-label="สัปดาห์ก่อน">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -76,15 +76,15 @@ export function BookingBoard(props: Props) {
               </svg>
             </Link>
           </div>
-          <div className="text-[12.5px] font-semibold">
+          <div className="text-[13.5px] font-semibold">
             {new Date(props.days[0]).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })} –{' '}
             {new Date(props.days[4]).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}
           </div>
-          <Link href="?" className="flex h-6 items-center rounded-md border border-line-strong px-2 text-[11px] text-muted no-underline">
+          <Link href="?" className="flex h-6 items-center rounded-md border border-line-strong px-2 text-[12px] text-muted no-underline">
             สัปดาห์นี้
           </Link>
           <div className="flex-1" />
-          <div className="text-[11px] text-faint">
+          <div className="text-[12px] text-faint">
             {props.googleConnected ? 'ซ้อนปฏิทิน Google ของผู้เข้าร่วม · ' : ''}เวลาไทย (GMT+7)
           </div>
         </div>
@@ -99,11 +99,11 @@ export function BookingBoard(props: Props) {
                 key={day}
                 className={`flex-1 border-l border-line py-1.5 text-center ${isToday ? 'bg-accent-soft' : ''}`}
               >
-                <div className={`text-[10.5px] ${isToday ? 'text-accent' : 'text-faint'}`}>
+                <div className={`text-[11.5px] ${isToday ? 'text-accent' : 'text-faint'}`}>
                   {DAY_NAMES[i]}
                   {isToday && ' · วันนี้'}
                 </div>
-                <div className={`text-[12.5px] font-semibold ${isToday ? 'text-accent' : ''}`}>
+                <div className={`text-[13.5px] font-semibold ${isToday ? 'text-accent' : ''}`}>
                   {date.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
                 </div>
               </div>
@@ -113,7 +113,7 @@ export function BookingBoard(props: Props) {
 
         {props.hours.map((hour) => (
           <div key={hour} className="flex h-11 border-b border-line last:border-b-0">
-            <div className="w-[54px] flex-none pt-1 pr-2 text-right font-mono text-[10.5px] text-faint">
+            <div className="w-[54px] flex-none pt-1 pr-2 text-right font-mono text-[11.5px] text-faint">
               {String(hour).padStart(2, '0')}:00
             </div>
             {props.days.map((day) => {
@@ -133,15 +133,15 @@ export function BookingBoard(props: Props) {
                 <div key={`${day}-${hour}`} className="flex-1 border-l border-line p-0.5">
                   {event ? (
                     <div className="h-full rounded border-l-2 border-faint bg-[#f2f1ed] px-1.5 py-1">
-                      <div className="truncate text-[10.5px] font-semibold">{event.label}</div>
-                      <div className="text-[9.5px] text-muted">
+                      <div className="truncate text-[11.5px] font-semibold">{event.label}</div>
+                      <div className="text-[10.5px] text-muted">
                         {new Date(event.startsAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}
                       </div>
                     </div>
                   ) : isSelected ? (
                     <div className="flex h-full flex-col justify-center rounded border border-accent bg-accent-soft px-1.5">
-                      <div className="text-[10.5px] font-semibold text-accent">{props.candidateName}</div>
-                      <div className="text-[9.5px] text-accent">
+                      <div className="text-[11.5px] font-semibold text-accent">{props.candidateName}</div>
+                      <div className="text-[10.5px] text-accent">
                         {String(hour).padStart(2, '0')}:00 · ช่องที่เลือก
                       </div>
                     </div>
@@ -150,7 +150,7 @@ export function BookingBoard(props: Props) {
                       type="button"
                       disabled={past}
                       onClick={() => setSelected(slotIso)}
-                      className={`size-full rounded text-left text-[9.5px] disabled:cursor-not-allowed ${
+                      className={`size-full rounded text-left text-[10.5px] disabled:cursor-not-allowed ${
                         busySlot ? 'border border-dashed border-faint bg-subtle text-faint' : 'hover:bg-accent-soft'
                       } ${past ? 'opacity-40' : 'cursor-pointer'}`}
                     >
@@ -163,7 +163,7 @@ export function BookingBoard(props: Props) {
           </div>
         ))}
 
-        <div className="px-3.5 py-2 text-[11px] text-faint">
+        <div className="px-3.5 py-2 text-[12px] text-faint">
           คลิกช่องว่างเพื่อเลือกเวลา · ช่องเทาคือนัดที่มีอยู่แล้ว ช่องเส้นประคือติดประชุมในปฏิทิน Google
         </div>
       </div>
@@ -177,8 +177,8 @@ export function BookingBoard(props: Props) {
         <input type="hidden" name="attendees" value={attendees} />
 
         {allConflicts.length > 0 && (
-          <div className="rounded-lg border border-warn bg-warn-soft px-3.5 py-3">
-            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-warn">
+          <div className="rounded-lg border border-warn bg-warn-soft px-4 py-3.5">
+            <div className="flex items-center gap-1.5 text-[13px] font-semibold text-warn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M12 3l9 16H3z" />
                 <path d="M12 9v4" />
@@ -186,7 +186,7 @@ export function BookingBoard(props: Props) {
               เวลานี้ชนกับนัดที่มีอยู่
             </div>
             {allConflicts.map((conflict) => (
-              <div key={`${conflict.interview_id}-${conflict.email}`} className="pt-1 text-[11.5px] text-pretty">
+              <div key={`${conflict.interview_id}-${conflict.email}`} className="pt-1 text-[12.5px] text-pretty">
                 {new Date(conflict.starts_at).toLocaleString('th-TH', {
                   day: 'numeric',
                   month: 'short',
@@ -196,24 +196,24 @@ export function BookingBoard(props: Props) {
                 ทับกับนัดของ {conflict.candidate} ({conflict.email})
               </div>
             ))}
-            <div className="pt-1.5 text-[11px] text-warn">
+            <div className="pt-1.5 text-[12px] text-warn">
               ถ้าผู้เข้าร่วมคนนั้นไม่จำเป็นต้องอยู่ทั้ง session กดยืนยันต่อได้เลย
             </div>
           </div>
         )}
 
         {state?.error && (
-          <div className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-[11.5px] text-danger">{state.error}</div>
+          <div className="rounded-lg bg-danger-soft px-4 py-3 text-[12.5px] text-danger">{state.error}</div>
         )}
 
         <div className="rounded-lg border border-line bg-card">
-          <div className="border-b border-line px-3.5 py-2.5 text-[12px] font-semibold">รายละเอียดนัด</div>
-          <div className="flex flex-col gap-2.5 px-3.5 py-3">
+          <div className="border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold">รายละเอียดนัด</div>
+          <div className="flex flex-col gap-2.5 px-4 py-3.5">
             <Field label="ประเภท">
               <select
                 value={kind}
                 onChange={(e) => setKind(e.target.value as typeof kind)}
-                className="h-7 w-full rounded-md border border-line-strong bg-card px-2 text-[11.5px] outline-none"
+                className="h-7 w-full rounded-md border border-line-strong bg-card px-2 text-[12.5px] outline-none"
               >
                 <option value="prescreen_call">Prescreen call</option>
                 <option value="first_interview">First interview</option>
@@ -223,7 +223,7 @@ export function BookingBoard(props: Props) {
               <select
                 value={minutes}
                 onChange={(e) => setMinutes(Number(e.target.value))}
-                className="h-7 w-full rounded-md border border-line-strong bg-card px-2 text-[11.5px] outline-none"
+                className="h-7 w-full rounded-md border border-line-strong bg-card px-2 text-[12.5px] outline-none"
               >
                 {[30, 45, 60, 90].map((value) => (
                   <option key={value} value={value}>
@@ -236,13 +236,13 @@ export function BookingBoard(props: Props) {
               <input
                 value={attendees}
                 onChange={(e) => setAttendees(e.target.value)}
-                className="h-7 w-full rounded-md border border-line-strong px-2 text-[11.5px] outline-none focus:border-accent"
+                className="h-7 w-full rounded-md border border-line-strong px-2 text-[12.5px] outline-none focus:border-accent"
               />
             </Field>
-            <div className="text-[10.5px] text-faint">
+            <div className="text-[11.5px] text-faint">
               ผู้สมัคร {props.candidateEmail ?? '(ไม่มีอีเมล)'} จะถูกใส่ใน invite อัตโนมัติ
             </div>
-            <div className="rounded-md bg-subtle px-2.5 py-2 text-[11.5px]">
+            <div className="rounded-md bg-subtle px-2.5 py-2 text-[12.5px]">
               {selected ? (
                 <>
                   เลือกไว้:{' '}
@@ -265,33 +265,33 @@ export function BookingBoard(props: Props) {
         </div>
 
         <div className="rounded-lg border border-line bg-card">
-          <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-            <div className="text-[12px] font-semibold">คำอธิบายที่จะส่งไปกับ invite</div>
+          <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+            <div className="text-[13px] font-semibold">คำอธิบายที่จะส่งไปกับ invite</div>
             <div className="flex-1" />
-            {props.questionSource && <div className="text-[10px] text-faint">{props.questionSource}</div>}
+            {props.questionSource && <div className="text-[11px] text-faint">{props.questionSource}</div>}
           </div>
           <textarea
             value={agenda}
             onChange={(e) => setAgenda(e.target.value)}
             rows={10}
-            className="w-full resize-y bg-transparent px-3.5 py-3 text-[11.5px]/[1.6] outline-none"
+            className="w-full resize-y bg-transparent px-4 py-3.5 text-[13.5px]/[1.6] outline-none"
           />
         </div>
 
-        <div className="rounded-lg border border-line bg-card px-3.5 py-3">
+        <div className="rounded-lg border border-line bg-card px-4 py-3.5">
           <div className="flex items-center gap-2">
-            <div className="text-[12px] font-semibold">Google Meet</div>
+            <div className="text-[13px] font-semibold">Google Meet</div>
             <div className="flex-1" />
             {props.googleConnected ? (
-              <span className="text-[11px] text-[#2e6b4f]">จะสร้างลิงก์ให้อัตโนมัติตอนกดยืนยัน</span>
+              <span className="text-[12px] text-[#2e6b4f]">จะสร้างลิงก์ให้อัตโนมัติตอนกดยืนยัน</span>
             ) : (
-              <a href="/api/google/connect" className="text-[11px] no-underline">
+              <a href="/api/google/connect" className="text-[12px] no-underline">
                 เชื่อม Google เพื่อให้มี Meet link
               </a>
             )}
           </div>
           {props.currentInterview?.meetUrl && (
-            <div className="pt-1.5 font-mono text-[11px] text-muted">{props.currentInterview.meetUrl}</div>
+            <div className="pt-1.5 font-mono text-[12px] text-muted">{props.currentInterview.meetUrl}</div>
           )}
         </div>
 
@@ -308,7 +308,7 @@ export function BookingBoard(props: Props) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">{label}</span>
+      <span className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">{label}</span>
       {children}
     </label>
   )
@@ -323,14 +323,14 @@ function Confirm({ hasConflicts, disabled }: { hasConflicts: boolean; disabled: 
         name="force"
         value={hasConflicts ? '1' : '0'}
         disabled={disabled || pending}
-        className={`flex h-9 cursor-pointer items-center justify-center rounded-md text-[12.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`flex h-9 cursor-pointer items-center justify-center rounded-md text-[13.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
           hasConflicts ? 'bg-warn' : 'bg-accent'
         }`}
       >
         {pending ? 'กำลังสร้างนัด…' : hasConflicts ? 'ยืนยันแม้เวลาชน · ส่ง invite' : 'ยืนยันและส่ง invite'}
       </button>
       {hasConflicts && (
-        <div className="text-center text-[10.5px] text-faint">
+        <div className="text-center text-[11.5px] text-faint">
           ผู้เข้าร่วมจะเห็นว่าเวลานี้ทับกับนัดเดิมของตัวเอง
         </div>
       )}
@@ -362,11 +362,11 @@ function RescheduleButtons({
             await rescheduleInterview(fd)
           })
         }
-        className="flex h-9 cursor-pointer items-center justify-center rounded-md bg-accent text-[12.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-9 cursor-pointer items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? 'กำลังเลื่อนนัด…' : 'เลื่อนนัดไปเวลาที่เลือก'}
       </button>
-      <div className="text-center text-[10.5px] text-faint">
+      <div className="text-center text-[11.5px] text-faint">
         นัดเดิมยังอยู่ ระบบจะอัปเดต event เดิมบน Google Calendar ให้
       </div>
     </div>

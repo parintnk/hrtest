@@ -201,8 +201,8 @@ function preview(payload: unknown) {
 function Empty({ title, body }: { title: string; body: string }) {
   return (
     <div className="m-[18px] flex flex-col gap-1 rounded-lg border border-dashed border-line-strong bg-card p-6">
-      <div className="text-[13px] font-semibold">{title}</div>
-      <div className="text-[11.5px] text-muted">{body}</div>
+      <div className="text-[14px] font-semibold">{title}</div>
+      <div className="text-[12.5px] text-muted">{body}</div>
     </div>
   )
 }
@@ -217,15 +217,15 @@ function JdCard({
   return (
     <form action={extractCriteria} className="rounded-lg border border-line bg-card">
       <input type="hidden" name="job_id" value={job.id} />
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
-        <div className="text-[12px] font-semibold">Job description</div>
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+        <div className="text-[13px] font-semibold">Job description</div>
         {jobs.length > 1 ? (
           <div className="flex flex-wrap justify-end gap-1">
             {jobs.map((j) => (
               <Link
                 key={j.id}
                 href={`/sourcing?job=${j.id}`}
-                className={`rounded px-1.5 py-0.5 text-[11px] no-underline ${
+                className={`rounded px-1.5 py-0.5 text-[12px] no-underline ${
                   j.id === job.id ? 'bg-accent-soft font-semibold text-accent' : 'text-faint'
                 }`}
               >
@@ -234,19 +234,19 @@ function JdCard({
             ))}
           </div>
         ) : (
-          <div className="text-[11px] text-faint">{job.title}</div>
+          <div className="text-[12px] text-faint">{job.title}</div>
         )}
       </div>
-      <div className="px-3.5 py-3">
+      <div className="px-4 py-3.5">
         <textarea
           name="jd_text"
           defaultValue={job.jd_text}
           rows={8}
-          className="h-[132px] w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[11.5px]/[1.65] text-muted outline-none focus:border-accent"
+          className="h-[132px] w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[13.5px]/[1.65] text-muted outline-none focus:border-accent"
         />
         <div className="flex items-center justify-between pt-2">
-          <div className="text-[10.5px] text-faint">{job.jd_text.length.toLocaleString()} ตัวอักษร</div>
-          <SubmitButton className="text-[11.5px] font-semibold text-accent" pendingText="กำลังวิเคราะห์…">
+          <div className="text-[11.5px] text-faint">{job.jd_text.length.toLocaleString()} ตัวอักษร</div>
+          <SubmitButton className="text-[12.5px] font-semibold text-accent" pendingText="กำลังวิเคราะห์…">
             วิเคราะห์ใหม่
           </SubmitButton>
         </div>
@@ -259,8 +259,8 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
   if (!criteria) {
     return (
       <div className="flex flex-col gap-1.5 rounded-lg border border-dashed border-line-strong bg-card px-3.5 py-5 text-center">
-        <div className="text-[12px] font-semibold">ยังไม่ได้สกัดเกณฑ์จาก JD</div>
-        <div className="text-[11px] text-muted">กด “วิเคราะห์ใหม่” ด้านบน เพื่อให้ AI อ่าน JD แล้วสรุปเกณฑ์คัดคน</div>
+        <div className="text-[13px] font-semibold">ยังไม่ได้สกัดเกณฑ์จาก JD</div>
+        <div className="text-[12px] text-muted">กด “วิเคราะห์ใหม่” ด้านบน เพื่อให้ AI อ่าน JD แล้วสรุปเกณฑ์คัดคน</div>
       </div>
     )
   }
@@ -273,16 +273,16 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
         <input key={flag} type="hidden" name="red_flags" value={flag} />
       ))}
 
-      <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-        <div className="text-[12px] font-semibold">เกณฑ์ที่สกัดจาก JD</div>
-        <span className="inline-flex items-center gap-1 rounded border border-dashed border-accent bg-accent-soft px-1.5 py-px text-[10px] font-semibold text-accent">
+      <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+        <div className="text-[13px] font-semibold">เกณฑ์ที่สกัดจาก JD</div>
+        <span className="inline-flex items-center gap-1 rounded border border-dashed border-accent bg-accent-soft px-1.5 py-px text-[11px] font-semibold text-accent">
           <Sparkle /> AI
         </span>
         <div className="flex-1" />
-        <div className="text-[10.5px] text-faint">แก้/ลบ/เพิ่มได้ก่อนค้นหา</div>
+        <div className="text-[11.5px] text-faint">แก้/ลบ/เพิ่มได้ก่อนค้นหา</div>
       </div>
 
-      <div className="flex flex-col gap-2.5 px-3.5 py-3">
+      <div className="flex flex-col gap-2.5 px-4 py-3.5">
         <ChipField
           label="ทักษะที่ต้องมี"
           field="must"
@@ -301,7 +301,7 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
 
         <div className="flex gap-2.5">
           <Field label="ประสบการณ์ (ปี)">
-            <div className="flex h-7 items-center gap-1 rounded-md border border-line-strong px-2 text-[11.5px]">
+            <div className="flex h-7 items-center gap-1 rounded-md border border-line-strong px-2 text-[12.5px]">
               <input
                 name="min_years"
                 defaultValue={criteria.min_years ?? ''}
@@ -323,7 +323,7 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
             <select
               name="seniority"
               defaultValue={criteria.seniority}
-              className="h-7 rounded-md border border-line-strong bg-card px-2 text-[11.5px] outline-none"
+              className="h-7 rounded-md border border-line-strong bg-card px-2 text-[12.5px] outline-none"
             >
               {['intern', 'junior', 'mid', 'senior', 'lead', 'principal'].map((s) => (
                 <option key={s} value={s}>
@@ -338,7 +338,7 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
           <input
             name="locations"
             defaultValue={(criteria.locations ?? []).join(', ')}
-            className="h-7 w-full rounded-md border border-line-strong px-2 text-[11.5px] outline-none focus:border-accent"
+            className="h-7 w-full rounded-md border border-line-strong px-2 text-[12.5px] outline-none focus:border-accent"
           />
         </Field>
 
@@ -362,7 +362,7 @@ function CriteriaCard({ jobId, criteria }: { jobId: string; criteria: JobCriteri
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-1 flex-col gap-1.5">
-      <div className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">{label}</div>
+      <div className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">{label}</div>
       {children}
     </div>
   )
@@ -385,12 +385,12 @@ function ChipField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">{label}</div>
+      <div className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">{label}</div>
       <div className="flex flex-wrap gap-1.5">
         {values.map((value) => (
           <span
             key={value}
-            className={`flex h-6 items-center gap-1.5 rounded-[5px] border px-1.5 text-[11.5px] ${
+            className={`flex h-6 items-center gap-1.5 rounded-[5px] border px-1.5 text-[12.5px] ${
               muted ? 'border-line bg-subtle text-muted' : 'border-line-strong bg-card'
             }`}
           >
@@ -410,7 +410,7 @@ function ChipField({
         <input
           name={addName}
           placeholder="+ เพิ่ม"
-          className="h-6 w-24 rounded-[5px] border border-dashed border-line-strong px-1.5 text-[11.5px] text-muted outline-none placeholder:text-faint focus:border-accent"
+          className="h-6 w-24 rounded-[5px] border border-dashed border-line-strong px-1.5 text-[12.5px] text-muted outline-none placeholder:text-faint focus:border-accent"
         />
       </div>
     </div>

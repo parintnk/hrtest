@@ -18,7 +18,7 @@ export function SkeletonRows({ rows = 6 }: { rows?: number }) {
   return (
     <div className="flex flex-col rounded-lg border border-line bg-card">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="flex items-center gap-3 border-b border-line px-3.5 py-3 last:border-b-0">
+        <div key={i} className="flex items-center gap-3 border-b border-line px-4 py-3.5 last:border-b-0">
           <Skeleton className="size-8 rounded-full" />
           <div className="flex flex-1 flex-col gap-1.5">
             <Skeleton className="h-3 w-40" />

@@ -115,14 +115,14 @@ export default async function BookingPage({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/scheduler"
-              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
+              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[13px] text-muted no-underline transition hover:border-accent hover:text-accent"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 6l-6 6 6 6" />
               </svg>
               กลับ
             </Link>
-        <div className="flex items-center gap-2 text-[11.5px] text-muted">
+        <div className="flex items-center gap-2 text-[12.5px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="inline-block size-2 rounded-[2px] border border-line-strong bg-line" />
             นัดที่มีอยู่

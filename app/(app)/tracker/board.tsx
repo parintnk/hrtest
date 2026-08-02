@@ -116,8 +116,8 @@ export function Board({ cards }: { cards: Card[] }) {
 
         <div className="flex min-w-[200px] flex-col gap-2">
           <div className="flex items-center gap-1.5 px-0.5">
-            <div className="text-[11.5px] font-semibold">Hired / Rejected</div>
-            <div className="rounded-[3px] bg-line px-1.5 font-mono text-[10.5px] text-muted">
+            <div className="text-[12.5px] font-semibold">Hired / Rejected</div>
+            <div className="rounded-[3px] bg-line px-1.5 font-mono text-[11.5px] text-muted">
               {byStage('hired').length} / {byStage('rejected').length}
             </div>
           </div>
@@ -136,7 +136,7 @@ export function Board({ cards }: { cards: Card[] }) {
           <div className="w-[212px] rotate-[-2.2deg] rounded-md border border-accent bg-card px-2.5 py-2 shadow-[0_8px_20px_rgba(26,26,24,0.18)]">
             <CardBody card={dragging} />
             {over && over !== dragging.stage && (
-              <div className="border-t border-line pt-1.5 text-[10px] text-accent">
+              <div className="border-t border-line pt-1.5 text-[11px] text-accent">
                 ย้ายไป {STAGE_LABEL[over]}
               </div>
             )}
@@ -178,16 +178,16 @@ function Column({
   return (
     <div className="flex min-w-[200px] flex-col gap-2">
       <div className="flex items-center gap-1.5 px-0.5">
-        <div className={`text-[11.5px] font-semibold ${active ? 'text-accent' : ''}`}>{label}</div>
+        <div className={`text-[12.5px] font-semibold ${active ? 'text-accent' : ''}`}>{label}</div>
         <div
-          className={`rounded-[3px] px-1.5 font-mono text-[10.5px] ${
+          className={`rounded-[3px] px-1.5 font-mono text-[11.5px] ${
             active ? 'bg-accent text-white' : 'bg-line text-muted'
           }`}
         >
           {cards.length}
         </div>
         <div className="flex-1" />
-        {active && <div className="text-[10px] font-semibold text-accent">วางที่นี่</div>}
+        {active && <div className="text-[11px] font-semibold text-accent">วางที่นี่</div>}
       </div>
       <div
         ref={setNodeRef}
@@ -200,7 +200,7 @@ function Column({
           <DraggableCard key={card.applicationId} card={card} onSelect={onSelect} />
         ))}
         {!cards.length && !dragging && (
-          <div className="px-1 pt-1 text-center text-[10.5px] text-faint">ยังไม่มีใบสมัครใน stage นี้</div>
+          <div className="px-1 pt-1 text-center text-[11.5px] text-faint">ยังไม่มีใบสมัครใน stage นี้</div>
         )}
       </div>
     </div>
@@ -213,7 +213,7 @@ function DropZone({ stage, active, visible, label }: { stage: Stage; active: boo
   return (
     <div
       ref={setNodeRef}
-      className={`flex h-10 items-center justify-center rounded-md border border-dashed text-[11px] ${
+      className={`flex h-10 items-center justify-center rounded-md border border-dashed text-[12px] ${
         active ? 'border-accent bg-[#e3eaf4] font-semibold text-accent' : 'border-line-strong text-faint'
       }`}
     >
@@ -238,7 +238,7 @@ function DraggableCard({ card, onSelect }: { card: Card; onSelect: (id: string, 
       <CardBody card={card} />
 
       {card.interviewAt && (
-        <div className="border-t border-line pt-1.5 text-[10px] text-accent">
+        <div className="border-t border-line pt-1.5 text-[11px] text-accent">
           นัดแล้ว ·{' '}
           {new Date(card.interviewAt).toLocaleString('th-TH', {
             weekday: 'short',
@@ -252,13 +252,13 @@ function DraggableCard({ card, onSelect }: { card: Card; onSelect: (id: string, 
         {card.screeningId ? (
           <Link
             href={`/score-card/${card.screeningId}`}
-            className="text-[10px] font-semibold no-underline"
+            className="text-[11px] font-semibold no-underline"
             onPointerDown={(e) => e.stopPropagation()}
           >
             ดูผลประเมิน CV
           </Link>
         ) : (
-          <span className="text-[10px] text-faint">ยังไม่ได้ประเมิน CV</span>
+          <span className="text-[11px] text-faint">ยังไม่ได้ประเมิน CV</span>
         )}
         <div className="flex-1" />
         {/* fallback สำหรับมือถือที่ลากไม่ถนัด */}
@@ -267,7 +267,7 @@ function DraggableCard({ card, onSelect }: { card: Card; onSelect: (id: string, 
           value={card.stage}
           onPointerDown={(e) => e.stopPropagation()}
           onChange={(e) => onSelect(card.applicationId, e.target.value as Stage)}
-          className="rounded border border-line-strong bg-card px-1 text-[10px] text-muted lg:hidden"
+          className="rounded border border-line-strong bg-card px-1 text-[11px] text-muted lg:hidden"
         >
           {STAGES.map((stage) => (
             <option key={stage} value={stage}>
@@ -288,19 +288,19 @@ function CardBody({ card }: { card: Card }) {
         <div className="flex size-5 flex-none items-center justify-center rounded-full bg-accent-soft text-[9px] font-semibold text-accent">
           {card.name.slice(0, 2)}
         </div>
-        <div className="truncate text-[12px] font-semibold">{card.name}</div>
+        <div className="truncate text-[13px] font-semibold">{card.name}</div>
       </div>
-      <div className="truncate text-[10.5px] text-faint">{card.jobTitle}</div>
+      <div className="truncate text-[11.5px] text-faint">{card.jobTitle}</div>
       <div className="flex items-center gap-1.5">
-        {card.score != null && <span className="font-mono text-[11px] font-semibold">{card.score.toFixed(1)}</span>}
+        {card.score != null && <span className="font-mono text-[12px] font-semibold">{card.score.toFixed(1)}</span>}
         {card.source && (
-          <span className="rounded-[3px] border border-line px-1 text-[9.5px] text-muted">
+          <span className="rounded-[3px] border border-line px-1 text-[10.5px] text-muted">
             {SOURCE_LABEL[card.source] ?? card.source}
           </span>
         )}
         <div className="flex-1" />
         {stale ? (
-          <span className="flex items-center gap-1 rounded-[3px] bg-warn-soft px-1 font-mono text-[10px] text-warn">
+          <span className="flex items-center gap-1 rounded-[3px] bg-warn-soft px-1 font-mono text-[11px] text-warn">
             <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M12 3l9 16H3z" />
               <path d="M12 9v4" />
@@ -308,7 +308,7 @@ function CardBody({ card }: { card: Card }) {
             {card.daysInStage} ว.
           </span>
         ) : (
-          <span className="font-mono text-[10px] text-faint">{card.daysInStage} ว.</span>
+          <span className="font-mono text-[11px] text-faint">{card.daysInStage} ว.</span>
         )}
       </div>
     </>
@@ -327,20 +327,20 @@ function ClosedCard({ card }: { card: Card }) {
         >
           {card.name.slice(0, 2)}
         </div>
-        <div className="truncate text-[12px] font-semibold">{card.name}</div>
+        <div className="truncate text-[13px] font-semibold">{card.name}</div>
       </div>
-      <div className="truncate text-[10.5px] text-faint">{card.jobTitle}</div>
+      <div className="truncate text-[11.5px] text-faint">{card.jobTitle}</div>
       <div className="flex items-center gap-1.5">
         <span
           title={card.rejectReason ?? undefined}
-          className={`max-w-[130px] truncate rounded-[3px] px-1.5 text-[9.5px] font-semibold ${
+          className={`max-w-[130px] truncate rounded-[3px] px-1.5 text-[10.5px] font-semibold ${
             hired ? 'bg-[#eaf2ed] text-[#2e6b4f]' : 'bg-danger-soft text-danger'
           }`}
         >
           {hired ? 'รับแล้ว' : (card.rejectReason ?? 'ไม่ผ่าน')}
         </span>
         <div className="flex-1" />
-        <span className="font-mono text-[10px] text-faint">
+        <span className="font-mono text-[11px] text-faint">
           {new Date(card.appliedAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
         </span>
       </div>
@@ -361,8 +361,8 @@ function RejectDialog({
   return (
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/30 p-4">
       <div className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-card p-4">
-        <div className="text-[13px] font-semibold">ไม่ผ่าน — {card.name}</div>
-        <div className="text-[11.5px] text-muted">
+        <div className="text-[14px] font-semibold">ไม่ผ่าน — {card.name}</div>
+        <div className="text-[12.5px] text-muted">
           บันทึกเหตุผลไว้ด้วย จะได้ไม่ถูกดึงกลับมาใน sourcing รอบหน้า และทีมอ่านย้อนหลังได้
         </div>
         <textarea
@@ -371,20 +371,20 @@ function RejectDialog({
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="เช่น ขาดประสบการณ์ automation ระดับ production"
-          className="w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[11.5px] outline-none focus:border-accent"
+          className="w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[12.5px] outline-none focus:border-accent"
         />
         <div className="flex justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="h-8 cursor-pointer rounded-md border border-line-strong px-3 text-[11.5px] text-muted"
+            className="h-8 cursor-pointer rounded-md border border-line-strong px-3 text-[12.5px] text-muted"
           >
             ยกเลิก
           </button>
           <button
             type="button"
             onClick={() => onConfirm(reason)}
-            className="h-8 cursor-pointer rounded-md bg-danger px-3 text-[11.5px] font-semibold text-white"
+            className="h-8 cursor-pointer rounded-md bg-danger px-3 text-[12.5px] font-semibold text-white"
           >
             บันทึกว่าไม่ผ่าน
           </button>

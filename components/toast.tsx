@@ -91,13 +91,13 @@ function ToastCard({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
       <div className="flex flex-1 items-start gap-2 px-3 py-2.5">
         <span className="mt-px flex-none">{style.icon}</span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className="text-[12px] font-semibold">{toast.title}</div>
-          {toast.detail && <div className="text-[11px] text-muted text-pretty">{toast.detail}</div>}
+          <div className="text-[13px] font-semibold">{toast.title}</div>
+          {toast.detail && <div className="text-[12px] text-muted text-pretty">{toast.detail}</div>}
           {toast.action && (
             <button
               type="button"
               onClick={() => (toast.action!.onClick(), onDismiss())}
-              className="mt-1 cursor-pointer self-start text-[11px] font-semibold text-accent underline"
+              className="mt-1 cursor-pointer self-start text-[12px] font-semibold text-accent underline"
             >
               {toast.action.label}
             </button>

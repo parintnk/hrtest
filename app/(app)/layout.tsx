@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <ToastProvider>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-[12px] focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-[13px] focus:text-white"
       >
         ข้ามไปเนื้อหาหลัก
       </a>

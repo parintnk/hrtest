@@ -25,9 +25,9 @@ export function StepProgress({
     <div className="flex flex-col gap-2 rounded-md border border-accent bg-accent-soft px-3 py-2.5">
       <div className="flex items-center gap-2">
         <Spinner />
-        <span className="text-[11.5px] font-semibold text-accent">{steps[Math.min(current, steps.length - 1)]}</span>
+        <span className="text-[12.5px] font-semibold text-accent">{steps[Math.min(current, steps.length - 1)]}</span>
         <div className="flex-1" />
-        <span className="font-mono text-[10.5px] text-accent tabular-nums">
+        <span className="font-mono text-[11.5px] text-accent tabular-nums">
           {done}/{steps.length}
           {startedAt ? ` · ${elapsed}s` : ''}
         </span>
@@ -47,7 +47,7 @@ export function StepProgress({
         />
       </div>
 
-      {note && <div className="text-[10.5px] text-accent/80 text-pretty">{note}</div>}
+      {note && <div className="text-[11.5px] text-accent/80 text-pretty">{note}</div>}
     </div>
   )
 }
@@ -59,9 +59,9 @@ export function IndeterminateBar({ label, startedAt }: { label: string; startedA
     <div className="flex flex-col gap-2 rounded-md border border-accent bg-accent-soft px-3 py-2.5">
       <div className="flex items-center gap-2">
         <Spinner />
-        <span className="text-[11.5px] font-semibold text-accent text-pretty">{label}</span>
+        <span className="text-[12.5px] font-semibold text-accent text-pretty">{label}</span>
         <div className="flex-1" />
-        {startedAt && <span className="font-mono text-[10.5px] text-accent tabular-nums">{elapsed}s</span>}
+        {startedAt && <span className="font-mono text-[11.5px] text-accent tabular-nums">{elapsed}s</span>}
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-white/70">
         <div className="h-full w-1/3 animate-[slide_1.4s_ease-in-out_infinite] rounded-full bg-accent motion-reduce:w-full motion-reduce:animate-none" />

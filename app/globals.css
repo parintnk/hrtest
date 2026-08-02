@@ -45,6 +45,14 @@
     background: var(--color-surface);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    /* ภาษาไทยมีสระบนล่าง ถ้า line-height ต่ำจะชนกันจนอ่านยาก */
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
   }
 
   a {

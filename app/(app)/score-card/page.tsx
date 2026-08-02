@@ -39,15 +39,15 @@ export default async function ScoreCardListPage({ searchParams }: { searchParams
       />
 
       <div className="flex flex-col rounded-lg border border-line bg-card">
-        <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-          <div className="text-[12.5px] font-semibold">ผลประเมิน CV ล่าสุด</div>
-          <div className="text-[11.5px] text-faint">{total ?? screenings?.length ?? 0} รายการ</div>
+        <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+          <div className="text-[13.5px] font-semibold">ผลประเมิน CV ล่าสุด</div>
+          <div className="text-[12.5px] text-faint">{total ?? screenings?.length ?? 0} รายการ</div>
         </div>
 
         {!screenings?.length ? (
           <div className="flex flex-col gap-1 px-3.5 py-8 text-center">
-            <div className="text-[13px] font-semibold">ยังไม่มีผลประเมิน</div>
-            <div className="text-[11.5px] text-muted">
+            <div className="text-[14px] font-semibold">ยังไม่มีผลประเมิน</div>
+            <div className="text-[12.5px] text-muted">
               อัปโหลด CV ทางซ้าย ระบบจะให้คะแนน 3 ด้าน พร้อมคำถามที่ควรถามในรอบ prescreen
             </div>
           </div>
@@ -61,25 +61,25 @@ export default async function ScoreCardListPage({ searchParams }: { searchParams
               <Link
                 key={row.id}
                 href={`/score-card/${row.id}`}
-                className="flex items-start gap-3 border-b border-line px-3.5 py-3 no-underline last:border-b-0 hover:bg-subtle"
+                className="flex items-start gap-3 border-b border-line px-4 py-3.5 no-underline last:border-b-0 hover:bg-subtle"
               >
                 <div className="flex w-12 flex-none flex-col items-center">
-                  <span className="font-mono text-[18px] font-semibold text-ink">
+                  <span className="font-mono text-[19px] font-semibold text-ink">
                     {Number(row.overall_score ?? 0).toFixed(1)}
                   </span>
-                  <span className="text-[9.5px] text-faint">/10</span>
+                  <span className="text-[10.5px] text-faint">/10</span>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13px] font-semibold text-ink">{candidate?.full_name ?? '—'}</span>
-                    <span className="text-[11px] text-muted">{job?.title}</span>
-                    <span className={`rounded border px-1.5 py-px text-[10.5px] font-semibold ${rec.className}`}>
+                    <span className="text-[14px] font-semibold text-ink">{candidate?.full_name ?? '—'}</span>
+                    <span className="text-[12px] text-muted">{job?.title}</span>
+                    <span className={`rounded border px-1.5 py-px text-[11.5px] font-semibold ${rec.className}`}>
                       {rec.label}
                     </span>
                   </div>
-                  <div className="line-clamp-2 text-[11.5px] text-muted text-pretty">{scores.summary}</div>
+                  <div className="line-clamp-2 text-[12.5px] text-muted text-pretty">{scores.summary}</div>
                 </div>
-                <div className="flex-none text-[10.5px] text-faint">
+                <div className="flex-none text-[11.5px] text-faint">
                   {new Date(row.created_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
                 </div>
               </Link>

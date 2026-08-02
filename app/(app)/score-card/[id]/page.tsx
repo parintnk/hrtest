@@ -103,7 +103,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/score-card"
-              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
+              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[13px] text-muted no-underline transition hover:border-accent hover:text-accent"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 6l-6 6 6 6" />
@@ -115,7 +115,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             href={cvUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
+            className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[13px] text-muted no-underline transition hover:border-accent hover:text-accent"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M6 3h8l4 4v14H6z" />
@@ -127,7 +127,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             <form action={generateBrief}>
               <input type="hidden" name="screening_id" value={screening.id} />
               <SubmitButton
-                className="h-8 rounded-md bg-accent px-3 text-[12px] font-semibold text-white hover:bg-accent-ink"
+                className="h-8 rounded-md bg-accent px-3 text-[13px] font-semibold text-white hover:bg-accent-ink"
                 pendingText="กำลังสรุป…"
               >
                 {brief ? 'สร้างสรุปใหม่' : 'สร้างสรุปสำหรับทีมสัมภาษณ์'}
@@ -141,30 +141,30 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
         <div className="flex flex-col gap-3.5">
           <div className="flex flex-col rounded-lg border border-line-strong bg-card md:flex-row">
             <div className="flex w-full flex-none flex-col gap-2 border-b border-line px-[18px] py-4 md:w-[196px] md:border-r md:border-b-0">
-              <div className="text-[10.5px] font-semibold tracking-[0.05em] text-faint">คะแนนรวม</div>
+              <div className="text-[11.5px] font-semibold tracking-[0.05em] text-faint">คะแนนรวม</div>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-mono text-[46px]/[0.95] font-semibold">{overall.toFixed(1)}</span>
-                <span className="text-[14px] text-faint">/10</span>
+                <span className="font-mono text-[48px]/[0.95] font-semibold">{overall.toFixed(1)}</span>
+                <span className="text-[15px] text-faint">/10</span>
               </div>
               <Bars score={overall} height="h-1.5" />
-              <div className="text-[11px] text-faint">
+              <div className="text-[12px] text-faint">
                 อันดับ {rank || '—'} จาก {ranked.length} คนที่ประเมิน CV ในตำแหน่งนี้
               </div>
             </div>
 
             <div className="flex flex-1 flex-col gap-2.5 px-[18px] py-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[12.5px] font-semibold ${rec.className}`}>
+                <span className={`flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[13.5px] font-semibold ${rec.className}`}>
                   แนะนำ: {rec.label}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded border border-dashed border-accent bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                <span className="inline-flex items-center gap-1 rounded border border-dashed border-accent bg-accent-soft px-1.5 py-0.5 text-[11px] font-semibold text-accent">
                   ผลจาก AI · ยังไม่ยืนยัน
                 </span>
-                <span className="text-[11px] text-faint">
+                <span className="text-[12px] text-faint">
                   {CONFIDENCE[scores.confidence ?? 'medium']} — ข้อมูลครบ {completeness}%
                 </span>
               </div>
-              <p className="text-[13px]/[1.65] text-pretty">{scores.summary}</p>
+              <p className="text-[15px]/[1.65] text-pretty">{scores.summary}</p>
               <div className="flex flex-wrap gap-2.5 pt-0.5">
                 <MiniScore label="Skills fit" value={scores.skills_fit?.score} />
                 <MiniScore label="Experience fit" value={scores.experience_fit?.score} />
@@ -190,18 +190,18 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div className="rounded-lg border border-line bg-card">
-            <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-              <div className="text-[12.5px] font-semibold">คำถามที่ควรถามใน prescreen call</div>
-              <span className="inline-flex items-center rounded border border-dashed border-accent bg-accent-soft px-1.5 py-px text-[10px] font-semibold text-accent">
+            <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+              <div className="text-[13.5px] font-semibold">คำถามที่ควรถามใน prescreen call</div>
+              <span className="inline-flex items-center rounded border border-dashed border-accent bg-accent-soft px-1.5 py-px text-[11px] font-semibold text-accent">
                 AI ร่าง
               </span>
             </div>
             {((screening.questions ?? []) as CvScreen['prescreen_questions']).map((q, i) => (
-              <div key={i} className="flex gap-2.5 border-b border-line px-3.5 py-2.5 last:border-b-0">
-                <div className="w-5 flex-none font-mono text-[12px] text-faint">{String(i + 1).padStart(2, '0')}</div>
+              <div key={i} className="flex gap-2.5 border-b border-line bg-subtle/70 px-4 py-3 last:border-b-0">
+                <div className="w-5 flex-none font-mono text-[13px] text-faint">{String(i + 1).padStart(2, '0')}</div>
                 <div className="flex flex-1 flex-col gap-0.5">
-                  <div className="text-[12.5px]/[1.55] text-pretty">“{q.question}”</div>
-                  <div className="text-[11px] text-muted text-pretty">
+                  <div className="text-[15px]/[1.55] text-pretty">“{q.question}”</div>
+                  <div className="text-[12px] text-muted text-pretty">
                     เช็ค: {q.why_ask}
                     {q.targets_gap && ` · ผูกกับ: ${q.targets_gap}`}
                   </div>
@@ -210,7 +210,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             ))}
           </div>
 
-          <div className="px-0.5 font-mono text-[10.5px] text-faint">
+          <div className="px-0.5 font-mono text-[11.5px] text-faint">
             model: {screening.model} · prompt: {screening.prompt_version} · run{' '}
             {new Date(screening.created_at).toLocaleString('th-TH', {
               day: 'numeric',
@@ -224,13 +224,13 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
 
         <div className="flex flex-col gap-3.5">
           <div className="rounded-lg border border-line bg-card">
-            <div className="border-b border-line px-3.5 py-2.5 text-[12px] font-semibold">ขั้นต่อไป</div>
-            <div className="flex flex-col gap-1.5 px-3.5 py-3">
+            <div className="border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold">ขั้นต่อไป</div>
+            <div className="flex flex-col gap-1.5 px-4 py-3.5">
               <form action={decide}>
                 <input type="hidden" name="screening_id" value={screening.id} />
                 <input type="hidden" name="stage" value="prescreen_call" />
                 <SubmitButton
-                  className="flex h-8 w-full items-center justify-center rounded-md bg-accent text-[12.5px] font-semibold text-white"
+                  className="flex h-8 w-full items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-white"
                   pendingText="กำลังบันทึก…"
                 >
                   ส่งเข้ารอบ prescreen call
@@ -240,26 +240,26 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
                 <form action={decide} className="flex-1">
                   <input type="hidden" name="screening_id" value={screening.id} />
                   <input type="hidden" name="stage" value="screening" />
-                  <SubmitButton className="h-[30px] w-full rounded-md border border-line-strong text-[11.5px] text-muted">
+                  <SubmitButton className="h-[30px] w-full rounded-md border border-line-strong text-[12.5px] text-muted">
                     พักไว้ก่อน
                   </SubmitButton>
                 </form>
                 <form action={decide} className="flex-1">
                   <input type="hidden" name="screening_id" value={screening.id} />
                   <input type="hidden" name="stage" value="rejected" />
-                  <SubmitButton className="h-[30px] w-full rounded-md border border-line-strong text-[11.5px] text-danger">
+                  <SubmitButton className="h-[30px] w-full rounded-md border border-line-strong text-[12.5px] text-danger">
                     ปฏิเสธ
                   </SubmitButton>
                 </form>
               </div>
-              <div className="text-center text-[10.5px] text-faint">
+              <div className="text-center text-[11.5px] text-faint">
                 {application ? `ตอนนี้อยู่ stage ${application.stage}` : 'ยังไม่มีใบสมัครสำหรับตำแหน่งนี้'}
               </div>
             </div>
           </div>
 
           <div className="rounded-lg border border-line bg-card">
-            <div className="border-b border-line px-3.5 py-2.5 text-[12px] font-semibold">ข้อมูลผู้สมัคร</div>
+            <div className="border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold">ข้อมูลผู้สมัคร</div>
             <Row label="อีเมล" value={candidate.email} mono />
             <Row label="โทรศัพท์" value={candidate.phone} mono />
             <Row
@@ -272,18 +272,18 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div className="rounded-lg border border-line bg-card">
-            <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
-              <div className="text-[12px] font-semibold">ความครบของข้อมูล</div>
-              <div className="font-mono text-[12px] font-semibold">{completeness}%</div>
+            <div className="flex items-center justify-between border-b border-line bg-subtle/70 px-4 py-3">
+              <div className="text-[13px] font-semibold">ความครบของข้อมูล</div>
+              <div className="font-mono text-[13px] font-semibold">{completeness}%</div>
             </div>
-            <div className="flex flex-col gap-1.5 px-3.5 py-3">
+            <div className="flex flex-col gap-1.5 px-4 py-3.5">
               <div className="mb-1 h-1.5 rounded-full bg-line">
                 <div className="h-1.5 rounded-full bg-accent" style={{ width: `${completeness}%` }} />
               </div>
               {checklist.map((item) => (
                 <div
                   key={item.label}
-                  className={`flex items-center gap-1.5 text-[11.5px] ${item.ok ? '' : 'text-faint'}`}
+                  className={`flex items-center gap-1.5 text-[12.5px] ${item.ok ? '' : 'text-faint'}`}
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" stroke={item.ok ? '#2e6b4f' : '#8a8a80'}>
                     {item.ok ? <path d="M5 12.5l4.5 4.5L19 7" /> : <path d="M6 6l12 12M18 6L6 18" />}
@@ -295,8 +295,8 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div className="rounded-lg border border-line bg-card">
-            <div className="border-b border-line px-3.5 py-2.5 text-[12px] font-semibold">ประวัติการดำเนินการ</div>
-            <div className="flex flex-col gap-2 px-3.5 py-3">
+            <div className="border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold">ประวัติการดำเนินการ</div>
+            <div className="flex flex-col gap-2 px-4 py-3.5">
               {(history ?? []).map((row, i) => (
                 <TimelineRow
                   key={`s${i}`}
@@ -338,8 +338,8 @@ function MiniScore({ label, value }: { label: string; value?: number }) {
   return (
     <div className="flex min-w-[150px] flex-1 flex-col gap-1.5 rounded-md border border-line bg-subtle px-2.5 py-2">
       <div className="flex items-baseline justify-between">
-        <span className="text-[11.5px] text-muted">{label}</span>
-        <span className="font-mono text-[15px] font-semibold">{(value ?? 0).toFixed(1)}</span>
+        <span className="text-[12.5px] text-muted">{label}</span>
+        <span className="font-mono text-[16px] font-semibold">{(value ?? 0).toFixed(1)}</span>
       </div>
       <Bars score={value ?? 0} />
     </div>
@@ -358,17 +358,17 @@ function DimensionCard({
   if (!dimension) return null
   return (
     <div className="rounded-lg border border-line bg-card">
-      <div className="flex flex-wrap items-center gap-2.5 border-b border-line px-3.5 py-2.5">
-        <div className="text-[12.5px] font-semibold">{title}</div>
-        <div className="font-mono text-[14px] font-semibold">{dimension.score.toFixed(1)}</div>
+      <div className="flex flex-wrap items-center gap-2.5 border-b border-line bg-subtle/70 px-4 py-3">
+        <div className="text-[13.5px] font-semibold">{title}</div>
+        <div className="font-mono text-[15px] font-semibold">{dimension.score.toFixed(1)}</div>
         <div className="w-24">
           <Bars score={dimension.score} />
         </div>
         <div className="flex-1" />
-        <div className={`text-[11px] ${warnContext ? 'text-warn' : 'text-faint'}`}>{dimension.context}</div>
+        <div className={`text-[12px] ${warnContext ? 'text-warn' : 'text-faint'}`}>{dimension.context}</div>
       </div>
-      <div className="flex flex-col gap-2 px-3.5 py-3">
-        <p className="text-[12.5px]/[1.65] text-pretty">{dimension.reasoning}</p>
+      <div className="flex flex-col gap-2 px-4 py-3.5">
+        <p className="text-[15px]/[1.65] text-pretty">{dimension.reasoning}</p>
         {dimension.evidence?.map((item, i) => (
           <div
             key={i}
@@ -376,8 +376,8 @@ function DimensionCard({
               item.weakens ? 'border-warn bg-warn-soft' : 'border-line-strong bg-subtle'
             }`}
           >
-            <div className="text-[12.5px]/[1.6] text-pretty">“{item.quote}”</div>
-            <div className={`pt-1.5 text-[10.5px] ${item.weakens ? 'text-warn' : 'text-faint'}`}>
+            <div className="text-[15px]/[1.6] text-pretty">“{item.quote}”</div>
+            <div className={`pt-1.5 text-[11.5px] ${item.weakens ? 'text-warn' : 'text-faint'}`}>
               ยกจาก CV — {item.where}
               {item.weakens && ' · ข้อความนี้คือเหตุผลที่หักคะแนน'}
             </div>
@@ -401,10 +401,10 @@ function ListCard({
 }) {
   return (
     <div className="rounded-lg border border-line bg-card">
-      <div className={`border-b border-line px-3.5 py-2.5 text-[12px] font-semibold ${titleClass}`}>{title}</div>
-      <div className="flex flex-col gap-1.5 px-3.5 py-2.5">
+      <div className={`border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold ${titleClass}`}>{title}</div>
+      <div className="flex flex-col gap-1.5 px-4 py-3">
         {items.map((item, i) => (
-          <div key={i} className="flex gap-2 text-[12px]/[1.55]">
+          <div key={i} className="flex gap-2 text-[14px]/[1.55]">
             <svg
               width="13"
               height="13"
@@ -427,27 +427,27 @@ function ListCard({
 function BriefCard({ brief }: { brief: InterviewBrief }) {
   return (
     <div className="rounded-lg border border-accent bg-card">
-      <div className="flex items-center gap-2 border-b border-line bg-accent-soft px-3.5 py-2.5">
-        <div className="text-[12.5px] font-semibold text-accent">สรุปสำหรับทีมสัมภาษณ์</div>
+      <div className="flex items-center gap-2 border-b border-line bg-accent-soft px-4 py-3">
+        <div className="text-[13.5px] font-semibold text-accent">สรุปสำหรับทีมสัมภาษณ์</div>
         <div className="flex-1" />
-        <div className="text-[10.5px] text-accent">HR + hiring manager อ่านก่อนเข้าห้อง</div>
+        <div className="text-[11.5px] text-accent">HR + hiring manager อ่านก่อนเข้าห้อง</div>
       </div>
-      <div className="flex flex-col gap-3 px-3.5 py-3">
-        <div className="text-[13px] font-semibold text-pretty">{brief.headline}</div>
+      <div className="flex flex-col gap-3 px-4 py-3.5">
+        <div className="text-[14px] font-semibold text-pretty">{brief.headline}</div>
         <div className="flex flex-col gap-1">
           {brief.overview.map((line, i) => (
-            <div key={i} className="text-[12.5px]/[1.6] text-pretty">
+            <div key={i} className="text-[15px]/[1.6] text-pretty">
               • {line}
             </div>
           ))}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <div className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">จุดที่ต้องเจาะ</div>
+          <div className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">จุดที่ต้องเจาะ</div>
           {brief.focus_areas.map((area, i) => (
             <div key={i} className="rounded-md border border-line bg-subtle px-2.5 py-2">
-              <div className="text-[12px] font-semibold">{area.topic}</div>
-              <div className="text-[11.5px] text-muted text-pretty">{area.why}</div>
+              <div className="text-[13px] font-semibold">{area.topic}</div>
+              <div className="text-[12.5px] text-muted text-pretty">{area.why}</div>
             </div>
           ))}
         </div>
@@ -459,9 +459,9 @@ function BriefCard({ brief }: { brief: InterviewBrief }) {
 
         {brief.logistics_to_confirm.length > 0 && (
           <div className="rounded-md border border-warn bg-warn-soft px-2.5 py-2">
-            <div className="text-[10.5px] font-semibold tracking-[0.04em] text-warn">ต้องเคลียร์ให้ได้ในรอบนี้</div>
+            <div className="text-[11.5px] font-semibold tracking-[0.04em] text-warn">ต้องเคลียร์ให้ได้ในรอบนี้</div>
             {brief.logistics_to_confirm.map((item, i) => (
-              <div key={i} className="text-[11.5px]/[1.55]">
+              <div key={i} className="text-[13.5px]/[1.55]">
                 • {item}
               </div>
             ))}
@@ -475,9 +475,9 @@ function BriefCard({ brief }: { brief: InterviewBrief }) {
 function QuestionList({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">{title}</div>
+      <div className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">{title}</div>
       {items.map((item, i) => (
-        <div key={i} className="text-[12px]/[1.55] text-pretty">
+        <div key={i} className="text-[14px]/[1.55] text-pretty">
           {i + 1}. {item}
         </div>
       ))}
@@ -487,9 +487,9 @@ function QuestionList({ title, items }: { title: string; items: string[] }) {
 
 function Row({ label, value, mono, last }: { label: string; value?: string | null; mono?: boolean; last?: boolean }) {
   return (
-    <div className={`flex justify-between gap-3 px-3.5 py-1.5 text-[11.5px] ${last ? '' : 'border-b border-line'}`}>
+    <div className={`flex justify-between gap-3 px-3.5 py-1.5 text-[12.5px] ${last ? '' : 'border-b border-line'}`}>
       <span className="text-faint">{label}</span>
-      <span className={`text-right ${mono ? 'font-mono text-[11px]' : ''} ${value ? '' : 'text-warn'}`}>
+      <span className={`text-right ${mono ? 'font-mono text-[12px]' : ''} ${value ? '' : 'text-warn'}`}>
         {value ?? 'ไม่ได้ระบุ'}
       </span>
     </div>
@@ -499,10 +499,10 @@ function Row({ label, value, mono, last }: { label: string; value?: string | nul
 function TimelineRow({ at, text }: { at: string; text: string }) {
   return (
     <div className="flex gap-2.5">
-      <div className="w-14 flex-none font-mono text-[10.5px] text-faint">
+      <div className="w-14 flex-none font-mono text-[11.5px] text-faint">
         {new Date(at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
       </div>
-      <div className="text-[11.5px] text-pretty">{text}</div>
+      <div className="text-[12.5px] text-pretty">{text}</div>
     </div>
   )
 }

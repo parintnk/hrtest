@@ -19,15 +19,15 @@ export function ApplicantTable({
 }) {
   const toast = useToast()
   const input =
-    'h-8 w-full rounded border border-line-strong bg-card px-1.5 text-[11.5px] outline-none focus:border-accent'
+    'h-8 w-full rounded border border-line-strong bg-card px-1.5 text-[12.5px] outline-none focus:border-accent'
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 lg:px-6">
       <details className="rounded-lg border border-line bg-card">
-        <summary className="cursor-pointer list-none px-3.5 py-2.5 text-[12px] font-semibold">
+        <summary className="cursor-pointer list-none px-4 py-3 text-[13px] font-semibold">
           + เพิ่มผู้สมัครเอง
         </summary>
-        <form action={createApplicant} className="grid gap-2 border-t border-line px-3.5 py-3 md:grid-cols-6">
+        <form action={createApplicant} className="grid gap-2 border-t border-line px-4 py-3.5 md:grid-cols-6">
           <select name="job_id" defaultValue={defaultJobId} className={input}>
             {jobs.map((job) => (
               <option key={job.id} value={job.id}>
@@ -47,7 +47,7 @@ export function ApplicantTable({
                 </option>
               ))}
             </select>
-            <SubmitButton className="h-7 rounded bg-accent px-3 text-[11.5px] font-semibold text-white">
+            <SubmitButton className="h-7 rounded bg-accent px-3 text-[12.5px] font-semibold text-white">
               เพิ่ม
             </SubmitButton>
           </div>
@@ -57,7 +57,7 @@ export function ApplicantTable({
       <div className="overflow-x-auto rounded-lg border border-line bg-card">
         <table className="w-full min-w-[900px] border-collapse">
           <thead>
-            <tr className="border-b border-line text-left text-[10.5px] font-semibold tracking-[0.04em] text-faint">
+            <tr className="border-b border-line text-left text-[11.5px] font-semibold tracking-[0.04em] text-faint">
               <th className="px-3 py-2">ชื่อ</th>
               <th className="px-3 py-2">อีเมล</th>
               <th className="px-3 py-2">เบอร์โทร</th>
@@ -94,10 +94,10 @@ export function ApplicantTable({
                         </option>
                       ))}
                     </select>
-                    <span className="px-1 font-mono text-[10.5px] text-faint">
+                    <span className="px-1 font-mono text-[11.5px] text-faint">
                       {new Date(card.appliedAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
                     </span>
-                    <span className="px-1 font-mono text-[11px] font-semibold">
+                    <span className="px-1 font-mono text-[12px] font-semibold">
                       {card.screeningId ? (
                         <Link href={`/score-card/${card.screeningId}`} className="no-underline">
                           {card.score?.toFixed(1) ?? '—'}
@@ -107,7 +107,7 @@ export function ApplicantTable({
                       )}
                     </span>
                     <span className="flex gap-1.5">
-                      <SubmitButton className="h-7 rounded border border-line-strong px-2 text-[11px] text-muted">
+                      <SubmitButton className="h-7 rounded border border-line-strong px-2 text-[12px] text-muted">
                         บันทึก
                       </SubmitButton>
                       <ConfirmButton
@@ -122,7 +122,7 @@ export function ApplicantTable({
                           'ข้อมูลผู้สมัครยังอยู่ในระบบ สมัครตำแหน่งอื่นได้',
                         ]}
                         confirmLabel="ลบใบสมัคร"
-                        className="h-7 rounded border border-line-strong px-2 text-[11px] text-danger"
+                        className="h-7 rounded border border-line-strong px-2 text-[12px] text-danger"
                       >
                         ลบใบสมัคร
                       </ConfirmButton>
@@ -140,7 +140,7 @@ export function ApplicantTable({
                         ]}
                         typeToConfirm={card.name}
                         confirmLabel="ลบผู้สมัครถาวร"
-                        className="h-7 rounded border border-danger px-2 text-[11px] text-danger"
+                        className="h-7 rounded border border-danger px-2 text-[12px] text-danger"
                       >
                         ลบทั้งคน
                       </ConfirmButton>
@@ -151,7 +151,7 @@ export function ApplicantTable({
             ))}
             {!cards.length && (
               <tr>
-                <td colSpan={9} className="px-3 py-8 text-center text-[11.5px] text-muted">
+                <td colSpan={9} className="px-3 py-8 text-center text-[12.5px] text-muted">
                   ไม่มีใบสมัครที่ตรงกับ filter นี้
                 </td>
               </tr>

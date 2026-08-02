@@ -58,9 +58,9 @@ export default async function SchedulerPage({
         )}
 
         <div className="rounded-lg border border-line bg-card">
-          <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-            <div className="text-[12.5px] font-semibold">รอจัดนัด</div>
-            <div className="text-[11.5px] text-faint">
+          <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+            <div className="text-[13.5px] font-semibold">รอจัดนัด</div>
+            <div className="text-[12.5px] text-faint">
               {(waiting ?? []).filter((row) => !scheduledIds.has(row.id)).length} คน
             </div>
           </div>
@@ -70,19 +70,19 @@ export default async function SchedulerPage({
               const candidate = row.candidates as unknown as { full_name: string; current_title: string | null }
               const job = row.jobs as unknown as { title: string }
               return (
-                <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line px-3.5 py-2.5 transition-colors last:border-b-0 hover:bg-subtle">
-                  <div className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-[11px] font-semibold text-accent">
+                <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line bg-subtle/70 px-4 py-3 transition-colors last:border-b-0 hover:bg-subtle">
+                  <div className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent">
                     {candidate.full_name.slice(0, 2)}
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="text-[12.5px] font-semibold">{candidate.full_name}</div>
-                    <div className="truncate text-[11px] text-muted">
+                    <div className="text-[13.5px] font-semibold">{candidate.full_name}</div>
+                    <div className="truncate text-[12px] text-muted">
                       {job.title} · อยู่ stage {STAGE_LABEL[row.stage] ?? row.stage}
                     </div>
                   </div>
                   <Link
                     href={`/scheduler/${row.id}`}
-                    className="h-8 rounded-md bg-accent px-3 text-[11.5px] font-semibold leading-8 text-white no-underline transition hover:bg-accent-ink"
+                    className="h-8 rounded-md bg-accent px-3 text-[12.5px] font-semibold leading-8 text-white no-underline transition hover:bg-accent-ink"
                   >
                     จัดนัด
                   </Link>
@@ -90,16 +90,16 @@ export default async function SchedulerPage({
               )
             })}
           {!(waiting ?? []).filter((row) => !scheduledIds.has(row.id)).length && (
-            <div className="px-3.5 py-6 text-center text-[11.5px] text-muted">
+            <div className="px-3.5 py-6 text-center text-[12.5px] text-muted">
               ไม่มีใครรอจัดนัด — ผู้สมัครจะโผล่ที่นี่เมื่อถูกย้ายเข้า stage screening ขึ้นไป
             </div>
           )}
         </div>
 
         <div className="rounded-lg border border-line bg-card">
-          <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-            <div className="text-[12.5px] font-semibold">นัดที่ยืนยันแล้ว</div>
-            <div className="text-[11.5px] text-faint">{interviews?.length ?? 0} รายการ</div>
+          <div className="flex items-center gap-2 border-b border-line bg-subtle/70 px-4 py-3">
+            <div className="text-[13.5px] font-semibold">นัดที่ยืนยันแล้ว</div>
+            <div className="text-[12.5px] text-faint">{interviews?.length ?? 0} รายการ</div>
           </div>
           {(interviews ?? []).map((row) => {
             const application = row.applications as unknown as {
@@ -107,8 +107,8 @@ export default async function SchedulerPage({
               jobs: { title: string }
             }
             return (
-              <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
-                <div className="w-28 flex-none font-mono text-[11px] text-muted">
+              <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line bg-subtle/70 px-4 py-3 last:border-b-0">
+                <div className="w-28 flex-none font-mono text-[12px] text-muted">
                   {new Date(row.starts_at).toLocaleString('th-TH', {
                     day: 'numeric',
                     month: 'short',
@@ -117,20 +117,20 @@ export default async function SchedulerPage({
                   })}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="text-[12.5px] font-semibold">{application.candidates.full_name}</div>
-                  <div className="truncate text-[11px] text-muted">
+                  <div className="text-[13.5px] font-semibold">{application.candidates.full_name}</div>
+                  <div className="truncate text-[12px] text-muted">
                     {row.kind === 'prescreen_call' ? 'Prescreen call' : 'สัมภาษณ์'} · {application.jobs.title}
                     {row.status === 'rescheduled' && ' · เลื่อนแล้ว'}
                   </div>
                 </div>
                 {row.meet_url ? (
-                  <a href={row.meet_url} target="_blank" rel="noreferrer" className="text-[11.5px] no-underline">
+                  <a href={row.meet_url} target="_blank" rel="noreferrer" className="text-[12.5px] no-underline">
                     เปิด Meet
                   </a>
                 ) : (
-                  <span className="text-[11px] text-warn">ไม่มี Meet link</span>
+                  <span className="text-[12px] text-warn">ไม่มี Meet link</span>
                 )}
-                <Link href={`/scheduler/${row.application_id}`} className="text-[11.5px] no-underline">
+                <Link href={`/scheduler/${row.application_id}`} className="text-[12.5px] no-underline">
                   เลื่อนนัด
                 </Link>
                 <ConfirmButton
@@ -146,7 +146,7 @@ export default async function SchedulerPage({
                     'stage ของใบสมัครจะย้อนกลับไปก่อนนัด',
                   ]}
                   confirmLabel="ยกเลิกนัด"
-                  className="h-7 rounded-md border border-line-strong px-2.5 text-[11.5px] text-danger"
+                  className="h-7 rounded-md border border-line-strong px-2.5 text-[12.5px] text-danger"
                 >
                   ยกเลิกนัด
                 </ConfirmButton>
@@ -154,48 +154,48 @@ export default async function SchedulerPage({
             )
           })}
           {!interviews?.length && (
-            <div className="px-3.5 py-6 text-center text-[11.5px] text-muted">ยังไม่มีนัดที่ยืนยัน</div>
+            <div className="px-3.5 py-6 text-center text-[12.5px] text-muted">ยังไม่มีนัดที่ยืนยัน</div>
           )}
         </div>
       </div>
 
       <div className="rounded-lg border border-line bg-card">
-        <div className="border-b border-line px-3.5 py-2.5 text-[12px] font-semibold">Google Calendar</div>
-        <div className="flex flex-col gap-2 px-3.5 py-3">
+        <div className="border-b border-line bg-subtle/70 px-4 py-3 text-[13px] font-semibold">Google Calendar</div>
+        <div className="flex flex-col gap-2 px-4 py-3.5">
           {connection ? (
             <>
-              <div className="flex items-center gap-1.5 text-[11.5px]">
+              <div className="flex items-center gap-1.5 text-[12.5px]">
                 <span className="size-2 rounded-full bg-[#2e6b4f]" />
                 เชื่อมกับ {connection.account_email ?? 'บัญชี Google'} แล้ว
               </div>
-              <div className="text-[11px] text-muted">
+              <div className="text-[12px] text-muted">
                 สร้างนัดจะได้ Meet link อัตโนมัติ และยกเลิกนัดจะลบ event ออกจากปฏิทินจริง
               </div>
               <form action={disconnectGoogle}>
-                <SubmitButton className="h-7 w-full rounded-md border border-line-strong text-[11.5px] text-muted">
+                <SubmitButton className="h-7 w-full rounded-md border border-line-strong text-[12.5px] text-muted">
                   ยกเลิกการเชื่อมต่อ
                 </SubmitButton>
               </form>
             </>
           ) : (
             <>
-              <div className="flex items-center gap-1.5 text-[11.5px]">
+              <div className="flex items-center gap-1.5 text-[12.5px]">
                 <span className="size-2 rounded-full bg-warn" />
                 ยังไม่ได้เชื่อม
               </div>
-              <div className="text-[11px] text-muted text-pretty">
+              <div className="text-[12px] text-muted text-pretty">
                 ตอนนี้ยังจัดนัดได้ ระบบจะบันทึกเวลาและตรวจนัดซ้อนให้ แต่จะ<b>ไม่มี</b> event บน Google Calendar
                 และไม่มี Meet link
               </div>
               {googleConfigured() ? (
                 <a
                   href="/api/google/connect"
-                  className="flex h-8 items-center justify-center rounded-md bg-accent text-[12px] font-semibold text-white no-underline"
+                  className="flex h-8 items-center justify-center rounded-md bg-accent text-[13px] font-semibold text-white no-underline"
                 >
                   เชื่อมกับ Google Calendar
                 </a>
               ) : (
-                <div className="rounded-md bg-warn-soft px-2.5 py-2 text-[11px] text-warn text-pretty">
+                <div className="rounded-md bg-warn-soft px-2.5 py-2 text-[12px] text-warn text-pretty">
                   ต้องตั้ง <code className="font-mono">GOOGLE_CLIENT_ID</code> และ{' '}
                   <code className="font-mono">GOOGLE_CLIENT_SECRET</code> ใน .env.local ก่อน
                   แล้วใส่ redirect URI เป็น <code className="font-mono">http://localhost:3000/api/google/callback</code>

@@ -91,8 +91,8 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
           >
             <span className={active ? 'text-white' : 'text-faint group-hover:text-accent'}>{item.icon}</span>
             <span className="flex min-w-0 flex-col">
-              <span className="text-[12.5px] leading-tight font-semibold">{item.label}</span>
-              <span className={`text-[10px] leading-tight ${active ? 'text-white/70' : 'text-faint'}`}>
+              <span className="text-[13.5px] leading-tight font-semibold">{item.label}</span>
+              <span className={`text-[11px] leading-tight ${active ? 'text-white/70' : 'text-faint'}`}>
                 {item.hint}
               </span>
             </span>
@@ -146,17 +146,17 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
 
         <div className="border-t border-line p-2.5">
           <div className="flex items-center gap-2 rounded-lg px-2 py-1.5">
-            <div className="flex size-8 flex-none items-center justify-center rounded-full bg-accent-soft text-[11px] font-semibold text-accent">
+            <div className="flex size-8 flex-none items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent">
               {user.slice(0, 2).toUpperCase()}
             </div>
             <div className="flex min-w-0 flex-col">
-              <span className="truncate text-[12px] font-semibold">{user}</span>
-              <span className="text-[10px] text-faint">ทีม HR</span>
+              <span className="truncate text-[13px] font-semibold">{user}</span>
+              <span className="text-[11px] text-faint">ทีม HR</span>
             </div>
           </div>
           {/* ปุ่มออกจากระบบแยกจากเมนูหลัก ตามกฎ destructive-nav-separation */}
           <form action={signOut}>
-            <button className="mt-1 w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-[11.5px] text-muted transition hover:bg-danger-soft hover:text-danger">
+            <button className="mt-1 w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-muted transition hover:bg-danger-soft hover:text-danger">
               ออกจากระบบ
             </button>
           </form>
@@ -169,12 +169,12 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
 function Brand() {
   return (
     <div className="flex items-center gap-2">
-      <div className="flex size-7 items-center justify-center rounded-lg bg-accent text-[11px] font-bold text-white">
+      <div className="flex size-7 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-white">
         RP
       </div>
       <div className="flex flex-col">
-        <span className="text-[13px] leading-tight font-semibold tracking-[-0.01em]">Recruit Pipeline</span>
-        <span className="text-[9.5px] leading-tight text-faint">ระบบคัดเลือกผู้สมัคร</span>
+        <span className="text-[14px] leading-tight font-semibold tracking-[-0.01em]">Recruit Pipeline</span>
+        <span className="text-[10.5px] leading-tight text-faint">ระบบคัดเลือกผู้สมัคร</span>
       </div>
     </div>
   )

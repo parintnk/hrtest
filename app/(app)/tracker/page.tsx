@@ -128,13 +128,13 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         {filters.stage && <Chip href={qs({ stage: undefined })} label={`Stage: ${filters.stage}`} />}
 
         <details className="relative">
-          <summary className="flex h-7 cursor-pointer list-none items-center gap-1.5 rounded-md border border-dashed border-line-strong px-2.5 text-[11.5px] text-faint">
+          <summary className="flex h-7 cursor-pointer list-none items-center gap-1.5 rounded-md border border-dashed border-line-strong px-2.5 text-[12.5px] text-faint">
             + เพิ่ม filter
           </summary>
           <div className="absolute top-8 left-0 z-10 flex w-64 flex-col gap-2 rounded-md border border-line bg-card p-3 shadow-lg">
             <FilterGroup title="ตำแหน่ง">
               {(jobs ?? []).map((job) => (
-                <Link key={job.id} href={qs({ job: job.id })} className="text-[11.5px] no-underline">
+                <Link key={job.id} href={qs({ job: job.id })} className="text-[12.5px] no-underline">
                   {job.title}
                 </Link>
               ))}
@@ -144,7 +144,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                 <Link
                   key={key}
                   href={qs({ source: [...new Set([...sources, key])].join(',') })}
-                  className="text-[11.5px] no-underline"
+                  className="text-[12.5px] no-underline"
                 >
                   {label}
                 </Link>
@@ -152,7 +152,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
             </FilterGroup>
             <FilterGroup title="Stage">
               {STAGES.map((stage) => (
-                <Link key={stage} href={qs({ stage })} className="text-[11.5px] no-underline">
+                <Link key={stage} href={qs({ stage })} className="text-[12.5px] no-underline">
                   {stage}
                 </Link>
               ))}
@@ -161,17 +161,17 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         </details>
 
         {(filters.job || filters.stage || sources.length > 0) && (
-          <Link href="/tracker" className="pl-0.5 text-[11.5px] font-semibold no-underline">
+          <Link href="/tracker" className="pl-0.5 text-[12.5px] font-semibold no-underline">
             ล้าง filter ทั้งหมด
           </Link>
         )}
-        <span className="text-[11.5px] text-faint">
+        <span className="text-[12.5px] text-faint">
           แสดง {matched ?? cards.length} จาก {total ?? cards.length} ใบสมัคร
         </span>
 
         <div className="flex-1" />
 
-        <span className="flex items-center gap-1.5 text-[11px] text-faint">
+        <span className="flex items-center gap-1.5 text-[12px] text-faint">
           <span className="inline-block size-2 rounded-[2px] border border-warn bg-warn-soft" />
           ค้างเกิน {STALE_DAYS} วัน
         </span>
@@ -179,7 +179,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         <div className="flex h-7 overflow-hidden rounded-md border border-line-strong">
           <Link
             href={qs({ view: 'board' })}
-            className={`flex items-center gap-1.5 px-2.5 text-[11.5px] no-underline ${
+            className={`flex items-center gap-1.5 px-2.5 text-[12.5px] no-underline ${
               view === 'board' ? 'bg-accent font-semibold text-white' : 'text-muted'
             }`}
           >
@@ -187,7 +187,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
           </Link>
           <Link
             href={qs({ view: 'table' })}
-            className={`flex items-center gap-1.5 px-2.5 text-[11.5px] no-underline ${
+            className={`flex items-center gap-1.5 px-2.5 text-[12.5px] no-underline ${
               view === 'table' ? 'bg-accent font-semibold text-white' : 'text-muted'
             }`}
           >
@@ -217,7 +217,7 @@ function Chip({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="flex h-7 items-center gap-1.5 rounded-md border border-accent bg-accent-soft px-2.5 text-[11.5px] font-semibold text-accent no-underline"
+      className="flex h-7 items-center gap-1.5 rounded-md border border-accent bg-accent-soft px-2.5 text-[12.5px] font-semibold text-accent no-underline"
     >
       {label}
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -230,7 +230,7 @@ function Chip({ href, label }: { href: string; label: string }) {
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <div className="text-[10.5px] font-semibold tracking-[0.04em] text-faint">{title}</div>
+      <div className="text-[11.5px] font-semibold tracking-[0.04em] text-faint">{title}</div>
       <div className="flex flex-wrap gap-x-3 gap-y-1">{children}</div>
     </div>
   )

@@ -109,29 +109,29 @@ export function Results(props: Props) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2.5 rounded-lg border border-line bg-card px-3.5 py-2">
-        <div className="text-[12.5px] font-semibold">ผลลัพธ์ {items.length} คน</div>
-        <div className="text-[11.5px] text-faint">
+        <div className="text-[13.5px] font-semibold">ผลลัพธ์ {items.length} คน</div>
+        <div className="text-[12.5px] text-faint">
           จาก {totalProfiles} โปรไฟล์ในระบบ · เรียงตาม match score
         </div>
         {props.fixtureSources.length > 0 && (
           <span
             title="แหล่งเหล่านี้ยังใช้ fixtures/*.json — โปรไฟล์ที่ได้จึงเป็นข้อมูลตัวอย่าง ลิงก์ต้นทางเปิดไม่ได้"
-            className="rounded border border-dashed border-warn bg-warn-soft px-1.5 py-px text-[10.5px] text-warn"
+            className="rounded border border-dashed border-warn bg-warn-soft px-1.5 py-px text-[11.5px] text-warn"
           >
             โหมดตัวอย่าง: {props.fixtureSources.map((s) => SOURCE_LABEL[s] ?? s).join(', ')}
           </span>
         )}
         <div className="flex-1" />
-        <div className={`text-[11.5px] ${goodEnough >= enough ? 'text-accent' : 'text-warn'}`}>
+        <div className={`text-[12.5px] ${goodEnough >= enough ? 'text-accent' : 'text-warn'}`}>
           คะแนน ≥ 7: {goodEnough}/{enough} คน
         </div>
         <div className="h-4 w-px bg-line" />
-        <div className="text-[11.5px] text-muted">คะแนน ≥ {minScore.toFixed(1)}</div>
+        <div className="text-[12.5px] text-muted">คะแนน ≥ {minScore.toFixed(1)}</div>
         <div className="h-4 w-px bg-line" />
         <button
           type="button"
           onClick={() => setSelected(selected.length ? [] : selectable.map((i) => i.candidateId))}
-          className="cursor-pointer text-[11.5px] font-semibold text-accent"
+          className="cursor-pointer text-[12.5px] font-semibold text-accent"
         >
           {selected.length ? 'ยกเลิกการเลือก' : 'เลือกทั้งหมด'}
         </button>
@@ -139,13 +139,13 @@ export function Results(props: Props) {
 
       {selected.length > 0 && (
         <div className="flex flex-wrap items-center gap-2.5 rounded-lg border border-accent bg-accent-soft px-3.5 py-2">
-          <div className="text-[12px] font-semibold text-accent">เลือกไว้ {selected.length} คน</div>
+          <div className="text-[13px] font-semibold text-accent">เลือกไว้ {selected.length} คน</div>
           <div className="flex-1" />
           <button
             type="button"
             disabled={busy}
             onClick={() => approve(selected)}
-            className="h-[26px] cursor-pointer rounded-md bg-accent px-2.5 text-[11.5px] font-semibold text-white disabled:opacity-60"
+            className="h-[26px] cursor-pointer rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-white disabled:opacity-60"
           >
             อนุมัติทั้ง {selected.length} คนเข้า Screening
           </button>
@@ -153,14 +153,14 @@ export function Results(props: Props) {
             type="button"
             disabled={busy}
             onClick={() => reject(selected)}
-            className="h-[26px] cursor-pointer rounded-md border border-line-strong bg-card px-2.5 text-[11.5px] text-muted disabled:opacity-60"
+            className="h-[26px] cursor-pointer rounded-md border border-line-strong bg-card px-2.5 text-[12.5px] text-muted disabled:opacity-60"
           >
             ไม่ผ่านทั้งหมด
           </button>
           <button
             type="button"
             onClick={() => setSelected([])}
-            className="cursor-pointer text-[11.5px] text-muted"
+            className="cursor-pointer text-[12.5px] text-muted"
           >
             ยกเลิกการเลือก
           </button>
@@ -191,10 +191,10 @@ export function Results(props: Props) {
           </svg>
         </div>
         <div className="flex flex-1 flex-col gap-0.5">
-          <div className="text-[13px] font-semibold">
+          <div className="text-[14px] font-semibold">
             {goodEnough >= enough ? 'ได้คนพอสำหรับรอบนี้แล้ว' : 'ยังได้คนไม่พอตามเกณฑ์'}
           </div>
-          <div className="text-[11.5px] text-muted text-pretty">
+          <div className="text-[12.5px] text-muted text-pretty">
             {belowBar > 0
               ? `อีก ${belowBar} คนที่ประเมินแล้วได้คะแนนต่ำกว่า ${minScore.toFixed(1)} — ถ้าอยากได้เพิ่ม ลองผ่อนเกณฑ์ “ทักษะที่ต้องมี” หรือค้นจากแหล่งภายนอก`
               : 'ทุกคนที่ประเมินแล้วผ่านเกณฑ์คะแนน — ถ้าอยากได้ตัวเลือกมากขึ้น ค้นจากแหล่งภายนอกเพิ่มได้'}
@@ -238,7 +238,7 @@ function CandidateCard({
         checked ? 'border-accent shadow-[0_0_0_1px_var(--color-accent)]' : 'border-line'
       }`}
     >
-      <div className="flex items-start gap-2.5 px-3.5 py-3">
+      <div className="flex items-start gap-2.5 px-4 py-3.5">
         {item.stage ? (
           <span className="mt-0.5 size-3.5 flex-none" />
         ) : (
@@ -251,20 +251,20 @@ function CandidateCard({
           />
         )}
 
-        <div className="flex size-[34px] flex-none items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent">
+        <div className="flex size-[34px] flex-none items-center justify-center rounded-full bg-accent-soft text-[13px] font-semibold text-accent">
           {item.name.slice(0, 2)}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[14px] font-semibold">{item.name}</span>
-            <span className="text-[11px] text-muted">
+            <span className="text-[15px] font-semibold">{item.name}</span>
+            <span className="text-[12px] text-muted">
               {[item.title, item.company, item.years != null ? `${item.years} ปี` : null]
                 .filter(Boolean)
                 .join(' · ')}
             </span>
             {item.stage && (
-              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
+              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[11.5px] text-muted">
                 อยู่ใน pipeline แล้ว · {item.stage}
               </span>
             )}
@@ -275,7 +275,7 @@ function CandidateCard({
                 href={item.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 rounded border border-line-strong bg-subtle px-1.5 py-px text-[10.5px] text-accent no-underline"
+                className="flex items-center gap-1 rounded border border-line-strong bg-subtle px-1.5 py-px text-[11.5px] text-accent no-underline"
               >
                 {SOURCE_LABEL[item.source] ?? item.source}
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -286,17 +286,17 @@ function CandidateCard({
               // โหมด fixture: URL เป็นของสมมติ อย่าทำให้ดูเหมือนลิงก์จริง
               <span
                 title={`ข้อมูลตัวอย่างจาก fixtures — URL ที่บันทึกไว้คือ ${item.sourceUrl}`}
-                className="rounded border border-dashed border-line-strong bg-subtle px-1.5 py-px text-[10.5px] text-muted"
+                className="rounded border border-dashed border-line-strong bg-subtle px-1.5 py-px text-[11.5px] text-muted"
               >
                 {SOURCE_LABEL[item.source] ?? item.source} · ตัวอย่าง
               </span>
             ) : (
-              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
+              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[11.5px] text-muted">
                 {SOURCE_LABEL[item.source] ?? item.source}
               </span>
             )}
             {item.location && (
-              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
+              <span className="rounded border border-line bg-subtle px-1.5 py-px text-[11.5px] text-muted">
                 {item.location}
               </span>
             )}
@@ -305,15 +305,15 @@ function CandidateCard({
 
         <div className="flex w-[150px] flex-none flex-col items-end gap-1.5">
           <div className="flex items-baseline gap-1">
-            <span className="font-mono text-[24px]/[1] font-semibold">{item.score.toFixed(1)}</span>
-            <span className="text-[11px] text-faint">/10</span>
+            <span className="font-mono text-[26px]/[1] font-semibold">{item.score.toFixed(1)}</span>
+            <span className="text-[12px] text-faint">/10</span>
           </div>
           <div className="flex w-full gap-0.5">
             {Array.from({ length: 5 }, (_, i) => (
               <span key={i} className={`h-[5px] flex-1 rounded-[1px] ${i < filled ? 'bg-accent' : 'bg-line'}`} />
             ))}
           </div>
-          <div className={`text-[10.5px] ${confidence.className}`}>
+          <div className={`text-[11.5px] ${confidence.className}`}>
             {confidence.label} · ข้อมูลครบ {completeness}%
           </div>
         </div>
@@ -321,37 +321,37 @@ function CandidateCard({
 
       <div className="grid gap-3 px-3.5 pb-3 md:grid-cols-2">
         <div className="flex flex-col gap-1.5 rounded-r-md border-l-2 border-accent bg-accent-soft px-2.5 py-2">
-          <div className="text-[10.5px] font-semibold tracking-[0.03em] text-accent">ทำไมเหมาะ · จาก AI</div>
+          <div className="text-[11.5px] font-semibold tracking-[0.03em] text-accent">ทำไมเหมาะ · จาก AI</div>
           {item.whyFit.length ? (
             item.whyFit.map((line, i) => (
-              <div key={i} className="text-[11.5px]/[1.6] text-pretty">
+              <div key={i} className="text-[13.5px]/[1.6] text-pretty">
                 • {line}
               </div>
             ))
           ) : (
-            <div className="text-[11.5px] text-muted">— ไม่มีข้อมูล</div>
+            <div className="text-[12.5px] text-muted">— ไม่มีข้อมูล</div>
           )}
         </div>
         <div className="flex flex-col gap-1.5 rounded-r-md border-l-2 border-warn bg-warn-soft px-2.5 py-2">
-          <div className="text-[10.5px] font-semibold tracking-[0.03em] text-warn">จุดที่ยังขาด</div>
+          <div className="text-[11.5px] font-semibold tracking-[0.03em] text-warn">จุดที่ยังขาด</div>
           {item.gaps.length ? (
             item.gaps.map((line, i) => (
-              <div key={i} className="text-[11.5px]/[1.6] text-pretty">
+              <div key={i} className="text-[13.5px]/[1.6] text-pretty">
                 • {line}
               </div>
             ))
           ) : (
-            <div className="text-[11.5px] text-muted">— ไม่พบจุดที่ขาดจากข้อมูลที่มี</div>
+            <div className="text-[12.5px] text-muted">— ไม่พบจุดที่ขาดจากข้อมูลที่มี</div>
           )}
         </div>
       </div>
 
       {open && (
-        <div className="flex flex-col gap-2 border-t border-line px-3.5 py-3">
-          {item.summary && <div className="text-[11.5px]/[1.6] text-muted text-pretty">{item.summary}</div>}
+        <div className="flex flex-col gap-2 border-t border-line px-4 py-3.5">
+          {item.summary && <div className="text-[13.5px]/[1.6] text-muted text-pretty">{item.summary}</div>}
           <div className="flex flex-wrap gap-1.5">
             {item.skills.map((skill) => (
-              <span key={skill} className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
+              <span key={skill} className="rounded border border-line bg-subtle px-1.5 py-px text-[11.5px] text-muted">
                 {skill}
               </span>
             ))}
@@ -360,7 +360,7 @@ function CandidateCard({
       )}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-line bg-subtle px-3.5 py-2">
-        <div className="text-[10.5px] text-faint">
+        <div className="text-[11.5px] text-faint">
           ประเมินโดย {item.model} · {item.promptVersion} ·{' '}
           {new Date(item.rankedAt).toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })}{' '}
           — ตรวจสอบก่อนตัดสินใจ
@@ -369,7 +369,7 @@ function CandidateCard({
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="h-7 cursor-pointer rounded-md border border-line-strong bg-card px-2.5 text-[11.5px] text-muted"
+          className="h-7 cursor-pointer rounded-md border border-line-strong bg-card px-2.5 text-[12.5px] text-muted"
         >
           {open ? 'ย่อรายละเอียด' : 'ดูรายละเอียด'}
         </button>
@@ -380,7 +380,7 @@ function CandidateCard({
               <input type="hidden" name="job_id" value={jobId} />
               <input type="hidden" name="candidate_id" value={item.candidateId} />
               <SubmitButton
-                className="h-7 rounded-md border border-line-strong bg-card px-2.5 text-[11.5px] text-muted"
+                className="h-7 rounded-md border border-line-strong bg-card px-2.5 text-[12.5px] text-muted"
                 pendingText="กำลังบันทึก…"
               >
                 ไม่ผ่าน
@@ -390,7 +390,7 @@ function CandidateCard({
               <input type="hidden" name="job_id" value={jobId} />
               <input type="hidden" name="candidate_id" value={item.candidateId} />
               <SubmitButton
-                className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[11.5px] font-semibold text-white"
+                className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-white"
                 pendingText="กำลังอนุมัติ…"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -410,8 +410,8 @@ function EmptyPanel({ title, body, action }: { title: string; body: string; acti
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-line-strong bg-card px-[18px] py-6">
       <div className="flex flex-1 flex-col gap-1">
-        <div className="text-[13px] font-semibold">{title}</div>
-        <div className="text-[11.5px] text-muted text-pretty">{body}</div>
+        <div className="text-[14px] font-semibold">{title}</div>
+        <div className="text-[12.5px] text-muted text-pretty">{body}</div>
       </div>
       {action}
     </div>

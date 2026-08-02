@@ -14,8 +14,8 @@ export function PageHeader({
     <div className="border-b border-line bg-card">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 lg:px-6">
         <div className="flex min-w-0 flex-col">
-          <h1 className="text-[15px] font-semibold tracking-[-0.01em]">{title}</h1>
-          {description && <p className="text-[11.5px] text-muted text-pretty">{description}</p>}
+          <h1 className="text-[16px] font-semibold tracking-[-0.01em]">{title}</h1>
+          {description && <p className="text-[12.5px] text-muted text-pretty">{description}</p>}
         </div>
         <div className="flex-1" />
         {actions}
