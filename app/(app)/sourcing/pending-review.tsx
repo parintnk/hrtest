@@ -1,0 +1,94 @@
+import { resolveDuplicate } from './actions'
+import { SOURCE_LABEL } from '@/lib/types'
+import { SubmitButton } from '@/components/submit-button'
+
+export type PendingItem = {
+  id: string
+  source: string
+  sourceUrl: string | null
+  name: string | null
+  company: string | null
+  payloadPreview: string
+  suggested: { id: string; name: string; company: string | null } | null
+  normalized: boolean
+}
+
+/** โปรไฟล์ที่ dedupe ตัดสินเองไม่ได้ — ชื่อคล้ายคนที่มีอยู่ หรือไม่มีชื่อให้ยึด */
+export function PendingReview({ items }: { items: PendingItem[] }) {
+  if (!items.length) return null
+
+  return (
+    <div className="flex flex-col rounded-lg border border-line bg-card">
+      <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
+        <div className="text-[12px] font-semibold">รอ HR ยืนยัน · {items.length} โปรไฟล์</div>
+        <div className="flex-1" />
+        <div className="text-[10.5px] text-faint">ระบบไม่ merge เองเมื่อชื่อคล้ายกันแต่ไม่มี email/เบอร์ตรงกัน</div>
+      </div>
+
+      {items.map((item) => (
+        <div key={item.id} className="flex flex-wrap items-start gap-3 border-b border-line px-3.5 py-3 last:border-b-0">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[12.5px] font-semibold">{item.name ?? 'ไม่พบชื่อในโปรไฟล์'}</span>
+              {item.sourceUrl ? (
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded border border-line-strong bg-subtle px-1.5 py-px text-[10.5px] text-accent no-underline"
+                >
+                  {SOURCE_LABEL[item.source] ?? item.source}
+                </a>
+              ) : (
+                <span className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
+                  {SOURCE_LABEL[item.source] ?? item.source}
+                </span>
+              )}
+            </div>
+
+            <div className="text-[11px] text-muted text-pretty">
+              {item.suggested
+                ? `ชื่อคล้ายกับ “${item.suggested.name}” ที่${item.suggested.company ?? 'บริษัทเดียวกัน'} — เป็นคนเดียวกันหรือไม่?`
+                : item.normalized
+                  ? 'โปรไฟล์นี้ไม่มีชื่อ/ข้อมูลติดต่อ (แหล่งที่มาปิดไว้) จึงยังสร้างเป็นผู้สมัครไม่ได้'
+                  : 'ยังไม่ได้ normalize — กด “ค้นหาผู้สมัคร” อีกครั้งเพื่อประมวลผลโปรไฟล์นี้'}
+            </div>
+
+            <details className="text-[10.5px] text-faint">
+              <summary className="cursor-pointer">ดู payload ดิบ</summary>
+              <code className="mt-1 block font-mono break-all">{item.payloadPreview}</code>
+            </details>
+          </div>
+
+          <div className="flex flex-none gap-2">
+            {item.suggested && (
+              <form action={resolveDuplicate}>
+                <input type="hidden" name="raw_profile_id" value={item.id} />
+                <input type="hidden" name="decision" value="merge" />
+                <input type="hidden" name="candidate_id" value={item.suggested.id} />
+                <SubmitButton
+                  className="h-7 rounded-md bg-accent px-2.5 text-[11.5px] font-semibold text-white"
+                  pendingText="กำลังรวม…"
+                >
+                  คนเดียวกัน · รวมข้อมูล
+                </SubmitButton>
+              </form>
+            )}
+            {item.name && (
+              <form action={resolveDuplicate}>
+                <input type="hidden" name="raw_profile_id" value={item.id} />
+                <input type="hidden" name="decision" value="new" />
+                <SubmitButton
+                  className="h-7 rounded-md border border-line-strong bg-card px-2.5 text-[11.5px] text-muted"
+                  pendingText="กำลังสร้าง…"
+                >
+                  คนละคน · สร้างใหม่
+                </SubmitButton>
+              </form>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
