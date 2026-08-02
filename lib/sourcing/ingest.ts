@@ -66,7 +66,7 @@ export async function runScrapeJob(db: SupabaseClient, scrapeJobId: string) {
 async function saveRawProfiles(
   db: SupabaseClient,
   scrapeJobId: string,
-  profiles: { source: Source; source_url: string; payload: unknown }[],
+  profiles: { source: Source; source_url: string; payload: unknown; is_fixture: boolean }[],
 ): Promise<RawRow[]> {
   if (!profiles.length) return []
   const { data, error } = await db
@@ -77,6 +77,7 @@ async function saveRawProfiles(
         source: p.source,
         source_url: p.source_url,
         payload: p.payload,
+        is_fixture: p.is_fixture,
       })),
       { onConflict: 'source,source_url', ignoreDuplicates: true },
     )

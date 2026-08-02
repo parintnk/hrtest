@@ -25,6 +25,7 @@ export type RankedItem = {
   rankedAt: string
   source: string
   sourceUrl: string | null
+  isSample: boolean
   stage: string | null
 }
 
@@ -38,7 +39,7 @@ type Props = {
   enough: number
   minScore: number
   hasCriteria: boolean
-  usingFixtures: boolean
+  fixtureSources: string[]
   lastScrape: { status: string; profiles_found: number; error: string | null } | null
 }
 
@@ -111,6 +112,14 @@ export function Results(props: Props) {
         <div className="text-[11.5px] text-faint">
           จาก {totalProfiles} โปรไฟล์ในระบบ · เรียงตาม match score
         </div>
+        {props.fixtureSources.length > 0 && (
+          <span
+            title="แหล่งเหล่านี้ยังใช้ fixtures/*.json — โปรไฟล์ที่ได้จึงเป็นข้อมูลตัวอย่าง ลิงก์ต้นทางเปิดไม่ได้"
+            className="rounded border border-dashed border-warn bg-warn-soft px-1.5 py-px text-[10.5px] text-warn"
+          >
+            โหมดตัวอย่าง: {props.fixtureSources.map((s) => SOURCE_LABEL[s] ?? s).join(', ')}
+          </span>
+        )}
         <div className="flex-1" />
         <div className={`text-[11.5px] ${goodEnough >= enough ? 'text-accent' : 'text-warn'}`}>
           คะแนน ≥ 7: {goodEnough}/{enough} คน
@@ -188,7 +197,8 @@ export function Results(props: Props) {
             {belowBar > 0
               ? `อีก ${belowBar} คนที่ประเมินแล้วได้คะแนนต่ำกว่า ${minScore.toFixed(1)} — ถ้าอยากได้เพิ่ม ลองผ่อนเกณฑ์ “ทักษะที่ต้องมี” หรือค้นจากแหล่งภายนอก`
               : 'ทุกคนที่ประเมินแล้วผ่านเกณฑ์คะแนน — ถ้าอยากได้ตัวเลือกมากขึ้น ค้นจากแหล่งภายนอกเพิ่มได้'}
-            {props.usingFixtures && ' · ตอนนี้ scraper อยู่ในโหมด fixture (ไม่ได้ยิง Apify จริง)'}
+            {props.fixtureSources.length > 0 &&
+              ` · ${props.fixtureSources.map((s) => SOURCE_LABEL[s] ?? s).join(', ')} ยังใช้ข้อมูลตัวอย่างอยู่`}
           </div>
         </div>
         <ScrapeMoreButton jobId={jobId} />
@@ -253,7 +263,7 @@ function CandidateCard({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            {item.sourceUrl ? (
+            {item.sourceUrl && !item.isSample ? (
               <a
                 href={item.sourceUrl}
                 target="_blank"
@@ -265,6 +275,14 @@ function CandidateCard({
                   <path d="M8 16L16 8M10 8h6v6" />
                 </svg>
               </a>
+            ) : item.sourceUrl && item.isSample ? (
+              // โหมด fixture: URL เป็นของสมมติ อย่าทำให้ดูเหมือนลิงก์จริง
+              <span
+                title={`ข้อมูลตัวอย่างจาก fixtures — URL ที่บันทึกไว้คือ ${item.sourceUrl}`}
+                className="rounded border border-dashed border-line-strong bg-subtle px-1.5 py-px text-[10.5px] text-muted"
+              >
+                {SOURCE_LABEL[item.source] ?? item.source} · ตัวอย่าง
+              </span>
             ) : (
               <span className="rounded border border-line bg-subtle px-1.5 py-px text-[10.5px] text-muted">
                 {SOURCE_LABEL[item.source] ?? item.source}

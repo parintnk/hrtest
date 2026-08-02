@@ -4,20 +4,25 @@ import * as cheerio from 'cheerio'
 import { ApifyClient } from 'apify-client'
 import type { Source } from '@/lib/types'
 
-export type ScrapedProfile = { source: Source; source_url: string; payload: unknown }
+export type ScrapedProfile = { source: Source; source_url: string; payload: unknown; is_fixture: boolean }
 
 /** โพสต์ประกาศรับสมัครงาน ไม่ใช่คนหางาน — ต้องกรองทิ้งก่อนส่งเข้า AI */
 const HIRING_POST = /(รับสมัคร|เปิดรับสมัคร|หาเพื่อนร่วมทีม|ต้องการรับ|we are hiring|we're hiring|join our team|urgently hiring)/i
 
 const FB_GROUP_URL = process.env.FB_GROUP_URL ?? 'https://www.facebook.com/groups/thaiprogrammer'
 
-/** ไม่มี APIFY_TOKEN หรือสั่งไว้ชัดเจน → ใช้ fixture (โหมดที่ใช้ตอนอัด demo) */
-export function usingFixtures() {
-  return process.env.USE_FIXTURE_SCRAPER === 'true' || !process.env.APIFY_TOKEN
+/**
+ * แต่ละแหล่งเปิด/ปิดของจริงไม่พร้อมกัน — JobBKK ต้องเปิดเองเสมอเพราะติด robots.txt
+ * ส่วน LinkedIn/Facebook ใช้ของจริงได้ทันทีที่มี APIFY_TOKEN
+ */
+export function usingFixtures(source?: Source) {
+  if (process.env.USE_FIXTURE_SCRAPER === 'true') return true
+  if (source === 'jobbkk') return process.env.JOBBKK_LIVE !== 'true'
+  return !process.env.APIFY_TOKEN
 }
 
 export async function scrape(source: Source, keywords: string[], limit = 10): Promise<ScrapedProfile[]> {
-  if (usingFixtures()) return fromFixture(source, limit)
+  if (usingFixtures(source)) return fromFixture(source, limit)
   if (source === 'linkedin') return scrapeLinkedIn(keywords, limit)
   if (source === 'facebook') return scrapeFacebookGroup(limit)
   return scrapeJobBkk(keywords, limit)
@@ -29,7 +34,7 @@ async function fromFixture(source: Source, limit: number): Promise<ScrapedProfil
   return items
     .filter((item) => source !== 'facebook' || !HIRING_POST.test(String(item.text ?? '')))
     .slice(0, limit)
-    .map((item) => ({ source, source_url: urlOf(source, item), payload: item }))
+    .map((item) => ({ source, source_url: urlOf(source, item), payload: item, is_fixture: true }))
 }
 
 function urlOf(source: Source, item: Record<string, unknown>): string {
@@ -50,9 +55,14 @@ async function runActor(actorId: string, input: unknown): Promise<Record<string,
   // ponytail: รอแบบ bounded ใน request เดียว — ถ้า actor ช้ากว่านี้ประจำ ค่อยย้ายไป Apify webhook
   const finished = await client.run(run.id).waitForFinish({ waitSecs: 240 })
   if (finished?.status !== 'SUCCEEDED') {
-    throw new Error(`Apify run ${finished?.status ?? 'UNKNOWN'} (${actorId})`)
+    throw new Error(`Apify run ${finished?.status ?? 'UNKNOWN'} (${actorId}): ${finished?.statusMessage ?? '-'}`)
   }
   const { items } = await client.dataset(finished.defaultDatasetId).listItems()
+  // actor บางตัวจบแบบ SUCCEEDED ทั้งที่ไม่ได้ทำงาน (เช่นชนลิมิตของ free plan)
+  // ถ้าไม่โยน error ตรงนี้ UI จะขึ้นว่า "สำเร็จ 0 โปรไฟล์" ซึ่งชวนเข้าใจผิด
+  if (!items.length) {
+    throw new Error(`${actorId} ไม่คืนโปรไฟล์เลย: ${finished.statusMessage ?? 'ไม่มีข้อความจาก actor'}`)
+  }
   return items as Record<string, unknown>[]
 }
 
@@ -65,7 +75,7 @@ async function scrapeLinkedIn(keywords: string[], limit: number): Promise<Scrape
   })
   return items
     .filter((item) => item.linkedinUrl)
-    .map((item) => ({ source: 'linkedin' as const, source_url: String(item.linkedinUrl), payload: item }))
+    .map((item) => ({ source: 'linkedin' as const, source_url: String(item.linkedinUrl), payload: item, is_fixture: false }))
 }
 
 async function scrapeFacebookGroup(limit: number): Promise<ScrapedProfile[]> {
@@ -76,10 +86,19 @@ async function scrapeFacebookGroup(limit: number): Promise<ScrapedProfile[]> {
     viewOption: 'CHRONOLOGICAL',
     onlyPostsNewerThan: '90 days',
   })
+  // actor คืน error เป็น "item" ไม่ได้ throw — กลุ่มปิดหรือว่างจะได้ error: 'no_items'
+  const failures = items.filter((item) => item.error)
+  if (failures.length === items.length) {
+    throw new Error(
+      `อ่านกลุ่ม ${FB_GROUP_URL} ไม่ได้: ${failures[0].errorDescription ?? failures[0].error} ` +
+        '(actor นี้อ่านได้เฉพาะกลุ่มสาธารณะ ตั้ง FB_GROUP_URL เป็นกลุ่มที่เปิดดูได้โดยไม่ล็อกอิน)',
+    )
+  }
+
   return items
     .filter((item) => item.url && !item.error && !HIRING_POST.test(String(item.text ?? '')))
     .slice(0, limit)
-    .map((item) => ({ source: 'facebook' as const, source_url: String(item.url), payload: item }))
+    .map((item) => ({ source: 'facebook' as const, source_url: String(item.url), payload: item, is_fixture: false }))
 }
 
 /**
@@ -87,8 +106,6 @@ async function scrapeFacebookGroup(limit: number): Promise<ScrapedProfile[]> {
  * จึงต้องเปิดด้วย JOBBKK_LIVE=true เท่านั้น ค่า default ใช้ fixture
  */
 async function scrapeJobBkk(keywords: string[], limit: number): Promise<ScrapedProfile[]> {
-  if (process.env.JOBBKK_LIVE !== 'true') return fromFixture('jobbkk', limit)
-
   const keyword = keywords[0] ?? 'automation'
   const res = await fetch(`https://www.jobbkk.com/resumes/lists?keyword=${encodeURIComponent(keyword)}`, {
     headers: { 'user-agent': 'Mozilla/5.0 (compatible; recruiting-pipeline/1.0)' },
@@ -112,6 +129,7 @@ async function scrapeJobBkk(keywords: string[], limit: number): Promise<ScrapedP
 
     out.push({
       source: 'jobbkk',
+      is_fixture: false,
       source_url: String($a.attr('href') ?? '').trim(),
       payload: {
         resumeId: $a.attr('data-id'),

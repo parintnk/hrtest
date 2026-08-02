@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { usingFixtures } from '@/lib/sourcing/scrapers'
+import { SOURCES } from '@/lib/types'
 import type { JobCriteria } from '@/lib/ai/prompts/p1-jd-criteria'
 import { extractCriteria, saveCriteria } from './actions'
 import { Results, type RankedItem } from './results'
@@ -66,11 +67,11 @@ export default async function SourcingPage({
   const { data: sources } = candidateIds.length
     ? await supabase
         .from('raw_profiles')
-        .select('candidate_id, source, source_url')
+        .select('candidate_id, source, source_url, is_fixture')
         .in('candidate_id', candidateIds)
     : { data: [] }
 
-  const sourceOf = new Map<string, { source: string; source_url: string | null }>()
+  const sourceOf = new Map<string, { source: string; source_url: string | null; is_fixture: boolean }>()
   for (const row of sources ?? []) {
     if (row.candidate_id && !sourceOf.has(row.candidate_id)) sourceOf.set(row.candidate_id, row)
   }
@@ -108,6 +109,7 @@ export default async function SourcingPage({
         rankedAt: row.created_at,
         source: link?.source ?? c?.primary_source ?? 'manual',
         sourceUrl: link?.source_url ?? null,
+        isSample: link?.is_fixture ?? true,
         stage: stageOf.get(row.candidate_id) ?? null,
       }
     })
@@ -158,7 +160,7 @@ export default async function SourcingPage({
           enough={ENOUGH}
           minScore={SHOW_FROM}
           hasCriteria={Boolean(criteria)}
-          usingFixtures={usingFixtures()}
+          fixtureSources={SOURCES.filter((s) => usingFixtures(s))}
           lastScrape={lastScrape ?? null}
         />
         <PendingReview items={pending} />
