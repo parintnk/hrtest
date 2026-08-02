@@ -1,4 +1,5 @@
-import { resolveDuplicate } from './actions'
+import { resolveDuplicate, discardProfile } from './actions'
+import { ConfirmButton } from '@/components/confirm-button'
 import { SOURCE_LABEL } from '@/lib/types'
 import { SubmitButton } from '@/components/submit-button'
 
@@ -92,6 +93,16 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
                 </SubmitButton>
               </form>
             )}
+            <ConfirmButton
+              onConfirm={discardProfile.bind(null, item.id)}
+              title="ทิ้งโปรไฟล์นี้"
+              body="ใช้เมื่อโปรไฟล์นี้ไม่ใช่ผู้สมัครจริง เช่นโพสต์ขายของหรือประกาศรับสมัคร"
+              consequences={['payload ดิบยังเก็บไว้ตรวจย้อนหลังได้ แค่ไม่โผล่ในคิวอีก']}
+              confirmLabel="ทิ้งโปรไฟล์"
+              className="h-7 rounded-md border border-line-strong px-2.5 text-[11.5px] text-muted"
+            >
+              ทิ้ง
+            </ConfirmButton>
           </div>
         </div>
       ))}

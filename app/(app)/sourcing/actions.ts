@@ -214,3 +214,14 @@ export async function resolveDuplicate(formData: FormData) {
 
   revalidatePath('/sourcing')
 }
+
+/** โปรไฟล์ในคิวที่ไม่ใช่ผู้สมัครจริง — ทิ้งไปพร้อมเหตุผล จะได้ไม่กลับมาโผล่อีก */
+export async function discardProfile(rawProfileId: string) {
+  const supabase = await createClient()
+  const { error } = await supabase
+    .from('raw_profiles')
+    .update({ skipped_reason: 'HR ทิ้งจากคิวรอยืนยัน' })
+    .eq('id', rawProfileId)
+  if (error) throw new Error(`ทิ้งโปรไฟล์ไม่สำเร็จ: ${error.message}`)
+  revalidatePath('/sourcing')
+}

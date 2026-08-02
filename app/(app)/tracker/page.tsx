@@ -2,15 +2,17 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { SOURCE_LABEL, STAGES, STALE_DAYS, type Stage } from '@/lib/types'
 import { Board, type Card } from './board'
+import { Pagination, PAGE_SIZE } from '@/components/pagination'
 import { ApplicantTable } from './table'
 
 export const dynamic = 'force-dynamic'
 
-type Search = { job?: string; source?: string; stage?: string; view?: string }
+type Search = { job?: string; source?: string; stage?: string; view?: string; page?: string }
 
 export default async function TrackerPage({ searchParams }: { searchParams: Promise<Search> }) {
   const filters = await searchParams
   const view = filters.view === 'table' ? 'table' : 'board'
+  const page = Math.max(1, Number(filters.page ?? 1) || 1)
   const sources = filters.source ? filters.source.split(',').filter(Boolean) : []
   const supabase = await createClient()
 
@@ -20,6 +22,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
     .from('applications')
     .select(
       'id, candidate_id, job_id, stage, source, reject_reason, applied_at, updated_at, candidates(id, full_name, email, phone, current_title, primary_source), jobs(title)',
+      { count: 'exact' },
     )
     .order('updated_at', { ascending: false })
 
@@ -27,7 +30,10 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
   if (filters.stage) query = query.eq('stage', filters.stage)
   if (sources.length) query = query.in('source', sources)
 
-  const [{ data: applications }, { count: total }] = await Promise.all([
+  // board ต้องเห็นทุกใบถึงจะเป็น kanban ที่ใช้งานได้ — แบ่งหน้าเฉพาะ table view
+  if (view === 'table') query = query.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1)
+
+  const [{ data: applications, count: matched }, { count: total }] = await Promise.all([
     query,
     supabase.from('applications').select('id', { count: 'exact', head: true }),
   ])
@@ -155,7 +161,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
           </Link>
         )}
         <span className="text-[11.5px] text-faint">
-          แสดง {cards.length} จาก {total ?? cards.length} ใบสมัคร
+          แสดง {matched ?? cards.length} จาก {total ?? cards.length} ใบสมัคร
         </span>
 
         <div className="flex-1" />
@@ -188,7 +194,14 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       {view === 'board' ? (
         <Board cards={cards} />
       ) : (
-        <ApplicantTable cards={cards} jobs={jobs ?? []} defaultJobId={filters.job ?? jobs?.[0]?.id ?? ''} />
+        <>
+          <ApplicantTable cards={cards} jobs={jobs ?? []} defaultJobId={filters.job ?? jobs?.[0]?.id ?? ''} />
+          <div className="px-[18px] pb-5">
+            <div className="rounded-lg border border-line bg-card">
+              <Pagination page={page} total={matched ?? 0} params={{ ...filters, page: undefined }} />
+            </div>
+          </div>
+        </>
       )}
     </>
   )

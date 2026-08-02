@@ -97,3 +97,12 @@ export async function deleteApplication(applicationId: string) {
   if (error) throw new Error(`ลบใบสมัครไม่สำเร็จ: ${error.message}`)
   revalidatePath('/tracker')
 }
+
+/** ลบผู้สมัครออกจากระบบทั้งคน — ใบสมัคร ผลประเมิน เรซูเม่ และโปรไฟล์ดิบจะหายตาม cascade */
+export async function deleteCandidate(candidateId: string) {
+  const supabase = await createClient()
+  const { error } = await supabase.from('candidates').delete().eq('id', candidateId)
+  if (error) throw new Error(`ลบผู้สมัครไม่สำเร็จ: ${error.message}`)
+  revalidatePath('/tracker')
+  revalidatePath('/')
+}

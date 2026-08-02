@@ -2,6 +2,9 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { SOURCE_LABEL, STAGES, STAGE_LABEL, STALE_DAYS, type Stage } from '@/lib/types'
 import { RECOMMENDATION } from './score-card/recommendation'
+import { SubmitButton } from '@/components/submit-button'
+import { ConfirmButton } from '@/components/confirm-button'
+import { createJob, updateJob, deleteJob } from './jobs-actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -409,38 +412,115 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <section className="rounded-lg border border-line bg-card">
         <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
-          <div className="text-[12.5px] font-semibold">ตำแหน่งที่เปิดอยู่ · {jobs?.length ?? 0}</div>
+          <div className="text-[12.5px] font-semibold">ตำแหน่งงาน · {jobs?.length ?? 0}</div>
+          <div className="flex-1" />
+          <div className="text-[10.5px] text-faint">แก้ในแถวแล้วกดบันทึกได้เลย</div>
         </div>
+
+        <details className="border-b border-line">
+          <summary className="cursor-pointer list-none px-3.5 py-2 text-[11.5px] font-semibold text-accent">
+            + เพิ่มตำแหน่ง
+          </summary>
+          <form action={createJob} className="flex flex-col gap-2 px-3.5 pb-3">
+            <div className="grid gap-2 md:grid-cols-2">
+              <input
+                name="title"
+                required
+                placeholder="ชื่อตำแหน่ง"
+                className="h-8 rounded-md border border-line-strong px-2 text-[12px] outline-none focus:border-accent"
+              />
+              <input
+                name="department"
+                placeholder="แผนก"
+                className="h-8 rounded-md border border-line-strong px-2 text-[12px] outline-none focus:border-accent"
+              />
+            </div>
+            <textarea
+              name="jd_text"
+              required
+              rows={4}
+              placeholder="วาง JD ที่นี่ — หน้า Sourcing จะเอาไปสกัดเกณฑ์ต่อ"
+              className="w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[11.5px]/[1.6] outline-none focus:border-accent"
+            />
+            <SubmitButton className="h-8 self-start rounded-md bg-accent px-3 text-[12px] font-semibold text-white">
+              เพิ่มตำแหน่ง
+            </SubmitButton>
+          </form>
+        </details>
+
         <div className="flex flex-col px-3.5 py-2">
           <div className="flex items-center gap-2 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-faint">
-            <span className="flex-1">ตำแหน่ง</span>
-            <span className="w-16 text-right">เปิดมา</span>
-            {STAGES.slice(0, 5).map((stage) => (
-              <span key={stage} className="w-20 text-right">
-                {STAGE_LABEL[stage]}
-              </span>
-            ))}
+            <span className="flex-[2]">ตำแหน่ง</span>
+            <span className="flex-1">แผนก</span>
+            <span className="w-20">สถานะ</span>
+            <span className="w-14 text-right">เปิดมา</span>
+            <span className="w-16 text-right">ใบสมัคร</span>
+            <span className="w-32" />
           </div>
           {(jobs ?? []).map((row) => {
             const rows = (applications ?? []).filter((a) => a.job_id === row.id)
             return (
-              <Link
+              <form
                 key={row.id}
-                href={`/tracker?job=${row.id}`}
-                className="flex items-center gap-2 border-t border-line py-1.5 text-[11.5px] no-underline"
+                action={updateJob}
+                className="flex flex-wrap items-center gap-2 border-t border-line py-1.5 text-[11.5px]"
               >
-                <span className="flex-1 font-semibold text-ink">{row.title}</span>
-                <span className="w-16 text-right font-mono text-muted">
+                <input type="hidden" name="job_id" value={row.id} />
+                <input
+                  name="title"
+                  defaultValue={row.title}
+                  className="h-7 min-w-40 flex-[2] rounded border border-line-strong px-1.5 text-[11.5px] outline-none focus:border-accent"
+                />
+                <input
+                  name="department"
+                  defaultValue={row.department ?? ''}
+                  placeholder="—"
+                  className="h-7 min-w-24 flex-1 rounded border border-line-strong px-1.5 text-[11.5px] outline-none focus:border-accent"
+                />
+                <select
+                  name="status"
+                  defaultValue={row.status}
+                  className="h-7 w-20 rounded border border-line-strong bg-card px-1 text-[11.5px] outline-none"
+                >
+                  <option value="open">open</option>
+                  <option value="closed">closed</option>
+                </select>
+                <span className="w-14 text-right font-mono text-muted">
                   {Math.floor((now - new Date(row.created_at).getTime()) / 86_400_000)} วัน
                 </span>
-                {STAGES.slice(0, 5).map((stage) => (
-                  <span key={stage} className="w-20 text-right font-mono text-muted">
-                    {rows.filter((a) => a.stage === stage).length}
-                  </span>
-                ))}
-              </Link>
+                <Link
+                  href={`/tracker?job=${row.id}`}
+                  className="w-16 text-right font-mono text-muted no-underline"
+                >
+                  {rows.length}
+                </Link>
+                <span className="flex w-32 justify-end gap-1.5">
+                  <SubmitButton className="h-7 rounded border border-line-strong px-2 text-[11px] text-muted">
+                    บันทึก
+                  </SubmitButton>
+                  <ConfirmButton
+                    onConfirm={deleteJob.bind(null, row.id)}
+                    title={`ลบตำแหน่ง “${row.title}”`}
+                    body="ลบแล้วกู้กลับไม่ได้ ถ้าแค่ต้องการปิดรับสมัคร ให้เปลี่ยนสถานะเป็น closed แทน"
+                    consequences={[
+                      `ใบสมัคร ${rows.length} ใบของตำแหน่งนี้จะถูกลบ`,
+                      'ผลประเมิน CV และผลจัดอันดับของตำแหน่งนี้จะถูกลบ',
+                      'นัดสัมภาษณ์ที่ผูกกับใบสมัครเหล่านี้จะถูกลบ (event บน Google Calendar ไม่ถูกลบให้)',
+                      'ข้อมูลผู้สมัคร (candidates) ยังอยู่ ไม่ถูกลบ',
+                    ]}
+                    typeToConfirm={row.title}
+                    confirmLabel="ลบตำแหน่งนี้"
+                    className="h-7 rounded border border-line-strong px-2 text-[11px] text-danger"
+                  >
+                    ลบ
+                  </ConfirmButton>
+                </span>
+              </form>
             )
           })}
+          {!jobs?.length && (
+            <div className="py-6 text-center text-[11.5px] text-muted">ยังไม่มีตำแหน่งงาน — เพิ่มด้านบนได้เลย</div>
+          )}
         </div>
       </section>
     </div>

@@ -2,21 +2,24 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { UploadForm } from './upload-form'
 import { RECOMMENDATION } from './recommendation'
+import { Pagination, PAGE_SIZE } from '@/components/pagination'
 
 export const dynamic = 'force-dynamic'
 
-export default async function ScoreCardListPage() {
+export default async function ScoreCardListPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const { page: pageParam } = await searchParams
+  const page = Math.max(1, Number(pageParam ?? 1) || 1)
   const supabase = await createClient()
 
-  const [{ data: jobs }, { data: candidates }, { data: screenings }] = await Promise.all([
+  const [{ data: jobs }, { data: candidates }, { data: screenings, count: total }] = await Promise.all([
     supabase.from('jobs').select('id, title').eq('status', 'open').order('created_at'),
     supabase.from('candidates').select('id, full_name, current_title').order('full_name').limit(200),
     supabase
       .from('screenings')
-      .select('id, overall_score, scores, created_at, candidates(full_name), jobs(title)')
+      .select('id, overall_score, scores, created_at, candidates(full_name), jobs(title)', { count: 'exact' })
       .eq('kind', 'cv_screen')
       .order('created_at', { ascending: false })
-      .limit(30),
+      .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1),
   ])
 
   return (
@@ -32,7 +35,7 @@ export default async function ScoreCardListPage() {
       <div className="flex flex-col rounded-lg border border-line bg-card">
         <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
           <div className="text-[12.5px] font-semibold">ผลประเมิน CV ล่าสุด</div>
-          <div className="text-[11.5px] text-faint">{screenings?.length ?? 0} รายการ</div>
+          <div className="text-[11.5px] text-faint">{total ?? screenings?.length ?? 0} รายการ</div>
         </div>
 
         {!screenings?.length ? (
@@ -77,6 +80,7 @@ export default async function ScoreCardListPage() {
             )
           })
         )}
+        <Pagination page={page} total={total ?? 0} params={{}} />
       </div>
     </div>
   )

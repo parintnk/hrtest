@@ -1,10 +1,10 @@
 'use client'
 
-import { useTransition } from 'react'
 import Link from 'next/link'
 import { SOURCE_LABEL, STAGES, STAGE_LABEL } from '@/lib/types'
 import { SubmitButton } from '@/components/submit-button'
-import { createApplicant, updateApplicant, deleteApplication } from './actions'
+import { ConfirmButton } from '@/components/confirm-button'
+import { createApplicant, updateApplicant, deleteApplication, deleteCandidate } from './actions'
 import type { Card } from './board'
 
 export function ApplicantTable({
@@ -16,13 +16,6 @@ export function ApplicantTable({
   jobs: { id: string; title: string }[]
   defaultJobId: string
 }) {
-  const [pending, startTransition] = useTransition()
-
-  const remove = (card: Card) => {
-    if (!confirm(`ลบใบสมัครของ ${card.name} ออกจากตำแหน่งนี้?\n(ข้อมูลผู้สมัครยังอยู่ในระบบ)`)) return
-    startTransition(() => deleteApplication(card.applicationId))
-  }
-
   const input = 'h-7 w-full rounded border border-line-strong bg-card px-1.5 text-[11.5px] outline-none focus:border-accent'
 
   return (
@@ -77,7 +70,7 @@ export function ApplicantTable({
             {cards.map((card) => (
               <tr key={card.applicationId} className="border-b border-line last:border-b-0 align-middle">
                 <td colSpan={9} className="p-0">
-                  <form action={updateApplicant} className="grid items-center gap-2 px-3 py-2 md:grid-cols-[1.3fr_1.4fr_1fr_1.3fr_0.9fr_1fr_auto_auto_auto]">
+                  <form action={updateApplicant} className="grid items-center gap-2 px-3 py-2 md:grid-cols-[1.2fr_1.3fr_0.9fr_1.1fr_0.8fr_0.9fr_auto_auto_auto]">
                     <input type="hidden" name="application_id" value={card.applicationId} />
                     <input type="hidden" name="candidate_id" value={card.candidateId} />
                     <input name="full_name" defaultValue={card.name} className={input} />
@@ -114,14 +107,34 @@ export function ApplicantTable({
                       <SubmitButton className="h-7 rounded border border-line-strong px-2 text-[11px] text-muted">
                         บันทึก
                       </SubmitButton>
-                      <button
-                        type="button"
-                        disabled={pending}
-                        onClick={() => remove(card)}
-                        className="h-7 cursor-pointer rounded border border-line-strong px-2 text-[11px] text-danger disabled:opacity-50"
+                      <ConfirmButton
+                        onConfirm={deleteApplication.bind(null, card.applicationId)}
+                        title={`ลบใบสมัครของ ${card.name}`}
+                        body="ลบเฉพาะใบสมัครของตำแหน่งนี้"
+                        consequences={[
+                          'ผลประเมินและนัดสัมภาษณ์ที่ผูกกับใบสมัครนี้จะถูกลบ',
+                          'ข้อมูลผู้สมัครยังอยู่ในระบบ สมัครตำแหน่งอื่นได้',
+                        ]}
+                        confirmLabel="ลบใบสมัคร"
+                        className="h-7 rounded border border-line-strong px-2 text-[11px] text-danger"
                       >
-                        ลบ
-                      </button>
+                        ลบใบสมัคร
+                      </ConfirmButton>
+                      <ConfirmButton
+                        onConfirm={deleteCandidate.bind(null, card.candidateId)}
+                        title={`ลบ ${card.name} ออกจากระบบ`}
+                        body="ใช้เมื่อผู้สมัครขอให้ลบข้อมูลส่วนตัวออก (คำขอตาม PDPA) — ลบแล้วกู้ไม่ได้"
+                        consequences={[
+                          'ใบสมัครทุกตำแหน่งของคนนี้จะถูกลบ',
+                          'ผลประเมิน CV เรซูเม่ และโปรไฟล์ดิบจากทุกแหล่งจะถูกลบ',
+                          'นัดสัมภาษณ์ที่ผูกอยู่จะถูกลบ (event บน Google Calendar ไม่ถูกลบให้)',
+                        ]}
+                        typeToConfirm={card.name}
+                        confirmLabel="ลบผู้สมัครถาวร"
+                        className="h-7 rounded border border-danger px-2 text-[11px] text-danger"
+                      >
+                        ลบทั้งคน
+                      </ConfirmButton>
                     </span>
                   </form>
                 </td>

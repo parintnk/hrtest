@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { googleConfigured, getConnection } from '@/lib/google/calendar'
 import { STAGE_LABEL } from '@/lib/types'
 import { SubmitButton } from '@/components/submit-button'
+import { ConfirmButton } from '@/components/confirm-button'
 import { cancelInterview, disconnectGoogle } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -131,15 +132,23 @@ export default async function SchedulerPage({
                 <Link href={`/scheduler/${row.application_id}`} className="text-[11.5px] no-underline">
                   เลื่อนนัด
                 </Link>
-                <form action={cancelInterview}>
-                  <input type="hidden" name="interview_id" value={row.id} />
-                  <SubmitButton
-                    className="h-7 rounded-md border border-line-strong px-2.5 text-[11.5px] text-danger"
-                    pendingText="กำลังยกเลิก…"
-                  >
-                    ยกเลิกนัด
-                  </SubmitButton>
-                </form>
+                <ConfirmButton
+                  onConfirm={async () => {
+                    'use server'
+                    const fd = new FormData()
+                    fd.set('interview_id', row.id)
+                    await cancelInterview(fd)
+                  }}
+                  title={`ยกเลิกนัดของ ${application.candidates.full_name}`}
+                  consequences={[
+                    'event บน Google Calendar จะถูกลบ และผู้เข้าร่วมได้รับแจ้งยกเลิก',
+                    'stage ของใบสมัครจะย้อนกลับไปก่อนนัด',
+                  ]}
+                  confirmLabel="ยกเลิกนัด"
+                  className="h-7 rounded-md border border-line-strong px-2.5 text-[11.5px] text-danger"
+                >
+                  ยกเลิกนัด
+                </ConfirmButton>
               </div>
             )
           })}
