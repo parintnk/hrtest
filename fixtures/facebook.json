@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.facebook.com/groups/thaiprogrammer/posts/9012345678901234/",
+    "legacyId": "9012345678901234",
+    "groupTitle": "Thai Programmer Society",
+    "time": "2026-07-30T03:22:11.000Z",
+    "user": { "id": "100004455667788", "name": "Pattarapon Chaiyasit" },
+    "text": "หางานครับ ตอนนี้เป็น automation engineer อยู่บริษัท logistics แห่งหนึ่ง ประสบการณ์ 5 ปี ถนัด n8n, Python, Postgres เคยต่อ OpenAI API ทำ workflow อ่านเอกสารขนส่งอัตโนมัติ สนใจงาน AI automation ครับ ติดต่อ pattarapon.ch@gmail.com หรือ 086-778-9911",
+    "likesCount": 42,
+    "commentsCount": 8
+  },
+  {
+    "url": "https://www.facebook.com/groups/thaiprogrammer/posts/9012345678905555/",
+    "legacyId": "9012345678905555",
+    "groupTitle": "Thai Programmer Society",
+    "time": "2026-07-31T08:05:40.000Z",
+    "user": { "id": "100007788990011", "name": "ศิริพร ตั้งมั่น" },
+    "text": "รับสมัคร Senior Backend Engineer ประจำกรุงเทพฯ เงินเดือน 120-180k สนใจ inbox ได้เลยค่ะ",
+    "likesCount": 15,
+    "commentsCount": 3
+  },
+  {
+    "url": "https://www.facebook.com/groups/thaiprogrammer/posts/9012345678909876/",
+    "legacyId": "9012345678909876",
+    "groupTitle": "Thai Programmer Society",
+    "time": "2026-08-01T14:47:02.000Z",
+    "user": { "id": "100002233445566", "name": "Jirayu Anantakul" },
+    "text": "มองหางานใหม่ครับ ทำ data engineer มา 6 ปี ที่ Central Tech ใช้ Airflow, dbt, Python เป็นหลัก ปีที่ผ่านมาย้ายมาทำ pipeline ที่มี LLM ช่วย classify เอกสาร ใช้ Gemini API สนใจสาย AI workflow ครับ",
+    "likesCount": 27,
+    "commentsCount": 5
+  }
+]

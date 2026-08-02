@@ -1,0 +1,41 @@
+[
+  {
+    "resumeId": "1523771",
+    "url": "https://www.jobbkk.com/resumes/preview_new/1523771",
+    "headline": "Automation Engineer, RPA Developer",
+    "occupation": "ไอที - Programmer/Developer,ไอที - System Engineer",
+    "age": "31",
+    "yearsExperience": "6",
+    "salaryRange": "80,000 - 100,000",
+    "desiredLocation": "กรุงเทพฯ/ทั้งหมด",
+    "skillsText": "n8n, Python, Power Automate, SQL, Docker",
+    "updatedRelative": "2 วันที่แล้ว",
+    "contactLocked": true
+  },
+  {
+    "resumeId": "1519402",
+    "url": "https://www.jobbkk.com/resumes/preview_new/1519402",
+    "headline": "Backend Developer (Python), Data Engineer",
+    "occupation": "ไอที - Programmer/Developer",
+    "age": "28",
+    "yearsExperience": "4",
+    "salaryRange": "60,000 - 75,000",
+    "desiredLocation": "กรุงเทพฯ/ทั้งหมด",
+    "skillsText": "Python, FastAPI, Airflow, PostgreSQL",
+    "updatedRelative": "9 วันที่แล้ว",
+    "contactLocked": true
+  },
+  {
+    "resumeId": "1502288",
+    "url": "https://www.jobbkk.com/resumes/preview_new/1502288",
+    "headline": "IT Support, System Admin",
+    "occupation": "ไอที - IT Support",
+    "age": "38",
+    "yearsExperience": "12",
+    "salaryRange": "45,000 - 55,000",
+    "desiredLocation": "นนทบุรี/ทั้งหมด",
+    "skillsText": "Windows Server, Active Directory, Excel VBA",
+    "updatedRelative": "1 เดือนที่แล้ว",
+    "contactLocked": true
+  }
+]

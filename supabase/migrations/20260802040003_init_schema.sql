@@ -58,8 +58,9 @@ create table raw_profiles (
   payload       jsonb not null,
   fetched_at    timestamptz not null default now()
 );
-create unique index raw_profiles_source_url_uniq
-  on raw_profiles (source, source_url) where source_url is not null;
+-- ไม่ใช้ partial index เพราะ ON CONFLICT ผ่าน PostgREST อ้าง predicate ไม่ได้
+-- (NULL ถือเป็นคนละค่าอยู่แล้ว ผลลัพธ์จึงเหมือน partial index เดิม)
+create unique index raw_profiles_source_url_uniq on raw_profiles (source, source_url);
 
 -- ========== APPLICATIONS (หัวใจของ pipeline) ==========
 create table applications (

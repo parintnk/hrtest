@@ -1,0 +1,98 @@
+[
+  {
+    "publicIdentifier": "kanokwan-lertsakul",
+    "linkedinUrl": "https://www.linkedin.com/in/kanokwan-lertsakul",
+    "firstName": "Kanokwan",
+    "lastName": "Lertsakul",
+    "headline": "AI Automation Engineer at Ookbee | n8n, LangGraph, FastAPI",
+    "about": "สร้าง workflow automation ที่มี LLM อยู่ใน loop ให้ทีม content ใช้ทุกวัน ดูแล n8n บน Kubernetes 60+ workflow และเขียน custom node เอง",
+    "location": { "linkedinText": "Bangkok, Bangkok City, Thailand", "parsed": { "city": "Bangkok", "countryCode": "TH" } },
+    "emails": [],
+    "topSkills": ["n8n", "Python", "FastAPI", "LangGraph", "Kubernetes"],
+    "currentPosition": [
+      {
+        "position": "AI Automation Engineer",
+        "companyName": "Ookbee",
+        "description": "Own the internal automation platform (n8n + LLM steps).",
+        "location": "Bangkok, Thailand",
+        "startDate": { "year": 2023, "month": "Jan", "text": "Jan 2023" },
+        "endDate": { "text": "Present" }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Backend Engineer",
+        "companyName": "Wongnai",
+        "startDate": { "year": 2019, "month": "Jun", "text": "Jun 2019" },
+        "endDate": { "year": 2022, "month": "Dec", "text": "Dec 2022" }
+      }
+    ]
+  },
+  {
+    "publicIdentifier": "teerapat-kongdee",
+    "linkedinUrl": "https://www.linkedin.com/in/teerapat-kongdee",
+    "firstName": "Teerapat",
+    "lastName": "Kongdee",
+    "headline": "Integration & Automation Lead | Make.com partner | ex-KBTG",
+    "about": "Lead a team of 4 building integrations for enterprise clients. Zapier, Make, n8n, plus custom TypeScript connectors and OpenAI/Claude API work.",
+    "location": { "linkedinText": "Nonthaburi, Thailand", "parsed": { "city": "Nonthaburi", "countryCode": "TH" } },
+    "emails": [],
+    "topSkills": ["Make.com", "Zapier", "TypeScript", "REST API", "Claude API"],
+    "currentPosition": [
+      {
+        "position": "Integration & Automation Lead",
+        "companyName": "Beryl8",
+        "startDate": { "year": 2021, "month": "Mar", "text": "Mar 2021" },
+        "endDate": { "text": "Present" }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Software Engineer",
+        "companyName": "KBTG",
+        "startDate": { "year": 2016, "month": "Aug", "text": "Aug 2016" },
+        "endDate": { "year": 2021, "month": "Feb", "text": "Feb 2021" }
+      }
+    ]
+  },
+  {
+    "publicIdentifier": "wichuda-meesap",
+    "linkedinUrl": "https://www.linkedin.com/in/wichuda-meesap",
+    "firstName": "Wichuda",
+    "lastName": "Meesap",
+    "headline": "Solutions Engineer at Ambit Technology | automation for enterprise",
+    "about": "ต่อระบบ CRM/ERP เข้ากับ workflow tool ให้ลูกค้าองค์กร ดูแลตั้งแต่คุยความต้องการจนขึ้น production",
+    "location": { "linkedinText": "Bangkok, Thailand", "parsed": { "city": "Bangkok", "countryCode": "TH" } },
+    "emails": ["wichuda.m@gmail.com"],
+    "topSkills": ["Zapier", "Make", "n8n", "JavaScript", "Airtable", "Python"],
+    "currentPosition": [
+      {
+        "position": "Solutions Engineer",
+        "companyName": "Ambit Technology",
+        "startDate": { "year": 2021, "month": "Feb", "text": "Feb 2021" },
+        "endDate": { "text": "Present" }
+      }
+    ],
+    "experience": []
+  },
+  {
+    "publicIdentifier": "nattapong-sri-2",
+    "linkedinUrl": "https://www.linkedin.com/in/nattapong-sri-2",
+    "firstName": "Nattapong",
+    "lastName": "Sriwattana",
+    "headline": "Automation Engineer, SCB TechX",
+    "about": "n8n, Python, document extraction with LLM",
+    "location": { "linkedinText": "Bangkok, Thailand", "parsed": { "city": "Bangkok", "countryCode": "TH" } },
+    "emails": [],
+    "topSkills": ["n8n", "Python", "Airflow"],
+    "currentPosition": [
+      {
+        "position": "Automation Engineer",
+        "companyName": "SCB TechX",
+        "startDate": { "year": 2022, "month": "Mar", "text": "Mar 2022" },
+        "endDate": { "text": "Present" }
+      }
+    ],
+    "experience": []
+  }
+]
