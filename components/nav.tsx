@@ -30,10 +30,13 @@ export function Nav({ user, signOut }: { user: string; signOut: () => Promise<vo
             <Link
               key={item.label}
               href={item.href}
+              aria-current={
+                (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)) ? 'page' : undefined
+              }
               className={`rounded-md px-2.5 py-1.5 text-[12.5px] no-underline ${
                 (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href))
-                  ? 'bg-accent-soft font-semibold text-ink'
-                  : 'text-muted hover:text-ink'
+                  ? 'bg-accent-soft font-semibold text-accent'
+                  : 'text-muted hover:bg-subtle hover:text-ink'
               }`}
             >
               {item.label}
@@ -58,7 +61,9 @@ export function Nav({ user, signOut }: { user: string; signOut: () => Promise<vo
         </div>
         <span className="text-[12px] text-muted">{user} · HR</span>
         <form action={signOut}>
-          <button className="ml-1 cursor-pointer text-[12px] text-muted hover:text-ink">ออกจากระบบ</button>
+          <button className="ml-1 cursor-pointer rounded-md px-2 py-1 text-[12px] text-muted hover:bg-subtle hover:text-ink">
+            ออกจากระบบ
+          </button>
         </form>
       </div>
     </header>

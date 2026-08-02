@@ -5,6 +5,7 @@ import { SOURCE_LABEL, STAGES, STAGE_LABEL } from '@/lib/types'
 import { SubmitButton } from '@/components/submit-button'
 import { ConfirmButton } from '@/components/confirm-button'
 import { createApplicant, updateApplicant, deleteApplication, deleteCandidate } from './actions'
+import { useToast } from '@/components/toast'
 import type { Card } from './board'
 
 export function ApplicantTable({
@@ -16,7 +17,9 @@ export function ApplicantTable({
   jobs: { id: string; title: string }[]
   defaultJobId: string
 }) {
-  const input = 'h-7 w-full rounded border border-line-strong bg-card px-1.5 text-[11.5px] outline-none focus:border-accent'
+  const toast = useToast()
+  const input =
+    'h-8 w-full rounded border border-line-strong bg-card px-1.5 text-[11.5px] outline-none focus:border-accent'
 
   return (
     <div className="flex flex-col gap-3 p-[14px_18px_20px]">
@@ -108,7 +111,10 @@ export function ApplicantTable({
                         บันทึก
                       </SubmitButton>
                       <ConfirmButton
-                        onConfirm={deleteApplication.bind(null, card.applicationId)}
+                        onConfirm={async () => {
+                          await deleteApplication(card.applicationId)
+                          toast('success', 'ลบใบสมัครแล้ว', card.name)
+                        }}
                         title={`ลบใบสมัครของ ${card.name}`}
                         body="ลบเฉพาะใบสมัครของตำแหน่งนี้"
                         consequences={[
@@ -121,7 +127,10 @@ export function ApplicantTable({
                         ลบใบสมัคร
                       </ConfirmButton>
                       <ConfirmButton
-                        onConfirm={deleteCandidate.bind(null, card.candidateId)}
+                        onConfirm={async () => {
+                          await deleteCandidate(card.candidateId)
+                          toast('success', 'ลบผู้สมัครออกจากระบบแล้ว', card.name)
+                        }}
                         title={`ลบ ${card.name} ออกจากระบบ`}
                         body="ใช้เมื่อผู้สมัครขอให้ลบข้อมูลส่วนตัวออก (คำขอตาม PDPA) — ลบแล้วกู้ไม่ได้"
                         consequences={[

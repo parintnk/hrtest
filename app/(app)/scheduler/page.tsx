@@ -4,6 +4,7 @@ import { googleConfigured, getConnection } from '@/lib/google/calendar'
 import { STAGE_LABEL } from '@/lib/types'
 import { SubmitButton } from '@/components/submit-button'
 import { ConfirmButton } from '@/components/confirm-button'
+import { FlashToast } from '@/components/flash-toast'
 import { cancelInterview, disconnectGoogle } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -44,16 +45,10 @@ export default async function SchedulerPage({
   return (
     <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[1fr_402px] lg:px-[18px] lg:pb-5">
       <div className="flex flex-col gap-3.5">
-        {(error || connected || booked) && (
-          <div
-            className={`rounded-lg px-3.5 py-2.5 text-[11.5px] ${
-              error ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent'
-            }`}
-          >
-            {error ? (ERRORS[error] ?? 'เชื่อมต่อ Google ไม่สำเร็จ') : null}
-            {connected ? 'เชื่อมต่อ Google Calendar เรียบร้อย' : null}
-            {booked ? 'บันทึกนัดเรียบร้อย — invite ถูกส่งให้ผู้เข้าร่วมแล้ว' : null}
-          </div>
+        {error && <FlashToast kind="error" title="เชื่อมต่อ Google ไม่สำเร็จ" detail={ERRORS[error] ?? undefined} />}
+        {connected && <FlashToast kind="success" title="เชื่อมต่อ Google Calendar เรียบร้อย" />}
+        {booked && (
+          <FlashToast kind="success" title="บันทึกนัดเรียบร้อย" detail="invite ถูกส่งให้ผู้เข้าร่วมแล้ว" />
         )}
 
         <div className="rounded-lg border border-line bg-card">
@@ -69,7 +64,7 @@ export default async function SchedulerPage({
               const candidate = row.candidates as unknown as { full_name: string; current_title: string | null }
               const job = row.jobs as unknown as { title: string }
               return (
-                <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
+                <div key={row.id} className="flex flex-wrap items-center gap-3 border-b border-line px-3.5 py-2.5 transition-colors last:border-b-0 hover:bg-subtle">
                   <div className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-[11px] font-semibold text-accent">
                     {candidate.full_name.slice(0, 2)}
                   </div>
@@ -81,7 +76,7 @@ export default async function SchedulerPage({
                   </div>
                   <Link
                     href={`/scheduler/${row.id}`}
-                    className="h-7 rounded-md bg-accent px-2.5 text-[11.5px] font-semibold leading-7 text-white no-underline"
+                    className="h-8 rounded-md bg-accent px-3 text-[11.5px] font-semibold leading-8 text-white no-underline transition hover:bg-accent-ink"
                   >
                     จัดนัด
                   </Link>

@@ -1,13 +1,20 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { useFormStatus } from 'react-dom'
 import { screenCv, type ScreenState } from './actions'
+import { IndeterminateBar, Spinner } from '@/components/progress'
+import { useToast } from '@/components/toast'
 
 type Option = { id: string; label: string }
 
 export function UploadForm({ jobs, candidates }: { jobs: Option[]; candidates: Option[] }) {
   const [state, action] = useActionState<ScreenState, FormData>(screenCv, null)
+  const toast = useToast()
+
+  useEffect(() => {
+    if (state?.error) toast('error', 'ประเมิน CV ไม่สำเร็จ', state.error)
+  }, [state, toast])
   const [mode, setMode] = useState<'file' | 'text'>('file')
   const [fileName, setFileName] = useState<string | null>(null)
 
@@ -99,25 +106,38 @@ export function UploadForm({ jobs, candidates }: { jobs: Option[]; candidates: O
           </div>
         )}
 
-        <Submit />
+        <Submit mode={mode} />
       </div>
     </form>
   )
 }
 
-function Submit() {
+function Submit({ mode }: { mode: 'file' | 'text' }) {
   const { pending } = useFormStatus()
+  const [startedAt, setStartedAt] = useState<number | undefined>()
+
+  useEffect(() => {
+    if (pending) setStartedAt(Date.now())
+  }, [pending])
+
   return (
     <>
+      {pending && (
+        <IndeterminateBar
+          startedAt={startedAt}
+          label={mode === 'file' ? 'อ่านไฟล์ → สกัดข้อความ → ให้ AI ประเมิน → บันทึก' : 'ให้ AI อ่าน CV ทั้งใบ → ให้คะแนน → บันทึก'}
+        />
+      )}
       <button
         type="submit"
         disabled={pending}
-        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[13px] font-semibold text-white transition hover:bg-accent-ink disabled:cursor-progress disabled:opacity-70"
+        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[13px] font-semibold text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
+        {pending && <Spinner className="size-3.5 text-white" />}
         {pending ? 'กำลังอ่านและประเมิน…' : 'ประเมิน CV'}
       </button>
       <div className="text-center text-[10.5px] text-faint">
-        {pending ? 'AI กำลังอ่าน CV ทั้งใบ ใช้เวลาประมาณ 15–30 วินาที' : 'ผลจะถูกบันทึกไว้ เปิดดูย้อนหลังได้'}
+        {pending ? 'AI อ่าน CV ทั้งใบ ใช้เวลาประมาณ 15–30 วินาที · อย่าปิดหน้านี้' : 'ผลจะถูกบันทึกไว้ เปิดดูย้อนหลังได้'}
       </div>
     </>
   )

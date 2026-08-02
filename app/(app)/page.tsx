@@ -139,7 +139,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <Link
                   key={stage}
                   href={`/tracker?${job ? `job=${job.id}&` : ''}stage=${stage}`}
-                  className="flex flex-col gap-1 rounded-md border border-line bg-subtle px-2.5 py-2 no-underline"
+                  className="flex flex-col gap-1 rounded-md border border-line bg-subtle px-2.5 py-2 no-underline transition hover:border-accent hover:bg-accent-soft"
                 >
                   <div className="flex items-baseline gap-1.5">
                     <span className="font-mono text-[22px] font-semibold text-ink">{count}</span>
@@ -249,7 +249,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             const why = ((row.strengths ?? []) as string[])[0]
             const score = Number(row.overall_score ?? 0)
             return (
-              <div key={row.id} className="flex flex-wrap items-start gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
+              <div key={row.id} className="flex flex-wrap items-start gap-3 border-b border-line px-3.5 py-2.5 transition-colors last:border-b-0 hover:bg-subtle">
                 <div className="flex size-8 flex-none items-center justify-center rounded-full bg-accent-soft text-[11px] font-semibold text-accent">
                   {candidate.full_name.slice(0, 2)}
                 </div>

@@ -14,6 +14,7 @@ import {
   type DragStartEvent,
 } from '@dnd-kit/core'
 import { moveStage } from './actions'
+import { useToast } from '@/components/toast'
 import { SOURCE_LABEL, STAGE_LABEL, STALE_DAYS, STAGES, type Stage } from '@/lib/types'
 
 export type Card = {
@@ -49,22 +50,30 @@ export function Board({ cards }: { cards: Card[] }) {
   const [, startTransition] = useTransition()
   const [dragging, setDragging] = useState<Card | null>(null)
   const [over, setOver] = useState<Stage | null>(null)
-  const [error, setError] = useState<string | null>(null)
   const [askReason, setAskReason] = useState<Card | null>(null)
+  const toast = useToast()
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
 
-  const commit = (id: string, stage: Stage, reason?: string) =>
+  const commit = (id: string, stage: Stage, reason?: string) => {
+    const card = optimistic.find((c) => c.applicationId === id)
+    const from = card?.stage
     startTransition(async () => {
       applyOptimistic({ id, stage })
-      setError(null)
       try {
         await moveStage(id, stage, reason)
+        toast(
+          'success',
+          `ย้าย ${card?.name ?? 'ผู้สมัคร'} ไป ${STAGE_LABEL[stage]}`,
+          from ? `จาก ${STAGE_LABEL[from]}` : undefined,
+          from ? { label: 'ย้อนกลับ', onClick: () => commit(id, from) } : undefined,
+        )
       } catch (e) {
         // optimistic state จะถูกม้วนกลับเองเมื่อ transition จบ เพราะ props ฝั่ง server ไม่เปลี่ยน
-        setError(e instanceof Error ? e.message : 'ย้าย stage ไม่สำเร็จ')
+        toast('error', 'ย้าย stage ไม่สำเร็จ', `${e instanceof Error ? e.message : ''} — บอร์ดถูกย้อนกลับแล้ว`)
       }
     })
+  }
 
   const onDragEnd = ({ active, over: target }: DragEndEvent) => {
     setDragging(null)
@@ -84,18 +93,14 @@ export function Board({ cards }: { cards: Card[] }) {
 
   return (
     <DndContext
+      // ต้องกำหนด id เอง ไม่งั้น dnd-kit สุ่ม aria-describedby คนละค่าระหว่าง server กับ client → hydration mismatch
+      id="tracker-board"
       sensors={sensors}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onDragOver={({ over: target }) => setOver(target ? (String(target.id) as Stage) : null)}
       onDragCancel={() => (setDragging(null), setOver(null))}
     >
-      {error && (
-        <div className="mx-[18px] mt-3 rounded-md bg-danger-soft px-3 py-2 text-[11.5px] text-danger">
-          {error} — บอร์ดถูกย้อนกลับไปสถานะเดิมแล้ว
-        </div>
-      )}
-
       <div className="grid items-start gap-3 overflow-x-auto p-[14px_18px_20px] lg:grid-cols-6">
         {COLUMNS.map((column) => (
           <Column
@@ -226,7 +231,7 @@ function DraggableCard({ card, onSelect }: { card: Card; onSelect: (id: string, 
       ref={setNodeRef}
       {...attributes}
       {...listeners}
-      className={`flex cursor-grab flex-col gap-1.5 rounded-md border bg-card px-2.5 py-2 ${
+      className={`flex cursor-grab flex-col gap-1.5 rounded-md border bg-card px-2.5 py-2 transition-shadow hover:shadow-[0_2px_8px_rgba(26,26,24,0.08)] active:cursor-grabbing ${
         stale ? 'border-warn' : 'border-line'
       } ${isDragging ? 'opacity-40' : ''}`}
     >

@@ -18,9 +18,24 @@
   --color-warn-soft: #faf0df;
   --color-danger: #a33a2e;
   --color-danger-soft: #faeae7;
+  --color-good: #2e6b4f;
+  --color-good-soft: #eaf2ed;
 
   --font-sans: var(--font-plex-thai), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --animate-slide: slide 1.4s ease-in-out infinite;
+  --animate-rise: rise 0.22s ease-out both;
+}
+
+@keyframes slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ต้องอยู่ใน @layer base ไม่งั้น element selector จะชนะ utility ของ Tailwind
@@ -37,5 +52,49 @@
   }
   a:hover {
     color: var(--color-accent-ink);
+  }
+
+  /* โฟกัสต้องเห็นชัดสำหรับคนที่ใช้คีย์บอร์ด แต่ไม่รบกวนคนใช้เมาส์ */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* micro-interaction 150ms ตามเกณฑ์ — ทุกปุ่ม/ลิงก์/ช่องกรอกรู้สึกตอบสนองเท่ากันหมด */
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out,
+      opacity 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* ตัวเลขในตาราง/คะแนนต้องกว้างเท่ากันทุกหลัก ไม่งั้นแถวขยับตอนค่าเปลี่ยน */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ผู้ใช้ที่ตั้งค่า reduce motion ไว้ ต้องไม่โดน animation ใดๆ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

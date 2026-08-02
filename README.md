@@ -65,6 +65,21 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
 
 `node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
 
+## UX layer (ใช้เกณฑ์จาก ui-ux-pro-max)
+
+- **Toast** มุมขวาล่าง `aria-live="polite"` ไม่แย่ง focus · auto-dismiss 4 วิ (error 7 วิ) · ซ้อนได้สูงสุด 4 ใบ
+  การย้าย stage มีปุ่ม **ย้อนกลับ** ใน toast (undo-support) ไม่ต้องลากกลับเอง
+- **Progress ของงานที่ใช้เวลานาน** — ไม่ใช้แค่ spinner เพราะงาน AI ใช้ 15–30 วิ
+  - หา + จัดอันดับผู้สมัคร: progress **แบบมีขั้นตอนจริง** (บันทึกเกณฑ์ → เริ่มงานค้นหา → ดึงโปรไฟล์ → AI จัดอันดับ)
+    พร้อมเวลาที่ผ่านไปและแหล่งที่กำลังดึง เพราะ poll สถานะจริงจาก `scrape_jobs`
+  - ประเมิน CV: bar แบบ indeterminate + เวลาที่ผ่านไป + บอกลำดับขั้นไว้ให้อ่าน (ไม่แกล้งทำเป็นรู้ว่าถึงขั้นไหน)
+- **Skeleton** ทุกหน้า (`loading.tsx`) กันหน้าว่างและกัน layout shift ตอนสลับเมนู
+- **การเข้าถึง** — skip link, `:focus-visible` ทั้งระบบ, `aria-current` บนเมนูที่เปิดอยู่,
+  `aria-busy` บนปุ่มที่กำลังทำงาน, `role="progressbar"` พร้อม `aria-valuenow`
+- **Motion** — transition 150ms ทุก interactive element, press feedback `active:scale`,
+  และ `prefers-reduced-motion` ปิด animation ทั้งหมดให้อัตโนมัติ
+- ตัวเลขทุกที่ใช้ `tabular-nums` แถวจึงไม่ขยับตอนค่าเปลี่ยน
+
 ## CRUD · pagination · การยืนยันก่อนลบ
 
 | ของ | เพิ่ม | แก้ | ลบ |

@@ -233,7 +233,11 @@ function CandidateCard({
   )
 
   return (
-    <div className={`flex flex-col rounded-lg border bg-card ${checked ? 'border-accent' : 'border-line'}`}>
+    <div
+      className={`flex flex-col rounded-lg border bg-card transition-shadow hover:shadow-[0_2px_10px_rgba(26,26,24,0.06)] ${
+        checked ? 'border-accent shadow-[0_0_0_1px_var(--color-accent)]' : 'border-line'
+      }`}
+    >
       <div className="flex items-start gap-2.5 px-3.5 py-3">
         {item.stage ? (
           <span className="mt-0.5 size-3.5 flex-none" />
