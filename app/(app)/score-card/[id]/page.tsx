@@ -7,6 +7,7 @@ import type { CvScreen, Dimension } from '@/lib/ai/prompts/p4-cv-screen'
 import type { InterviewBrief } from '@/lib/ai/prompts/p5-interview-brief'
 import { generateBrief, decide } from '../actions'
 import { RECOMMENDATION, CONFIDENCE } from '../recommendation'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -91,30 +92,30 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 border-b border-line bg-card px-[18px] py-2.5">
-        <Link href="/score-card" className="text-muted no-underline" aria-label="กลับไปรายการ">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
-        </Link>
-        <div className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-[12.5px] font-semibold text-accent">
-          {candidate.full_name.slice(0, 2)}
-        </div>
-        <div className="flex flex-col gap-0.5">
-          <div className="text-[15px] font-semibold tracking-[-0.01em]">{candidate.full_name}</div>
-          <div className="text-[11.5px] text-muted">
-            สมัคร {job.title}
-            {application && ` · อยู่ stage ${application.stage}`}
-            {candidate.primary_source && ` · มาจาก ${SOURCE_LABEL[candidate.primary_source] ?? candidate.primary_source}`}
-          </div>
-        </div>
-        <div className="flex-1" />
+      <PageHeader
+        title={candidate.full_name}
+        description={`สมัคร ${job.title}${application ? ` · อยู่ stage ${application.stage}` : ''}${
+          candidate.primary_source
+            ? ` · มาจาก ${SOURCE_LABEL[candidate.primary_source] ?? candidate.primary_source}`
+            : ''
+        }`}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/score-card"
+              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+              กลับไปรายการ
+            </Link>
         {cvUrl && (
           <a
             href={cvUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex h-[30px] items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline"
+            className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M6 3h8l4 4v14H6z" />
@@ -123,18 +124,20 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             ดู CV ต้นฉบับ (PDF)
           </a>
         )}
-        <form action={generateBrief}>
-          <input type="hidden" name="screening_id" value={screening.id} />
-          <SubmitButton
-            className="h-[30px] rounded-md bg-accent px-2.5 text-[12px] font-semibold text-white"
-            pendingText="กำลังสรุป…"
-          >
-            {brief ? 'สร้างสรุปใหม่' : 'สร้างสรุปสำหรับทีมสัมภาษณ์'}
-          </SubmitButton>
-        </form>
-      </div>
+            <form action={generateBrief}>
+              <input type="hidden" name="screening_id" value={screening.id} />
+              <SubmitButton
+                className="h-8 rounded-md bg-accent px-3 text-[12px] font-semibold text-white hover:bg-accent-ink"
+                pendingText="กำลังสรุป…"
+              >
+                {brief ? 'สร้างสรุปใหม่' : 'สร้างสรุปสำหรับทีมสัมภาษณ์'}
+              </SubmitButton>
+            </form>
+          </div>
+        }
+      />
 
-      <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[1fr_322px] lg:px-[18px] lg:pb-5">
+      <PageBody className="grid items-start gap-3.5 lg:grid-cols-[1fr_322px]">
         <div className="flex flex-col gap-3.5">
           <div className="flex flex-col rounded-lg border border-line-strong bg-card md:flex-row">
             <div className="flex w-full flex-none flex-col gap-2 border-b border-line px-[18px] py-4 md:w-[196px] md:border-r md:border-b-0">
@@ -315,7 +318,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             </div>
           </div>
         </div>
-      </div>
+      </PageBody>
     </>
   )
 }

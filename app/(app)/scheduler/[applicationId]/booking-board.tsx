@@ -61,7 +61,7 @@ export function BookingBoard(props: Props) {
   }
 
   return (
-    <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[1fr_402px] lg:px-[18px] lg:pb-5">
+    <div className="mx-auto grid max-w-[1440px] items-start gap-3.5 px-4 py-4 lg:grid-cols-[1fr_402px] lg:px-6">
       <div className="overflow-hidden rounded-lg border border-line bg-card">
         <div className="flex flex-wrap items-center gap-2.5 border-b border-line px-3.5 py-2.5">
           <div className="flex gap-1">

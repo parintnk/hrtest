@@ -101,7 +101,7 @@ export function Board({ cards }: { cards: Card[] }) {
       onDragOver={({ over: target }) => setOver(target ? (String(target.id) as Stage) : null)}
       onDragCancel={() => (setDragging(null), setOver(null))}
     >
-      <div className="grid items-start gap-3 overflow-x-auto p-[14px_18px_20px] lg:grid-cols-6">
+      <div className="mx-auto grid max-w-[1440px] items-start gap-3 overflow-x-auto px-4 py-4 lg:grid-cols-6 lg:px-6">
         {COLUMNS.map((column) => (
           <Column
             key={column.key}
@@ -121,7 +121,7 @@ export function Board({ cards }: { cards: Card[] }) {
               {byStage('hired').length} / {byStage('rejected').length}
             </div>
           </div>
-          <div className="flex flex-col gap-2 rounded-lg bg-[#efeeea] p-2">
+          <div className="flex min-h-[420px] flex-col gap-2 rounded-lg border border-line bg-[#efeeea]/70 p-2">
             <DropZone stage="hired" active={over === 'hired'} visible={Boolean(dragging)} label="รับเข้าทำงาน" />
             <DropZone stage="rejected" active={over === 'rejected'} visible={Boolean(dragging)} label="ไม่ผ่าน" />
             {[...byStage('hired'), ...byStage('rejected')].map((card) => (
@@ -191,8 +191,8 @@ function Column({
       </div>
       <div
         ref={setNodeRef}
-        className={`flex min-h-[420px] flex-col gap-2 rounded-lg p-2 ${
-          active ? 'border border-dashed border-accent bg-accent-soft' : 'bg-[#efeeea]'
+        className={`flex min-h-[420px] flex-col gap-2 rounded-lg border p-2 transition-colors ${
+          active ? 'border-dashed border-accent bg-accent-soft' : 'border-line bg-[#efeeea]/70'
         }`}
       >
         {active && <div className="h-[74px] rounded-md border border-dashed border-accent bg-[#e3eaf4]" />}

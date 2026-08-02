@@ -22,7 +22,7 @@ export function ApplicantTable({
     'h-8 w-full rounded border border-line-strong bg-card px-1.5 text-[11.5px] outline-none focus:border-accent'
 
   return (
-    <div className="flex flex-col gap-3 p-[14px_18px_20px]">
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 lg:px-6">
       <details className="rounded-lg border border-line bg-card">
         <summary className="cursor-pointer list-none px-3.5 py-2.5 text-[12px] font-semibold">
           + เพิ่มผู้สมัครเอง

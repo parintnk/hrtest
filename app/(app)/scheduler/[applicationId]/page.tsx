@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { createClient, getUser } from '@/lib/supabase/server'
 import { getConnection, freeBusy } from '@/lib/google/calendar'
 import { BookingBoard, type Busy } from './booking-board'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -107,18 +108,20 @@ export default async function BookingPage({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 border-b border-line bg-card px-[18px] py-2.5">
-        <Link href="/scheduler" className="text-muted no-underline" aria-label="กลับ">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
-        </Link>
-        <div className="text-[13px] font-semibold">นัดสัมภาษณ์: {candidate.full_name}</div>
-        <div className="text-[11.5px] text-muted">
-          {candidate.current_title ?? job.title}
-          {candidate.email && ` · ${candidate.email}`}
-        </div>
-        <div className="flex-1" />
+      <PageHeader
+        title={`นัดสัมภาษณ์: ${candidate.full_name}`}
+        description={`${candidate.current_title ?? job.title}${candidate.email ? ` · ${candidate.email}` : ''}`}
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/scheduler"
+              className="flex h-8 items-center gap-1.5 rounded-md border border-line-strong px-2.5 text-[12px] text-muted no-underline transition hover:border-accent hover:text-accent"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+              กลับ
+            </Link>
         <div className="flex items-center gap-2 text-[11.5px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="inline-block size-2 rounded-[2px] border border-line-strong bg-line" />
@@ -133,7 +136,9 @@ export default async function BookingPage({
             ช่องที่เลือก
           </span>
         </div>
-      </div>
+          </div>
+        }
+      />
 
       <BookingBoard
         applicationId={application.id}

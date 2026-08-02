@@ -2,7 +2,7 @@ import { Skeleton, SkeletonCard, SkeletonRows } from '@/components/skeleton'
 
 export default function Loading() {
   return (
-    <div className="flex flex-col gap-3.5 p-4 lg:px-[18px] lg:pb-5">
+    <div className="flex flex-col gap-3.5 mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
       <div className="flex gap-2">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-8 w-48" />

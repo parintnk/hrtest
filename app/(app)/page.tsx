@@ -5,6 +5,7 @@ import { RECOMMENDATION } from './score-card/recommendation'
 import { SubmitButton } from '@/components/submit-button'
 import { ConfirmButton } from '@/components/confirm-button'
 import { createJob, updateJob, deleteJob } from './jobs-actions'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,27 +102,33 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const daysOpen = job ? Math.floor((now - new Date(job.created_at).getTime()) / 86_400_000) : 0
 
   return (
-    <div className="flex flex-col gap-3.5 p-4 lg:px-[18px] lg:pb-5">
-      <div className="flex flex-wrap items-center gap-2">
-        {(jobs ?? []).map((row) => (
-          <Link
-            key={row.id}
-            href={`/?job=${row.id}`}
-            className={`flex h-8 items-center rounded-md border px-3 text-[12px] no-underline ${
-              row.id === job?.id
-                ? 'border-accent bg-accent-soft font-semibold text-accent'
-                : 'border-line-strong bg-card text-muted'
-            }`}
-          >
-            {row.title}
-          </Link>
-        ))}
-        {job && (
-          <span className="text-[11.5px] text-faint">
-            เปิดรับ {daysOpen} วัน · {job.department ?? 'ไม่ระบุแผนก'} · สถานะ {job.status}
-          </span>
-        )}
-      </div>
+    <>
+      <PageHeader
+        title="ภาพรวม"
+        description={
+          job
+            ? `${job.title} · เปิดรับ ${daysOpen} วัน · ${job.department ?? 'ไม่ระบุแผนก'}`
+            : 'ยังไม่มีตำแหน่งงานในระบบ'
+        }
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(jobs ?? []).map((row) => (
+            <Link
+              key={row.id}
+              href={`/?job=${row.id}`}
+              className={`flex h-7 items-center rounded-full border px-3 text-[11.5px] no-underline transition ${
+                row.id === job?.id
+                  ? 'border-accent bg-accent text-white'
+                  : 'border-line-strong bg-card text-muted hover:border-accent hover:text-accent'
+              }`}
+            >
+              {row.title}
+            </Link>
+          ))}
+        </div>
+      </PageHeader>
+
+      <PageBody className="flex flex-col gap-3.5">
 
       <div className="grid gap-3.5 lg:grid-cols-3">
         <section className="rounded-lg border border-line bg-card lg:col-span-2">
@@ -133,8 +140,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <div className="grid gap-2 px-3.5 py-3 md:grid-cols-5">
             {FUNNEL.map((stage, i) => {
               const count = countOf(stage)
-              const next = i < FUNNEL.length - 1 ? countOf(FUNNEL[i + 1]) : null
-              const rate = count && next != null ? Math.round((next / count) * 100) : null
+              // ไม่โชว์ "conversion rate" เพราะระบบยังไม่เก็บ history ของการย้าย stage
+              // จำนวนคนที่ตอนนี้อยู่ถัดจาก stage นี้ไปแล้ว เป็นตัวเลขที่คำนวณได้จริงและอ่านมีความหมาย
+              const ahead = [...FUNNEL.slice(i + 1), 'hired' as Stage].reduce(
+                (sum, later) => sum + countOf(later),
+                0,
+              )
               return (
                 <Link
                   key={stage}
@@ -148,8 +159,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   <div className="text-[10.5px] text-faint">
                     {avgDaysIn(stage) ? `ค้างเฉลี่ย ${avgDaysIn(stage)} วัน` : 'ยังไม่มีคน'}
                   </div>
-                  {rate != null && (
-                    <div className="text-[10.5px] text-muted">ผ่านไป {STAGE_LABEL[FUNNEL[i + 1]]} {rate}%</div>
+                  {i < FUNNEL.length - 1 && (
+                    <div className="text-[10.5px] text-muted">ผ่านด่านนี้ไปแล้ว {ahead} คน</div>
                   )}
                 </Link>
               )
@@ -523,6 +534,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           )}
         </div>
       </section>
-    </div>
+      </PageBody>
+    </>
   )
 }

@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { UploadForm } from './upload-form'
 import { RECOMMENDATION } from './recommendation'
 import { Pagination, PAGE_SIZE } from '@/components/pagination'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +24,12 @@ export default async function ScoreCardListPage({ searchParams }: { searchParams
   ])
 
   return (
-    <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[392px_1fr] lg:px-[18px] lg:pb-5">
+    <>
+      <PageHeader
+        title="ประเมิน CV"
+        description="อัปโหลด PDF หรือวางข้อความ — AI ให้คะแนน 3 ด้านพร้อมยกข้อความจาก CV มาอ้างอิงทุกคะแนน"
+      />
+      <PageBody className="grid items-start gap-3.5 lg:grid-cols-[392px_1fr]">
       <UploadForm
         jobs={(jobs ?? []).map((job) => ({ id: job.id, label: job.title }))}
         candidates={(candidates ?? []).map((c) => ({
@@ -82,6 +88,7 @@ export default async function ScoreCardListPage({ searchParams }: { searchParams
         )}
         <Pagination page={page} total={total ?? 0} params={{}} />
       </div>
-    </div>
+      </PageBody>
+    </>
   )
 }

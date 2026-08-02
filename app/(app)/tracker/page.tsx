@@ -4,6 +4,7 @@ import { SOURCE_LABEL, STAGES, STALE_DAYS, type Stage } from '@/lib/types'
 import { Board, type Card } from './board'
 import { Pagination, PAGE_SIZE } from '@/components/pagination'
 import { ApplicantTable } from './table'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -109,7 +110,11 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-card px-[18px] py-2">
+      <PageHeader
+        title="ติดตามผู้สมัคร"
+        description="ลากบัตรข้าม column เพื่อย้าย stage · เปลี่ยนเป็น Table เพื่อแก้ข้อมูลรายคน"
+      >
+      <div className="flex flex-wrap items-center gap-2">
         {selectedJob && (
           <Chip href={qs({ job: undefined })} label={`ตำแหน่ง: ${selectedJob.title}`} />
         )}
@@ -190,13 +195,14 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
           </Link>
         </div>
       </div>
+      </PageHeader>
 
       {view === 'board' ? (
         <Board cards={cards} />
       ) : (
         <>
           <ApplicantTable cards={cards} jobs={jobs ?? []} defaultJobId={filters.job ?? jobs?.[0]?.id ?? ''} />
-          <div className="px-[18px] pb-5">
+          <div className="mx-auto max-w-[1440px] px-4 pb-5 lg:px-6">
             <div className="rounded-lg border border-line bg-card">
               <Pagination page={page} total={matched ?? 0} params={{ ...filters, page: undefined }} />
             </div>

@@ -8,6 +8,7 @@ import { Results, type RankedItem } from './results'
 import { SearchButton } from './search-controls'
 import { PendingReview, type PendingItem } from './pending-review'
 import { SubmitButton } from '@/components/submit-button'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -159,7 +160,12 @@ export default async function SourcingPage({
   })
 
   return (
-    <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[392px_1fr] lg:px-[18px] lg:pb-5">
+    <>
+      <PageHeader
+        title="หาผู้สมัคร"
+        description={`${job.title} — วาง JD ให้ AI สกัดเกณฑ์ แล้วค้นในฐานข้อมูลก่อนไปหาเพิ่มจากภายนอก`}
+      />
+      <PageBody className="grid items-start gap-3.5 lg:grid-cols-[392px_1fr]">
       <div className="flex flex-col gap-3.5">
         <JdCard job={job} jobs={jobs ?? []} />
         <CriteriaCard jobId={job.id} criteria={criteria} />
@@ -182,7 +188,8 @@ export default async function SourcingPage({
         />
         <PendingReview items={pending} />
       </div>
-    </div>
+      </PageBody>
+    </>
   )
 }
 

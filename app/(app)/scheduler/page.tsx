@@ -6,6 +6,7 @@ import { SubmitButton } from '@/components/submit-button'
 import { ConfirmButton } from '@/components/confirm-button'
 import { FlashToast } from '@/components/flash-toast'
 import { cancelInterview, disconnectGoogle } from './actions'
+import { PageHeader, PageBody } from '@/components/page-header'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +44,12 @@ export default async function SchedulerPage({
   const scheduledIds = new Set((interviews ?? []).map((row) => row.application_id))
 
   return (
-    <div className="grid items-start gap-3.5 p-4 lg:grid-cols-[1fr_402px] lg:px-[18px] lg:pb-5">
+    <>
+      <PageHeader
+        title="นัดสัมภาษณ์"
+        description="เลือกช่วงเวลาจากตารางสัปดาห์ ระบบเตือนเมื่อเวลาชนกับนัดเดิมของผู้เข้าร่วม"
+      />
+      <PageBody className="grid items-start gap-3.5 lg:grid-cols-[1fr_402px]">
       <div className="flex flex-col gap-3.5">
         {error && <FlashToast kind="error" title="เชื่อมต่อ Google ไม่สำเร็จ" detail={ERRORS[error] ?? undefined} />}
         {connected && <FlashToast kind="success" title="เชื่อมต่อ Google Calendar เรียบร้อย" />}
@@ -199,6 +205,7 @@ export default async function SchedulerPage({
           )}
         </div>
       </div>
-    </div>
+      </PageBody>
+    </>
   )
 }
