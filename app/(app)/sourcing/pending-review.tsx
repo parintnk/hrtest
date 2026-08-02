@@ -74,7 +74,7 @@ export function PendingReview({ items }: { items: PendingItem[] }) {
                 <input type="hidden" name="decision" value="merge" />
                 <input type="hidden" name="candidate_id" value={item.suggested.id} />
                 <SubmitButton
-                  className="h-7 rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-white"
+                  className="h-7 rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-on-solid"
                   pendingText="กำลังรวม…"
                 >
                   คนเดียวกัน · รวมข้อมูล

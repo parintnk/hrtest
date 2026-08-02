@@ -127,7 +127,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
             <form action={generateBrief}>
               <input type="hidden" name="screening_id" value={screening.id} />
               <SubmitButton
-                className="h-8 rounded-md bg-accent px-3 text-[13px] font-semibold text-white hover:bg-accent-ink"
+                className="h-8 rounded-md bg-accent px-3 text-[13px] font-semibold text-on-solid hover:bg-accent-ink"
                 pendingText="กำลังสรุป…"
               >
                 {brief ? 'สร้างสรุปใหม่' : 'สร้างสรุปสำหรับทีมสัมภาษณ์'}
@@ -230,7 +230,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
                 <input type="hidden" name="screening_id" value={screening.id} />
                 <input type="hidden" name="stage" value="prescreen_call" />
                 <SubmitButton
-                  className="flex h-8 w-full items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-white"
+                  className="flex h-8 w-full items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-on-solid"
                   pendingText="กำลังบันทึก…"
                 >
                   ส่งเข้ารอบ prescreen call

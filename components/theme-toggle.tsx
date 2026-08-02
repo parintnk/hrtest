@@ -26,7 +26,7 @@ export function ThemeToggle() {
           onClick={() => apply(value)}
           aria-pressed={theme === value}
           className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1 text-[11.5px] transition ${
-            theme === value ? 'bg-accent text-white' : 'text-muted hover:bg-subtle'
+            theme === value ? 'bg-accent text-on-solid' : 'text-muted hover:bg-subtle'
           }`}
         >
           {value === 'light' ? (

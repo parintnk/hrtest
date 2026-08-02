@@ -26,7 +26,7 @@ export default async function LoginPage({
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
       {/* ฝั่งซ้าย: บอกว่าระบบนี้ทำอะไร คนที่เพิ่งเข้าทีมจะได้ไม่งง */}
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-accent p-10 text-white lg:flex">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-accent p-10 text-on-solid lg:flex">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-30"
@@ -41,7 +41,7 @@ export default async function LoginPage({
           </div>
           <div className="flex flex-col">
             <span className="text-[15px] leading-tight font-semibold">Recruit Pipeline</span>
-            <span className="text-[11.5px] leading-tight text-white/70">ระบบคัดเลือกผู้สมัครของทีม HR</span>
+            <span className="text-[11.5px] leading-tight text-on-solid/70">ระบบคัดเลือกผู้สมัครของทีม HR</span>
           </div>
         </div>
 
@@ -59,14 +59,14 @@ export default async function LoginPage({
                 </span>
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[14px] font-semibold">{point.title}</span>
-                  <span className="text-[12.5px] text-white/75 text-pretty">{point.detail}</span>
+                  <span className="text-[12.5px] text-on-solid/75 text-pretty">{point.detail}</span>
                 </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative text-[11.5px] text-white/60">
+        <p className="relative text-[11.5px] text-on-solid/60">
           ข้อมูลผู้สมัครเป็นข้อมูลส่วนบุคคล — เข้าถึงได้เฉพาะบัญชีในทีม HR
         </p>
       </section>
@@ -76,7 +76,7 @@ export default async function LoginPage({
         <form action={signIn} className="flex w-full max-w-sm flex-col gap-5">
           <div className="flex flex-col gap-1 lg:hidden">
             <div className="flex items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-white">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-on-solid">
                 RP
               </div>
               <span className="text-[15px] font-semibold">Recruit Pipeline</span>
@@ -125,7 +125,7 @@ export default async function LoginPage({
           </label>
 
           <SubmitButton
-            className="h-11 w-full rounded-lg bg-accent text-[14px] font-semibold text-white hover:bg-accent-ink"
+            className="h-11 w-full rounded-lg bg-accent text-[14px] font-semibold text-on-solid hover:bg-accent-ink"
             pendingText="กำลังเข้าสู่ระบบ…"
           >
             เข้าสู่ระบบ

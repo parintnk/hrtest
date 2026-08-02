@@ -125,10 +125,10 @@ export function SearchButton({ jobId }: { jobId: string }) {
           e.preventDefault()
           run(sources, e.currentTarget.form)
         }}
-        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[14px] font-semibold text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
+        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[14px] font-semibold text-on-solid transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
         {busy ? (
-          <Spinner className="size-3.5 text-white" />
+          <Spinner className="size-3.5 text-on-solid" />
         ) : (
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="11" cy="11" r="7" />
@@ -158,10 +158,10 @@ export function ScrapeMoreButton({ jobId }: { jobId: string }) {
         type="button"
         disabled={busy}
         onClick={() => run([...SOURCES])}
-        className="flex h-[30px] cursor-pointer flex-col justify-center rounded-md bg-accent px-2.5 text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
+        className="flex h-[30px] cursor-pointer flex-col justify-center rounded-md bg-accent px-2.5 text-on-solid transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
         <span className="flex items-center gap-1.5 text-[13.5px]/[1.2] font-semibold">
-          {busy && <Spinner className="size-3 text-white" />}
+          {busy && <Spinner className="size-3 text-on-solid" />}
           {busy ? 'กำลังค้นหา…' : 'ค้นหาเพิ่มจากภายนอก'}
         </span>
         {!busy && <span className="text-[11.5px]/[1.2] opacity-85">LinkedIn · JobBKK · Facebook Group</span>}

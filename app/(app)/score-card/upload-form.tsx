@@ -131,9 +131,9 @@ function Submit({ mode }: { mode: 'file' | 'text' }) {
       <button
         type="submit"
         disabled={pending}
-        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[14px] font-semibold text-white transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
+        className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent text-[14px] font-semibold text-on-solid transition hover:bg-accent-ink active:scale-[0.99] disabled:cursor-progress disabled:opacity-70"
       >
-        {pending && <Spinner className="size-3.5 text-white" />}
+        {pending && <Spinner className="size-3.5 text-on-solid" />}
         {pending ? 'กำลังอ่านและประเมิน…' : 'ประเมิน CV'}
       </button>
       <div className="text-center text-[11.5px] text-faint">

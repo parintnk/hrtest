@@ -82,7 +82,7 @@ export default async function SchedulerPage({
                   </div>
                   <Link
                     href={`/scheduler/${row.id}`}
-                    className="h-8 rounded-md bg-accent px-3 text-[12.5px] font-semibold leading-8 text-white no-underline transition hover:bg-accent-ink"
+                    className="h-8 rounded-md bg-accent px-3 text-[12.5px] font-semibold leading-8 text-on-solid no-underline transition hover:bg-accent-ink"
                   >
                     จัดนัด
                   </Link>
@@ -190,7 +190,7 @@ export default async function SchedulerPage({
               {googleConfigured() ? (
                 <a
                   href="/api/google/connect"
-                  className="flex h-8 items-center justify-center rounded-md bg-accent text-[13px] font-semibold text-white no-underline"
+                  className="flex h-8 items-center justify-center rounded-md bg-accent text-[13px] font-semibold text-on-solid no-underline"
                 >
                   เชื่อมกับ Google Calendar
                 </a>

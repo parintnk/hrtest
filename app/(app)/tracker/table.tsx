@@ -47,7 +47,7 @@ export function ApplicantTable({
                 </option>
               ))}
             </select>
-            <SubmitButton className="h-7 rounded bg-accent px-3 text-[12.5px] font-semibold text-white">
+            <SubmitButton className="h-7 rounded bg-accent px-3 text-[12.5px] font-semibold text-on-solid">
               เพิ่ม
             </SubmitButton>
           </div>

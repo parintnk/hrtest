@@ -145,7 +145,7 @@ export function Results(props: Props) {
             type="button"
             disabled={busy}
             onClick={() => approve(selected)}
-            className="h-[26px] cursor-pointer rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-white disabled:opacity-60"
+            className="h-[26px] cursor-pointer rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-on-solid disabled:opacity-60"
           >
             อนุมัติทั้ง {selected.length} คนเข้า Screening
           </button>
@@ -390,7 +390,7 @@ function CandidateCard({
               <input type="hidden" name="job_id" value={jobId} />
               <input type="hidden" name="candidate_id" value={item.candidateId} />
               <SubmitButton
-                className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-white"
+                className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[12.5px] font-semibold text-on-solid"
                 pendingText="กำลังอนุมัติ…"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

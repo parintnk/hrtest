@@ -181,7 +181,7 @@ function Column({
         <div className={`text-[12.5px] font-semibold ${active ? 'text-accent' : ''}`}>{label}</div>
         <div
           className={`rounded-[3px] px-1.5 font-mono text-[11.5px] ${
-            active ? 'bg-accent text-white' : 'bg-line text-muted'
+            active ? 'bg-accent text-on-solid' : 'bg-line text-muted'
           }`}
         >
           {cards.length}
@@ -396,7 +396,7 @@ function RejectDialog({
           <button
             type="button"
             onClick={() => onConfirm(reason)}
-            className="h-8 cursor-pointer rounded-md bg-danger px-3 text-[12.5px] font-semibold text-white"
+            className="h-8 cursor-pointer rounded-md bg-danger px-3 text-[12.5px] font-semibold text-on-solid"
           >
             บันทึกว่าไม่ผ่าน
           </button>

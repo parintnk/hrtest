@@ -87,13 +87,13 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
             onClick={() => setOpen(false)}
             aria-current={active ? 'page' : undefined}
             className={`group flex items-center gap-2.5 rounded-lg px-2.5 py-2 no-underline transition ${
-              active ? 'bg-accent text-white' : 'text-muted hover:bg-accent-soft hover:text-accent'
+              active ? 'bg-accent text-on-solid' : 'text-muted hover:bg-accent-soft hover:text-accent'
             }`}
           >
-            <span className={active ? 'text-white' : 'text-faint group-hover:text-accent'}>{item.icon}</span>
+            <span className={active ? 'text-on-solid' : 'text-faint group-hover:text-accent'}>{item.icon}</span>
             <span className="flex min-w-0 flex-col">
               <span className="text-[13.5px] leading-tight font-semibold">{item.label}</span>
-              <span className={`text-[11px] leading-tight ${active ? 'text-white/70' : 'text-faint'}`}>
+              <span className={`text-[11px] leading-tight ${active ? 'text-on-solid/70' : 'text-faint'}`}>
                 {item.hint}
               </span>
             </span>
@@ -173,7 +173,7 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
 function Brand() {
   return (
     <div className="flex items-center gap-2">
-      <div className="flex size-7 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-white">
+      <div className="flex size-7 items-center justify-center rounded-lg bg-accent text-[12px] font-bold text-on-solid">
         RP
       </div>
       <div className="flex flex-col">

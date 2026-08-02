@@ -323,7 +323,7 @@ function Confirm({ hasConflicts, disabled }: { hasConflicts: boolean; disabled: 
         name="force"
         value={hasConflicts ? '1' : '0'}
         disabled={disabled || pending}
-        className={`flex h-9 cursor-pointer items-center justify-center rounded-md text-[13.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`flex h-9 cursor-pointer items-center justify-center rounded-md text-[13.5px] font-semibold text-on-solid disabled:cursor-not-allowed disabled:opacity-50 ${
           hasConflicts ? 'bg-warn' : 'bg-accent'
         }`}
       >
@@ -362,7 +362,7 @@ function RescheduleButtons({
             await rescheduleInterview(fd)
           })
         }
-        className="flex h-9 cursor-pointer items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-9 cursor-pointer items-center justify-center rounded-md bg-accent text-[13.5px] font-semibold text-on-solid disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? 'กำลังเลื่อนนัด…' : 'เลื่อนนัดไปเวลาที่เลือก'}
       </button>

@@ -94,7 +94,7 @@ export function ConfirmButton({
                     }
                   })
                 }
-                className={`h-8 cursor-pointer rounded-md px-3 text-[12.5px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`h-8 cursor-pointer rounded-md px-3 text-[12.5px] font-semibold text-on-solid disabled:cursor-not-allowed disabled:opacity-50 ${
                   danger ? 'bg-danger' : 'bg-accent'
                 }`}
               >

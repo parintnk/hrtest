@@ -118,7 +118,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               href={`/?job=${row.id}`}
               className={`flex h-7 items-center rounded-full border px-3 text-[12.5px] no-underline transition ${
                 row.id === job?.id
-                  ? 'border-accent bg-accent text-white'
+                  ? 'border-accent bg-accent text-on-solid'
                   : 'border-line-strong bg-card text-muted hover:border-accent hover:text-accent'
               }`}
             >
@@ -485,7 +485,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               placeholder="วาง JD ที่นี่ — หน้า Sourcing จะเอาไปสกัดเกณฑ์ต่อ"
               className="w-full resize-y rounded-md border border-line-strong bg-subtle px-2.5 py-2 text-[13.5px]/[1.6] outline-none focus:border-accent"
             />
-            <SubmitButton className="h-8 self-start rounded-md bg-accent px-3 text-[13px] font-semibold text-white">
+            <SubmitButton className="h-8 self-start rounded-md bg-accent px-3 text-[13px] font-semibold text-on-solid">
               เพิ่มตำแหน่ง
             </SubmitButton>
           </form>
