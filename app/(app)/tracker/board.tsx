@@ -121,7 +121,7 @@ export function Board({ cards }: { cards: Card[] }) {
               {byStage('hired').length} / {byStage('rejected').length}
             </div>
           </div>
-          <div className="flex min-h-[420px] flex-col gap-2 rounded-lg border border-line bg-[#efeeea]/70 p-2">
+          <div className="flex min-h-[420px] flex-col gap-2 rounded-lg border border-line bg-subtle p-2">
             <DropZone stage="hired" active={over === 'hired'} visible={Boolean(dragging)} label="รับเข้าทำงาน" />
             <DropZone stage="rejected" active={over === 'rejected'} visible={Boolean(dragging)} label="ไม่ผ่าน" />
             {[...byStage('hired'), ...byStage('rejected')].map((card) => (
@@ -133,7 +133,7 @@ export function Board({ cards }: { cards: Card[] }) {
 
       <DragOverlay dropAnimation={null}>
         {dragging && (
-          <div className="w-[212px] rotate-[-2.2deg] rounded-md border border-accent bg-card px-2.5 py-2 shadow-[0_8px_20px_rgba(26,26,24,0.18)]">
+          <div className="w-[212px] rotate-[-2.2deg] rounded-md border border-accent bg-card px-2.5 py-2 shadow-[var(--shadow-pop)]">
             <CardBody card={dragging} />
             {over && over !== dragging.stage && (
               <div className="border-t border-line pt-1.5 text-[11px] text-accent">
@@ -192,10 +192,10 @@ function Column({
       <div
         ref={setNodeRef}
         className={`flex min-h-[420px] flex-col gap-2 rounded-lg border p-2 transition-colors ${
-          active ? 'border-dashed border-accent bg-accent-soft' : 'border-line bg-[#efeeea]/70'
+          active ? 'border-dashed border-accent bg-accent-soft' : 'border-line bg-subtle'
         }`}
       >
-        {active && <div className="h-[74px] rounded-md border border-dashed border-accent bg-[#e3eaf4]" />}
+        {active && <div className="h-[74px] rounded-md border border-dashed border-accent bg-accent-soft" />}
         {cards.map((card) => (
           <DraggableCard key={card.applicationId} card={card} onSelect={onSelect} />
         ))}
@@ -214,7 +214,7 @@ function DropZone({ stage, active, visible, label }: { stage: Stage; active: boo
     <div
       ref={setNodeRef}
       className={`flex h-10 items-center justify-center rounded-md border border-dashed text-[12px] ${
-        active ? 'border-accent bg-[#e3eaf4] font-semibold text-accent' : 'border-line-strong text-faint'
+        active ? 'border-accent bg-accent-soft font-semibold text-accent' : 'border-line-strong text-faint'
       }`}
     >
       {label}
@@ -231,8 +231,8 @@ function DraggableCard({ card, onSelect }: { card: Card; onSelect: (id: string, 
       ref={setNodeRef}
       {...attributes}
       {...listeners}
-      className={`flex cursor-grab flex-col gap-1.5 rounded-md border bg-card px-2.5 py-2 transition-shadow hover:shadow-[0_2px_8px_rgba(26,26,24,0.08)] active:cursor-grabbing ${
-        stale ? 'border-warn' : 'border-line'
+      className={`flex cursor-grab flex-col gap-1.5 rounded-lg border border-l-[3px] bg-card px-3 py-2.5 shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] active:cursor-grabbing ${
+        stale ? 'border-warn border-l-warn' : 'border-line border-l-accent/60'
       } ${isDragging ? 'opacity-40' : ''}`}
     >
       <CardBody card={card} />
@@ -292,7 +292,19 @@ function CardBody({ card }: { card: Card }) {
       </div>
       <div className="truncate text-[11.5px] text-faint">{card.jobTitle}</div>
       <div className="flex items-center gap-1.5">
-        {card.score != null && <span className="font-mono text-[12px] font-semibold">{card.score.toFixed(1)}</span>}
+        {card.score != null && (
+          <span
+            className={`rounded-md px-1.5 py-px font-mono text-[12px] font-semibold ${
+              card.score >= 8
+                ? 'bg-good-soft text-good'
+                : card.score >= 6
+                  ? 'bg-accent-soft text-accent'
+                  : 'bg-warn-soft text-warn'
+            }`}
+          >
+            {card.score.toFixed(1)}
+          </span>
+        )}
         {card.source && (
           <span className="rounded-[3px] border border-line px-1 text-[10.5px] text-muted">
             {SOURCE_LABEL[card.source] ?? card.source}
@@ -322,7 +334,7 @@ function ClosedCard({ card }: { card: Card }) {
       <div className="flex items-center gap-1.5">
         <div
           className={`flex size-5 flex-none items-center justify-center rounded-full text-[9px] font-semibold ${
-            hired ? 'bg-[#eaf2ed] text-[#2e6b4f]' : 'bg-danger-soft text-danger'
+            hired ? 'bg-good-soft text-good' : 'bg-danger-soft text-danger'
           }`}
         >
           {card.name.slice(0, 2)}
@@ -334,7 +346,7 @@ function ClosedCard({ card }: { card: Card }) {
         <span
           title={card.rejectReason ?? undefined}
           className={`max-w-[130px] truncate rounded-[3px] px-1.5 text-[10.5px] font-semibold ${
-            hired ? 'bg-[#eaf2ed] text-[#2e6b4f]' : 'bg-danger-soft text-danger'
+            hired ? 'bg-good-soft text-good' : 'bg-danger-soft text-danger'
           }`}
         >
           {hired ? 'รับแล้ว' : (card.rejectReason ?? 'ไม่ผ่าน')}
@@ -359,7 +371,7 @@ function RejectDialog({
 }) {
   const [reason, setReason] = useState('')
   return (
-    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/30 p-4">
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/50 p-4">
       <div className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-card p-4">
         <div className="text-[14px] font-semibold">ไม่ผ่าน — {card.name}</div>
         <div className="text-[12.5px] text-muted">

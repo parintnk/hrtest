@@ -1,31 +1,91 @@
 @import "tailwindcss";
 
-/* โทนจาก design: warm-neutral + accent เดียว สีใช้สื่อสถานะเท่านั้น */
+/*
+ * Data-Dense Dashboard palette (ui-ux-pro-max)
+ * primary #1E40AF · accent/amber #D97706 · พื้น #F8FAFC
+ * ทุกหน้าใช้ semantic token เท่านั้น (bg-card, text-ink, border-line, …)
+ * เปลี่ยนค่าตรงนี้ที่เดียว ทั้งแอปเปลี่ยนตาม และ dark mode ก็มาจากชุดเดียวกัน
+ */
 @theme {
-  --color-canvas: #e9e9e5;
-  --color-surface: #f6f6f4;
-  --color-card: #ffffff;
-  --color-subtle: #fafaf8;
-  --color-line: #e5e4e0;
-  --color-line-strong: #d8d7d2;
-  --color-ink: #1a1a18;
-  --color-muted: #56564f;
-  --color-faint: #8a8a80;
-  --color-accent: #2b4c7e;
-  --color-accent-ink: #1a3557;
-  --color-accent-soft: #eef2f8;
-  --color-warn: #9a6314;
-  --color-warn-soft: #faf0df;
-  --color-danger: #a33a2e;
-  --color-danger-soft: #faeae7;
-  --color-good: #2e6b4f;
-  --color-good-soft: #eaf2ed;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
 
   --font-sans: var(--font-plex-thai), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-mono: var(--font-fira-code), var(--font-plex-mono), ui-monospace, monospace;
 
   --animate-slide: slide 1.4s ease-in-out infinite;
   --animate-rise: rise 0.22s ease-out both;
+}
+
+:root {
+  --canvas: #eef2f8;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --subtle: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --ink: #0f172a;
+  --muted: #475569;
+  --faint: #94a3b8;
+  --accent: #1e40af;
+  --accent-ink: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --good: #15803d;
+  --good-soft: #dcfce7;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-lift: 0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-pop: 0 12px 32px rgb(15 23 42 / 0.16);
+}
+
+/* dark mode: ใช้โทนที่จางลง/สว่างขึ้น ไม่ใช่กลับสีตรงๆ และเช็ค contrast แยกต่างหาก */
+:root[data-theme='dark'] {
+  --canvas: #060b16;
+  --surface: #0b1220;
+  --card: #111a2b;
+  --subtle: #172033;
+  --line: #1f2b40;
+  --line-strong: #2c3b55;
+  --ink: #e6edf7;
+  --muted: #a3b2c7;
+  --faint: #6b7d96;
+  --accent: #60a5fa;
+  --accent-ink: #93c5fd;
+  --accent-soft: #16233b;
+  --amber: #fbbf24;
+  --amber-soft: #2a2110;
+  --warn: #fbbf24;
+  --warn-soft: #2a2110;
+  --danger: #f87171;
+  --danger-soft: #2c1616;
+  --good: #4ade80;
+  --good-soft: #10241a;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 4px 14px rgb(0 0 0 / 0.45);
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55);
 }
 
 @keyframes slide {
@@ -42,8 +102,8 @@
    (สไตล์นอก layer มีลำดับสูงกว่าสไตล์ใน layer) แล้ว text-white บนลิงก์จะไม่ทำงาน */
 @layer base {
   body {
-    background: var(--color-surface);
-    color: var(--color-ink);
+    background: var(--surface);
+    color: var(--ink);
     -webkit-font-smoothing: antialiased;
     /* ภาษาไทยมีสระบนล่าง ถ้า line-height ต่ำจะชนกันจนอ่านยาก */
     line-height: 1.6;
@@ -56,15 +116,15 @@
   }
 
   a {
-    color: var(--color-accent);
+    color: var(--accent);
   }
   a:hover {
-    color: var(--color-accent-ink);
+    color: var(--accent-ink);
   }
 
   /* โฟกัสต้องเห็นชัดสำหรับคนที่ใช้คีย์บอร์ด แต่ไม่รบกวนคนใช้เมาส์ */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -93,9 +153,19 @@
   .font-mono {
     font-variant-numeric: tabular-nums;
   }
+
+  select {
+    color-scheme: light dark;
+  }
 }
 
-/* ผู้ใช้ที่ตั้งค่า reduce motion ไว้ ต้องไม่โดน animation ใดๆ */
+@utility card-surface {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

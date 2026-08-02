@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { ThemeToggle } from './theme-toggle'
 
 type Item = { label: string; href: string; hint: string; icon: React.ReactNode }
 
@@ -120,7 +121,7 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} aria-hidden />
+        <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setOpen(false)} aria-hidden />
       )}
 
       <aside
@@ -145,6 +146,9 @@ export function Sidebar({ user, signOut }: { user: string; signOut: () => Promis
         <div className="flex-1 overflow-y-auto p-2.5">{nav}</div>
 
         <div className="border-t border-line p-2.5">
+          <div className="pb-2">
+            <ThemeToggle />
+          </div>
           <div className="flex items-center gap-2 rounded-lg px-2 py-1.5">
             <div className="flex size-8 flex-none items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent">
               {user.slice(0, 2).toUpperCase()}

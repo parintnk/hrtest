@@ -96,7 +96,7 @@ export function SearchButton({ jobId }: { jobId: string }) {
         <legend className="px-1 text-[11.5px] font-semibold tracking-[0.04em] text-faint">ค้นจากแหล่ง</legend>
         <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[12.5px] text-muted">
           <label className="flex items-center gap-1.5 text-faint">
-            <input type="checkbox" checked disabled className="size-3.5 accent-[#2b4c7e]" />
+            <input type="checkbox" checked disabled className="size-3.5 accent-[var(--accent)]" />
             ฐานข้อมูลเดิม (ค้นก่อนเสมอ)
           </label>
           {SOURCES.map((source) => (
@@ -106,7 +106,7 @@ export function SearchButton({ jobId }: { jobId: string }) {
                 checked={sources.includes(source)}
                 onChange={() => toggle(source)}
                 disabled={busy}
-                className="size-3.5 accent-[#2b4c7e]"
+                className="size-3.5 accent-[var(--accent)]"
               />
               {SOURCE_LABEL[source]}
             </label>

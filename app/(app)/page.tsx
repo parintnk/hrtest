@@ -129,6 +129,38 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </PageHeader>
 
       <PageBody className="flex flex-col gap-3.5">
+        {/* สิ่งที่ต้องลงมือทำวันนี้ — วางไว้บนสุดเพราะเป็นตัวเลขที่เปลี่ยนพฤติกรรมได้จริง */}
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Kpi
+            href="/sourcing"
+            tone="accent"
+            value={waiting.length}
+            label="รอคุณตรวจ shortlist"
+            hint="AI จัดอันดับแล้ว รอ HR ตัดสิน"
+          />
+          <Kpi
+            href="/score-card"
+            tone="amber"
+            value={forJob.filter((row) => row.stage === 'screening').length}
+            label="อยู่ stage screening"
+            hint="ยังไม่ถูกส่งเข้ารอบพูดคุย"
+          />
+          <Kpi
+            href="/scheduler"
+            tone="good"
+            value={upcoming.length}
+            label="นัดวันนี้ + พรุ่งนี้"
+            hint={upcoming.length ? 'อย่าลืมเปิดลิงก์ Meet' : 'ยังไม่มีนัดใกล้นี้'}
+          />
+          <Kpi
+            href="/tracker"
+            tone={stale > 0 ? 'danger' : 'muted'}
+            value={stale}
+            label={`ค้างเกิน ${STALE_DAYS} วัน`}
+            hint={stale > 0 ? 'ผู้สมัครรอนานเกินไปแล้ว' : 'ไม่มีใครค้าง'}
+          />
+        </div>
+
 
       <div className="grid gap-3.5 lg:grid-cols-3">
         <section className="rounded-lg border border-line bg-card lg:col-span-2">
@@ -203,7 +235,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                         ? 'bg-accent'
                         : scrape.status === 'failed'
                           ? 'bg-danger'
-                          : 'bg-[#2e6b4f]'
+                          : 'bg-good'
                     }`}
                   />
                   <span className="text-[13px] font-semibold">
@@ -536,5 +568,39 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </section>
       </PageBody>
     </>
+  )
+}
+
+const KPI_TONE = {
+  accent: 'border-l-accent text-accent',
+  amber: 'border-l-amber text-amber',
+  good: 'border-l-good text-good',
+  danger: 'border-l-danger text-danger',
+  muted: 'border-l-line-strong text-faint',
+} as const
+
+/** KPI card มีเส้นสีด้านซ้ายตามชุด Data-Dense Dashboard — สายตาจับได้ทันทีว่าอันไหนต้องรีบ */
+function Kpi({
+  href,
+  tone,
+  value,
+  label,
+  hint,
+}: {
+  href: string
+  tone: keyof typeof KPI_TONE
+  value: number
+  label: string
+  hint: string
+}) {
+  return (
+    <Link
+      href={href}
+      className={`flex flex-col gap-0.5 rounded-xl border border-line border-l-4 bg-card px-4 py-3 no-underline shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] ${KPI_TONE[tone]}`}
+    >
+      <span className="font-mono text-[30px] leading-none font-semibold">{value}</span>
+      <span className="pt-1.5 text-[13px] font-semibold text-ink">{label}</span>
+      <span className="text-[11.5px] text-faint text-pretty">{hint}</span>
+    </Link>
   )
 }

@@ -46,9 +46,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
 const STYLES: Record<Kind, { bar: string; icon: React.ReactNode }> = {
   success: {
-    bar: 'bg-[#2e6b4f]',
+    bar: 'bg-good',
     icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e6b4f" strokeWidth="2.5">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-good" strokeWidth="2.5">
         <path d="M5 12.5l4.5 4.5L19 7" />
       </svg>
     ),
@@ -56,7 +56,7 @@ const STYLES: Record<Kind, { bar: string; icon: React.ReactNode }> = {
   error: {
     bar: 'bg-danger',
     icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a33a2e" strokeWidth="2.2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-danger" strokeWidth="2.2">
         <path d="M12 3l9 16H3z" />
         <path d="M12 9v4" />
       </svg>
@@ -65,7 +65,7 @@ const STYLES: Record<Kind, { bar: string; icon: React.ReactNode }> = {
   info: {
     bar: 'bg-accent',
     icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2b4c7e" strokeWidth="2.2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-accent" strokeWidth="2.2">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 11v5M12 8h.01" />
       </svg>
@@ -83,7 +83,7 @@ function ToastCard({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   const style = STYLES[toast.kind]
   return (
     <div
-      className={`pointer-events-auto flex overflow-hidden rounded-lg border border-line bg-card shadow-[0_8px_24px_rgba(26,26,24,0.16)] transition duration-200 ease-out motion-reduce:transition-none ${
+      className={`pointer-events-auto flex overflow-hidden rounded-lg border border-line bg-card shadow-[var(--shadow-pop)] transition duration-200 ease-out motion-reduce:transition-none ${
         shown ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
       }`}
     >

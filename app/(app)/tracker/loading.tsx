@@ -13,7 +13,7 @@ export default function Loading() {
         {Array.from({ length: 6 }, (_, column) => (
           <div key={column} className="flex flex-col gap-2">
             <Skeleton className="h-3 w-24" />
-            <div className="flex min-h-[420px] flex-col gap-2 rounded-lg bg-[#efeeea] p-2">
+            <div className="flex min-h-[420px] flex-col gap-2 rounded-lg bg-subtle p-2">
               {Array.from({ length: 3 - (column % 2) }, (_, card) => (
                 <Skeleton key={card} className="h-[74px] w-full rounded-md bg-card" />
               ))}

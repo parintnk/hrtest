@@ -84,7 +84,7 @@ export function UploadForm({ jobs, candidates }: { jobs: Option[]; candidates: O
               className="hidden"
               onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
             />
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a80" strokeWidth="1.8">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-faint" strokeWidth="1.8">
               <path d="M6 3h8l4 4v14H6z" />
               <path d="M14 3v4h4" />
             </svg>

@@ -165,7 +165,7 @@ export default async function SchedulerPage({
           {connection ? (
             <>
               <div className="flex items-center gap-1.5 text-[12.5px]">
-                <span className="size-2 rounded-full bg-[#2e6b4f]" />
+                <span className="size-2 rounded-full bg-good" />
                 เชื่อมกับ {connection.account_email ?? 'บัญชี Google'} แล้ว
               </div>
               <div className="text-[12px] text-muted">

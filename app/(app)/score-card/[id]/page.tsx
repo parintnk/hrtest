@@ -164,7 +164,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
                   {CONFIDENCE[scores.confidence ?? 'medium']} — ข้อมูลครบ {completeness}%
                 </span>
               </div>
-              <p className="text-[15px]/[1.65] text-pretty">{scores.summary}</p>
+              <p className="text-[16px]/[1.7] text-pretty">{scores.summary}</p>
               <div className="flex flex-wrap gap-2.5 pt-0.5">
                 <MiniScore label="Skills fit" value={scores.skills_fit?.score} />
                 <MiniScore label="Experience fit" value={scores.experience_fit?.score} />
@@ -180,7 +180,7 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
           <DimensionCard title="Culture / communication fit" dimension={scores.culture_fit} warnContext />
 
           <div className="grid gap-3.5 md:grid-cols-2">
-            <ListCard title="จุดแข็ง" titleClass="text-[#2e6b4f]" items={(screening.strengths ?? []) as string[]} tone="good" />
+            <ListCard title="จุดแข็ง" titleClass="text-good" items={(screening.strengths ?? []) as string[]} tone="good" />
             <ListCard
               title="จุดที่ยังขาด / ต้องเช็ค"
               titleClass="text-warn"
@@ -285,7 +285,15 @@ export default async function ScoreCardPage({ params }: { params: Promise<{ id: 
                   key={item.label}
                   className={`flex items-center gap-1.5 text-[12.5px] ${item.ok ? '' : 'text-faint'}`}
                 >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" stroke={item.ok ? '#2e6b4f' : '#8a8a80'}>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    strokeWidth="2.5"
+                    stroke="currentColor"
+                    className={item.ok ? 'text-good' : 'text-faint'}
+                  >
                     {item.ok ? <path d="M5 12.5l4.5 4.5L19 7" /> : <path d="M6 6l12 12M18 6L6 18" />}
                   </svg>
                   {item.label}
@@ -335,13 +343,15 @@ function Bars({ score, height = 'h-1' }: { score: number; height?: string }) {
 }
 
 function MiniScore({ label, value }: { label: string; value?: number }) {
+  const score = value ?? 0
+  const tone = score >= 8 ? 'text-good' : score >= 6 ? 'text-accent' : 'text-warn'
   return (
-    <div className="flex min-w-[150px] flex-1 flex-col gap-1.5 rounded-md border border-line bg-subtle px-2.5 py-2">
+    <div className="flex min-w-[150px] flex-1 flex-col gap-1.5 rounded-lg border border-line bg-subtle px-3 py-2.5">
       <div className="flex items-baseline justify-between">
         <span className="text-[12.5px] text-muted">{label}</span>
-        <span className="font-mono text-[16px] font-semibold">{(value ?? 0).toFixed(1)}</span>
+        <span className={`font-mono text-[18px] font-semibold ${tone}`}>{score.toFixed(1)}</span>
       </div>
-      <Bars score={value ?? 0} />
+      <Bars score={score} />
     </div>
   )
 }
@@ -360,7 +370,17 @@ function DimensionCard({
     <div className="rounded-lg border border-line bg-card">
       <div className="flex flex-wrap items-center gap-2.5 border-b border-line bg-subtle/70 px-4 py-3">
         <div className="text-[13.5px] font-semibold">{title}</div>
-        <div className="font-mono text-[15px] font-semibold">{dimension.score.toFixed(1)}</div>
+        <div
+          className={`rounded-md px-2 py-0.5 font-mono text-[15px] font-semibold ${
+            dimension.score >= 8
+              ? 'bg-good-soft text-good'
+              : dimension.score >= 6
+                ? 'bg-accent-soft text-accent'
+                : 'bg-warn-soft text-warn'
+          }`}
+        >
+          {dimension.score.toFixed(1)}
+        </div>
         <div className="w-24">
           <Bars score={dimension.score} />
         </div>
@@ -368,21 +388,44 @@ function DimensionCard({
         <div className={`text-[12px] ${warnContext ? 'text-warn' : 'text-faint'}`}>{dimension.context}</div>
       </div>
       <div className="flex flex-col gap-2 px-4 py-3.5">
-        <p className="text-[15px]/[1.65] text-pretty">{dimension.reasoning}</p>
-        {dimension.evidence?.map((item, i) => (
-          <div
-            key={i}
-            className={`rounded-r-md border-l-[3px] px-3 py-2 ${
-              item.weakens ? 'border-warn bg-warn-soft' : 'border-line-strong bg-subtle'
-            }`}
-          >
-            <div className="text-[15px]/[1.6] text-pretty">“{item.quote}”</div>
-            <div className={`pt-1.5 text-[11.5px] ${item.weakens ? 'text-warn' : 'text-faint'}`}>
-              ยกจาก CV — {item.where}
-              {item.weakens && ' · ข้อความนี้คือเหตุผลที่หักคะแนน'}
+        <p className="text-[14px]/[1.7] text-pretty">{dimension.reasoning}</p>
+        {dimension.evidence?.length > 0 && (
+          <details className="group rounded-lg border border-line bg-subtle/60">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-[12.5px] font-semibold text-accent">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="size-3.5 transition group-open:rotate-90"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+              ข้อความจาก CV ที่ใช้อ้างอิง ({dimension.evidence.length})
+              {dimension.evidence.some((item) => item.weakens) && (
+                <span className="rounded bg-warn-soft px-1.5 py-px text-[11px] font-semibold text-warn">
+                  มีจุดที่หักคะแนน
+                </span>
+              )}
+            </summary>
+            <div className="flex flex-col gap-2 px-3 pb-3">
+              {dimension.evidence.map((item, i) => (
+                <div
+                  key={i}
+                  className={`rounded-r-md border-l-[3px] px-3 py-2 ${
+                    item.weakens ? 'border-warn bg-warn-soft' : 'border-line-strong bg-card'
+                  }`}
+                >
+                  <div className="text-[14px]/[1.65] text-pretty">“{item.quote}”</div>
+                  <div className={`pt-1.5 text-[12px] ${item.weakens ? 'text-warn' : 'text-faint'}`}>
+                    ยกจาก CV — {item.where}
+                    {item.weakens && ' · ข้อความนี้คือเหตุผลที่หักคะแนน'}
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-        ))}
+          </details>
+        )}
       </div>
     </div>
   )
@@ -411,8 +454,8 @@ function ListCard({
               viewBox="0 0 24 24"
               fill="none"
               strokeWidth="2.5"
-              stroke={tone === 'good' ? '#2e6b4f' : '#9a6314'}
-              className="mt-[3px] flex-none"
+              stroke="currentColor"
+              className={`mt-[3px] flex-none ${tone === 'good' ? 'text-good' : 'text-warn'}`}
             >
               {tone === 'good' ? <path d="M5 12.5l4.5 4.5L19 7" /> : <path d="M5 12h14" />}
             </svg>

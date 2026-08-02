@@ -39,7 +39,7 @@ export function StepProgress({
         aria-valuemax={100}
         aria-valuenow={percent}
         aria-label="ความคืบหน้า"
-        className="h-1.5 overflow-hidden rounded-full bg-white/70"
+        className="h-1.5 overflow-hidden rounded-full bg-card/70"
       >
         <div
           className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out motion-reduce:transition-none"
@@ -63,7 +63,7 @@ export function IndeterminateBar({ label, startedAt }: { label: string; startedA
         <div className="flex-1" />
         {startedAt && <span className="font-mono text-[11.5px] text-accent tabular-nums">{elapsed}s</span>}
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/70">
+      <div className="h-1.5 overflow-hidden rounded-full bg-card/70">
         <div className="h-full w-1/3 animate-[slide_1.4s_ease-in-out_infinite] rounded-full bg-accent motion-reduce:w-full motion-reduce:animate-none" />
       </div>
     </div>

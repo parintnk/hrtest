@@ -185,7 +185,7 @@ export function Results(props: Props) {
 
       <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-line-strong bg-card px-[18px] py-4">
         <div className="flex size-[34px] flex-none items-center justify-center rounded-md border border-line bg-subtle">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a8a80" strokeWidth="1.8">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-faint" strokeWidth="1.8">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5" />
           </svg>
@@ -234,7 +234,7 @@ function CandidateCard({
 
   return (
     <div
-      className={`flex flex-col rounded-lg border bg-card transition-shadow hover:shadow-[0_2px_10px_rgba(26,26,24,0.06)] ${
+      className={`flex flex-col rounded-lg border bg-card transition-shadow hover:shadow-[var(--shadow-lift)] ${
         checked ? 'border-accent shadow-[0_0_0_1px_var(--color-accent)]' : 'border-line'
       }`}
     >
@@ -247,7 +247,7 @@ function CandidateCard({
             checked={checked}
             onChange={onToggle}
             aria-label={`เลือก ${item.name}`}
-            className="mt-0.5 size-3.5 flex-none cursor-pointer accent-[#2b4c7e]"
+            className="mt-0.5 size-3.5 flex-none cursor-pointer accent-[var(--accent)]"
           />
         )}
 

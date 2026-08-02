@@ -65,6 +65,17 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
 
 `node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
 
+## ระบบสี · Dark mode
+
+ใช้ชุด **Data-Dense Dashboard** จาก ui-ux-pro-max: primary `#1E40AF` · amber `#D97706` · พื้น `#F8FAFC`
+ตัวเลขทั้งระบบใช้ Fira Code (ตัวหนังสือไทยยังเป็น IBM Plex Sans Thai เพราะ Fira ไม่มี glyph ไทย)
+
+- ทุกสีเป็น **semantic token** (`bg-card`, `text-ink`, `border-line`, `text-warn`, …) ไม่มี hex โผล่ในคอมโพเนนต์เลย
+  ทำให้เปลี่ยนธีมทั้งแอปได้จากไฟล์เดียว
+- **Dark mode สลับเองได้** จากปุ่มใน sidebar (จำค่าไว้ใน localStorage) ถ้ายังไม่เคยเลือกจะตามค่าของเครื่อง
+  มี inline script รันก่อน paint จอจึงไม่กระพริบขาวก่อนเปลี่ยนเป็นมืด
+- โทนมืดใช้สีที่จางลง/สว่างขึ้น (`#60A5FA` แทน `#1E40AF`) ไม่ได้กลับสีตรงๆ ตามกฎ `color-dark-mode`
+
 ## โครงหน้าจอ
 
 - **Sidebar ซ้าย 232px** (ไม่ใช่ top nav ตาม design เดิม) — เมนูมีทั้งไอคอนและป้ายภาษาไทย + ชื่ออังกฤษกำกับ

@@ -132,7 +132,7 @@ export function BookingBoard(props: Props) {
               return (
                 <div key={`${day}-${hour}`} className="flex-1 border-l border-line p-0.5">
                   {event ? (
-                    <div className="h-full rounded border-l-2 border-faint bg-[#f2f1ed] px-1.5 py-1">
+                    <div className="h-full rounded border-l-2 border-faint bg-subtle px-1.5 py-1">
                       <div className="truncate text-[11.5px] font-semibold">{event.label}</div>
                       <div className="text-[10.5px] text-muted">
                         {new Date(event.startsAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}
@@ -283,7 +283,7 @@ export function BookingBoard(props: Props) {
             <div className="text-[13px] font-semibold">Google Meet</div>
             <div className="flex-1" />
             {props.googleConnected ? (
-              <span className="text-[12px] text-[#2e6b4f]">จะสร้างลิงก์ให้อัตโนมัติตอนกดยืนยัน</span>
+              <span className="text-[12px] text-good">จะสร้างลิงก์ให้อัตโนมัติตอนกดยืนยัน</span>
             ) : (
               <a href="/api/google/connect" className="text-[12px] no-underline">
                 เชื่อม Google เพื่อให้มี Meet link

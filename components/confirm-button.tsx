@@ -41,7 +41,7 @@ export function ConfirmButton({
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/30 p-4">
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-4">
           <div className="flex w-full max-w-md flex-col gap-3 rounded-lg border border-line bg-card p-4">
             <div className="text-[14px] font-semibold">{title}</div>
             {body && <div className="text-[12.5px] text-muted text-pretty">{body}</div>}
