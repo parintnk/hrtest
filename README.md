@@ -3,7 +3,7 @@
 ระบบช่วยทีม HR หาคน คัดกรอง และติดตามผู้สมัคร สร้างตาม [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md)
 ตำแหน่งที่ใช้เป็นโจทย์: **Senior AI Workflow & Automation Engineer**
 
-สถานะ: **Module 1 (Sourcer) + Module 2 (Resume Screener) ใช้งานได้แล้ว** — Module 3/4 ยังไม่ได้ทำ
+สถานะ: **Module 1 (Sourcer) + 2 (Resume Screener) + 3 (Applicant Tracker) ใช้งานได้แล้ว** — Module 4 ยังไม่ได้ทำ
 
 ## Setup
 
@@ -64,6 +64,18 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
   ทดสอบกับโพสต์จริง 10 อันจากกลุ่มคอนโด: ข้ามถูกทั้ง 10
 
 `node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
+
+## Module 3 — Applicant Tracker (`/tracker`)
+
+- **Kanban 6 คอลัมน์** ตาม design (Applied → Screening → Prescreen call → First interview → Offer → Hired/Rejected)
+  ลากด้วย `@dnd-kit/core` + **optimistic update** ถ้า server error บอร์ดม้วนกลับเองแล้วขึ้นข้อความบอก
+- คอลัมน์สุดท้ายรวม Hired กับ Rejected ตาม design แต่ตอนลากจะแยกเป็น 2 drop zone ให้ชัดว่าจะวางอันไหน
+- **ลากเข้า "ไม่ผ่าน" ต้องกรอกเหตุผลก่อน** ถึงจะบันทึก (เก็บใน `applications.reject_reason`
+  แล้ว Module 1 จะไม่ดึงคนนี้กลับมาใน sourcing รอบหน้า)
+- การ์ดที่ค้าง stage เดิมเกิน 7 วันขึ้นกรอบสีส้ม + badge เตือน
+- **Table view** = CRUD เต็ม แก้ชื่อ/อีเมล/เบอร์/ตำแหน่ง/แหล่งที่มา/stage ได้ในแถว เพิ่มผู้สมัครเอง และลบใบสมัคร
+- Filter ตำแหน่ง + แหล่งที่มา (หลายอันพร้อมกัน) + stage ทำงานผ่าน URL searchParams จึงแชร์ลิงก์ filter ได้
+- บนมือถือแต่ละการ์ดมี dropdown ย้าย stage แทนการลาก
 
 ## Module 2 — Resume Screener (`/score-card`)
 

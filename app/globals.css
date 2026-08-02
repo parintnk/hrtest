@@ -23,15 +23,19 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-body {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-}
+/* ต้องอยู่ใน @layer base ไม่งั้น element selector จะชนะ utility ของ Tailwind
+   (สไตล์นอก layer มีลำดับสูงกว่าสไตล์ใน layer) แล้ว text-white บนลิงก์จะไม่ทำงาน */
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
 
-a {
-  color: var(--color-accent);
-}
-a:hover {
-  color: var(--color-accent-ink);
+  a {
+    color: var(--color-accent);
+  }
+  a:hover {
+    color: var(--color-accent-ink);
+  }
 }

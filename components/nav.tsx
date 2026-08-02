@@ -8,7 +8,7 @@ const ITEMS = [
   { label: 'Dashboard', href: null },
   { label: 'Sourcing', href: '/sourcing' },
   { label: 'Score card', href: '/score-card' },
-  { label: 'Tracker', href: null },
+  { label: 'Tracker', href: '/tracker' },
   { label: 'Scheduler', href: null },
 ]
 

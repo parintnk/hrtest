@@ -86,3 +86,27 @@ export const SOURCE_LABEL: Record<string, string> = {
   referral: 'แนะนำ',
   manual: 'กรอกเอง',
 }
+
+export const STAGES = [
+  'applied',
+  'screening',
+  'prescreen_call',
+  'first_interview',
+  'offer',
+  'hired',
+  'rejected',
+] as const
+export type Stage = (typeof STAGES)[number]
+
+export const STAGE_LABEL: Record<string, string> = {
+  applied: 'Applied',
+  screening: 'Screening',
+  prescreen_call: 'Prescreen call',
+  first_interview: 'First interview',
+  offer: 'Offer',
+  hired: 'Hired',
+  rejected: 'Rejected',
+}
+
+/** ค้างนานกว่านี้ใน stage เดิม = ต้องเตือน HR (ตาม design) */
+export const STALE_DAYS = 7
