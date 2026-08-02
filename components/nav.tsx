@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-// module ที่ยังไม่ได้ทำ แสดงเป็นข้อความจางๆ ไม่ให้กดไปเจอ 404
+// href = null คือ module ที่ยังไม่ได้ทำ แสดงเป็นข้อความจางๆ ไม่ให้กดไปเจอ 404
 const ITEMS = [
-  { label: 'Dashboard', href: null },
+  { label: 'Dashboard', href: '/' },
   { label: 'Sourcing', href: '/sourcing' },
   { label: 'Score card', href: '/score-card' },
   { label: 'Tracker', href: '/tracker' },
@@ -31,7 +31,7 @@ export function Nav({ user, signOut }: { user: string; signOut: () => Promise<vo
               key={item.label}
               href={item.href}
               className={`rounded-md px-2.5 py-1.5 text-[12.5px] no-underline ${
-                pathname.startsWith(item.href)
+                (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href))
                   ? 'bg-accent-soft font-semibold text-ink'
                   : 'text-muted hover:text-ink'
               }`}
