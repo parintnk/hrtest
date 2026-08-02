@@ -9,7 +9,7 @@ const ITEMS = [
   { label: 'Sourcing', href: '/sourcing' },
   { label: 'Score card', href: '/score-card' },
   { label: 'Tracker', href: '/tracker' },
-  { label: 'Scheduler', href: null },
+  { label: 'Scheduler', href: '/scheduler' },
 ]
 
 export function Nav({ user, signOut }: { user: string; signOut: () => Promise<void> }) {

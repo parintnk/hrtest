@@ -3,7 +3,7 @@
 ระบบช่วยทีม HR หาคน คัดกรอง และติดตามผู้สมัคร สร้างตาม [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md)
 ตำแหน่งที่ใช้เป็นโจทย์: **Senior AI Workflow & Automation Engineer**
 
-สถานะ: **Module 1 (Sourcer) + 2 (Resume Screener) + 3 (Applicant Tracker) ใช้งานได้แล้ว** — Module 4 ยังไม่ได้ทำ
+สถานะ: **ครบทั้ง 4 module** — Module 4 ต้องต่อ Google OAuth เองก่อนถึงจะมี event จริงบนปฏิทิน (ดูด้านล่าง)
 
 ## Setup
 
@@ -64,6 +64,30 @@ prompt แยกไฟล์ละตัวใน `lib/ai/prompts/` แต่ล
   ทดสอบกับโพสต์จริง 10 อันจากกลุ่มคอนโด: ข้ามถูกทั้ง 10
 
 `node scripts/rank-probe.ts` รัน P3 กับข้อมูลจริงในฐานข้อมูลเพื่อดูผลตอนแก้ prompt
+
+## Module 4 — Interview Scheduler (`/scheduler`)
+
+- ตารางสัปดาห์ จันทร์–ศุกร์ 09:00–17:00 คลิกช่องว่างเพื่อเลือกเวลา
+  ช่องเทา = นัดที่มีอยู่แล้ว, ช่องเส้นประ = ติดประชุมในปฏิทิน Google ของผู้เข้าร่วม (freeBusy API)
+- **description ของ invite ถูก prefill ด้วยคำถาม prescreen ของผู้สมัครคนนั้นจาก score card** แก้ได้ก่อนส่ง
+- **ตรวจนัดซ้อนก่อนกดบันทึก** ด้วย `find_interview_conflicts()` (tstzrange overlap + attendee ที่ซ้ำกัน)
+  เจอแล้ว **เตือน ไม่บล็อก** — ปุ่มเปลี่ยนเป็น "ยืนยันแม้เวลาชน · ส่ง invite"
+- สร้างนัด → ย้าย stage ตามประเภทนัด (prescreen call / first interview) และเก็บ `previous_stage` ไว้
+  **ยกเลิกนัด → ลบ event บน Google แล้วย้อน stage กลับไปที่เดิม**
+- Google เชื่อมด้วย OAuth (refresh token เก็บใน `google_tokens`) เรียก Calendar REST ตรงด้วย `fetch`
+  ไม่ได้ลง `googleapis` ทั้งก้อนเพื่อใช้ 4 endpoint
+- Meet link เกิดจาก `conferenceDataVersion=1` + `conferenceSolutionKey.type=hangoutsMeet` ตอนสร้าง event
+
+### ต่อ Google Calendar (ต้องทำเองครั้งเดียว)
+
+1. console.cloud.google.com → APIs & Services → เปิดใช้ **Google Calendar API**
+2. OAuth consent screen → External → เพิ่มอีเมลตัวเองใน Test users
+3. Credentials → Create OAuth client ID → **Web application**
+   → Authorized redirect URIs: `http://localhost:3000/api/google/callback`
+4. ใส่ `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` ใน `.env.local` แล้วกดปุ่ม "เชื่อมกับ Google Calendar" ในหน้า Scheduler
+
+ถ้ายังไม่ต่อ ระบบยังจัดนัดได้ปกติ (บันทึกเวลา ตรวจนัดซ้อน ย้าย stage) แต่จะไม่มี event บนปฏิทินและไม่มี Meet link
+และหน้าจะบอกสถานะนี้ไว้ชัดเจน
 
 ## Module 3 — Applicant Tracker (`/tracker`)
 
